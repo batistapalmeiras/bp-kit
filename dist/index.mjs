@@ -4556,6 +4556,83 @@ var theme = {
     desktop: "1440px"
   }
 };
+
+// src/components/YesNoPrompt/index.tsx
+import { Check as Check3, X as X5 } from "lucide-react";
+
+// src/components/YesNoPrompt/styles/YesNoPrompt.ts
+import styled35 from "styled-components";
+var Box4 = styled35.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme: theme2 }) => theme2.spacing.md};
+  padding: ${({ theme: theme2 }) => theme2.spacing.base};
+  background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
+  border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
+`;
+var Text = styled35.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+`;
+var Label3 = styled35.span`
+  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
+  font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
+  color: ${({ theme: theme2 }) => theme2.colors.muted};
+`;
+var Subject = styled35.span`
+  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
+  font-size: ${({ theme: theme2 }) => theme2.typography.titleMd.fontSize};
+  font-weight: 600;
+  color: ${({ theme: theme2 }) => theme2.colors.ink};
+  overflow-wrap: anywhere;
+`;
+var Choices = styled35.div`
+  flex-shrink: 0;
+  display: flex;
+  gap: ${({ theme: theme2 }) => theme2.spacing.sm};
+`;
+
+// src/components/YesNoPrompt/index.tsx
+import { jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
+function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabel = "Sim", noLabel = "N\xE3o" }) {
+  return /* @__PURE__ */ jsxs30(Box4, { children: [
+    /* @__PURE__ */ jsxs30(Text, { children: [
+      /* @__PURE__ */ jsx35(Label3, { children: label }),
+      /* @__PURE__ */ jsx35(Subject, { children: subject })
+    ] }),
+    /* @__PURE__ */ jsxs30(Choices, { children: [
+      /* @__PURE__ */ jsx35(
+        IconButton,
+        {
+          icon: /* @__PURE__ */ jsx35(Check3, { size: 18 }),
+          iconPosition: "center",
+          variant: value === true ? "primary" : "secondary",
+          title: yesLabel,
+          "aria-label": yesLabel,
+          "aria-pressed": value === true,
+          disabled,
+          onClick: () => onChange(true)
+        }
+      ),
+      /* @__PURE__ */ jsx35(
+        IconButton,
+        {
+          icon: /* @__PURE__ */ jsx35(X5, { size: 18 }),
+          iconPosition: "center",
+          variant: value === false ? "danger" : "secondary",
+          title: noLabel,
+          "aria-label": noLabel,
+          "aria-pressed": value === false,
+          disabled,
+          onClick: () => onChange(false)
+        }
+      )
+    ] })
+  ] });
+}
 export {
   AuthContext,
   AuthLayout,
@@ -4610,6 +4687,7 @@ export {
   Textarea,
   Toast,
   Typography,
+  YesNoPrompt,
   fadeDown,
   fadeIn,
   fadeUp,

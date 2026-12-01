@@ -83,6 +83,7 @@ __export(src_exports, {
   Textarea: () => Textarea,
   Toast: () => Toast,
   Typography: () => Typography,
+  YesNoPrompt: () => YesNoPrompt,
   fadeDown: () => fadeDown,
   fadeIn: () => fadeIn,
   fadeUp: () => fadeUp,
@@ -4670,6 +4671,83 @@ var theme = {
     desktop: "1440px"
   }
 };
+
+// src/components/YesNoPrompt/index.tsx
+var import_lucide_react18 = require("lucide-react");
+
+// src/components/YesNoPrompt/styles/YesNoPrompt.ts
+var import_styled_components39 = __toESM(require("styled-components"));
+var Box4 = import_styled_components39.default.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: ${({ theme: theme2 }) => theme2.spacing.md};
+  padding: ${({ theme: theme2 }) => theme2.spacing.base};
+  background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
+  border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
+`;
+var Text = import_styled_components39.default.div`
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+`;
+var Label3 = import_styled_components39.default.span`
+  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
+  font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
+  color: ${({ theme: theme2 }) => theme2.colors.muted};
+`;
+var Subject = import_styled_components39.default.span`
+  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
+  font-size: ${({ theme: theme2 }) => theme2.typography.titleMd.fontSize};
+  font-weight: 600;
+  color: ${({ theme: theme2 }) => theme2.colors.ink};
+  overflow-wrap: anywhere;
+`;
+var Choices = import_styled_components39.default.div`
+  flex-shrink: 0;
+  display: flex;
+  gap: ${({ theme: theme2 }) => theme2.spacing.sm};
+`;
+
+// src/components/YesNoPrompt/index.tsx
+var import_jsx_runtime36 = require("react/jsx-runtime");
+function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabel = "Sim", noLabel = "N\xE3o" }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Box4, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Text, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Label3, { children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Subject, { children: subject })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Choices, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+        IconButton,
+        {
+          icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react18.Check, { size: 18 }),
+          iconPosition: "center",
+          variant: value === true ? "primary" : "secondary",
+          title: yesLabel,
+          "aria-label": yesLabel,
+          "aria-pressed": value === true,
+          disabled,
+          onClick: () => onChange(true)
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+        IconButton,
+        {
+          icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react18.X, { size: 18 }),
+          iconPosition: "center",
+          variant: value === false ? "danger" : "secondary",
+          title: noLabel,
+          "aria-label": noLabel,
+          "aria-pressed": value === false,
+          disabled,
+          onClick: () => onChange(false)
+        }
+      )
+    ] })
+  ] });
+}
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   AuthContext,
@@ -4725,6 +4803,7 @@ var theme = {
   Textarea,
   Toast,
   Typography,
+  YesNoPrompt,
   fadeDown,
   fadeIn,
   fadeUp,
