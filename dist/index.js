@@ -81,10 +81,12 @@ __export(src_exports, {
   Toast: () => Toast,
   Typography: () => Typography,
   YesNoPrompt: () => YesNoPrompt,
+  capitalize: () => capitalize,
   fadeDown: () => fadeDown,
   fadeIn: () => fadeIn,
   fadeUp: () => fadeUp,
   fetchProfile: () => fetchProfile,
+  firstNameOf: () => firstNameOf,
   formatCPF: () => formatCPF,
   formatCurrency: () => formatCurrency,
   isCompletePhone: () => isCompletePhone,
@@ -1178,6 +1180,13 @@ var import_react9 = require("react");
 var import_react_hook_form2 = require("react-hook-form");
 var import_lucide_react5 = require("lucide-react");
 
+// src/utils/text.ts
+var capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
+var firstNameOf = (name) => {
+  var _a;
+  return (_a = name == null ? void 0 : name.trim().split(/\s+/)[0]) != null ? _a : "";
+};
+
 // src/utils/dates.ts
 var MONTH_NAMES = [
   "janeiro",
@@ -1194,7 +1203,6 @@ var MONTH_NAMES = [
   "dezembro"
 ];
 var MONTH_SHORT_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-var capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 function toDateKey(date) {
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, "0");
@@ -3678,13 +3686,9 @@ var SubmitButton = (0, import_styled_components36.default)(Button)`
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   }
 `;
-var FooterLink = import_styled_components36.default.button`
-  display: block;
-  width: 100%;
-  text-align: center;
+var textLink = import_styled_components36.css`
   border: none;
   background: none;
-  padding: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.primary};
@@ -3695,21 +3699,18 @@ var FooterLink = import_styled_components36.default.button`
     text-decoration: underline;
   }
 `;
+var FooterLink = import_styled_components36.default.button`
+  ${textLink}
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
+`;
 var ForgotLink = import_styled_components36.default.button`
+  ${textLink}
   align-self: flex-end;
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
-  border: none;
-  background: none;
   padding: 0;
-  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
-  font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
-  color: ${({ theme: theme2 }) => theme2.colors.primary};
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
 `;
 var BackLink = import_styled_components36.default.button`
   display: inline-flex;
@@ -3967,10 +3968,6 @@ function saveRememberedLogin(login) {
   } catch (e) {
     return;
   }
-}
-function firstNameOf(name) {
-  var _a;
-  return (_a = name == null ? void 0 : name.trim().split(/\s+/)[0]) != null ? _a : "";
 }
 
 // src/pages/LoginForm/hooks/useLogin.ts
@@ -4645,10 +4642,12 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
   Toast,
   Typography,
   YesNoPrompt,
+  capitalize,
   fadeDown,
   fadeIn,
   fadeUp,
   fetchProfile,
+  firstNameOf,
   formatCPF,
   formatCurrency,
   isCompletePhone,

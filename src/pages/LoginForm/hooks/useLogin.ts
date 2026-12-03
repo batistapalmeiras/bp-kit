@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Components
 import { useAuthCtx } from '../../../hooks/useAuth';
-import { firstNameOf, saveRememberedLogin } from '../rememberedLogin';
+import { firstNameOf } from '../../../utils/text';
+import { saveRememberedLogin } from '../rememberedLogin';
 import { LoginFormValues } from '../validators';
 
 export function useLogin(resolveRoute: (role: string) => string) {

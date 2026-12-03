@@ -1,3 +1,6 @@
+// Local
+import { capitalize } from './text';
+
 export const MONTH_NAMES = [
   'janeiro',
   'fevereiro',
@@ -14,8 +17,6 @@ export const MONTH_NAMES = [
 ];
 
 export const MONTH_SHORT_NAMES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-
-export const capitalize = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 
 export function toDateKey(date: Date): string {
   const yyyy = date.getFullYear();

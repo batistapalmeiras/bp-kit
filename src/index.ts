@@ -102,4 +102,5 @@ export {
   parseCurrency,
 } from './utils/masks';
 export { parseDateKey, toDateKey } from './utils/dates';
+export { capitalize, firstNameOf } from './utils/text';
 export { YesNoPrompt } from './components/YesNoPrompt';

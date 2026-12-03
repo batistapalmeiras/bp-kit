@@ -24,7 +24,3 @@ export function saveRememberedLogin(login: RememberedLogin | null): void {
     return;
   }
 }
-
-export function firstNameOf(name: string | undefined): string {
-  return name?.trim().split(/\s+/)[0] ?? '';
-}

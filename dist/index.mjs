@@ -1065,6 +1065,13 @@ import { useEffect as useEffect4, useRef, useState as useState3 } from "react";
 import { useController } from "react-hook-form";
 import { Calendar } from "lucide-react";
 
+// src/utils/text.ts
+var capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
+var firstNameOf = (name) => {
+  var _a;
+  return (_a = name == null ? void 0 : name.trim().split(/\s+/)[0]) != null ? _a : "";
+};
+
 // src/utils/dates.ts
 var MONTH_NAMES = [
   "janeiro",
@@ -1081,7 +1088,6 @@ var MONTH_NAMES = [
   "dezembro"
 ];
 var MONTH_SHORT_NAMES = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-var capitalize = (value) => value.charAt(0).toUpperCase() + value.slice(1);
 function toDateKey(date) {
   const yyyy = date.getFullYear();
   const mm = String(date.getMonth() + 1).padStart(2, "0");
@@ -3413,7 +3419,7 @@ function Toast({ message, leaving, action }) {
 import { Outlet } from "react-router-dom";
 
 // src/pages/LoginForm/styles/Login.ts
-import styled33 from "styled-components";
+import styled33, { css as css10 } from "styled-components";
 var Page = styled33.div`
   min-height: 100vh;
   display: flex;
@@ -3565,13 +3571,9 @@ var SubmitButton = styled33(Button)`
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   }
 `;
-var FooterLink = styled33.button`
-  display: block;
-  width: 100%;
-  text-align: center;
+var textLink = css10`
   border: none;
   background: none;
-  padding: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.primary};
@@ -3582,21 +3584,18 @@ var FooterLink = styled33.button`
     text-decoration: underline;
   }
 `;
+var FooterLink = styled33.button`
+  ${textLink}
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
+`;
 var ForgotLink = styled33.button`
+  ${textLink}
   align-self: flex-end;
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
-  border: none;
-  background: none;
   padding: 0;
-  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
-  font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
-  color: ${({ theme: theme2 }) => theme2.colors.primary};
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover {
-    text-decoration: underline;
-  }
 `;
 var BackLink = styled33.button`
   display: inline-flex;
@@ -3854,10 +3853,6 @@ function saveRememberedLogin(login) {
   } catch (e) {
     return;
   }
-}
-function firstNameOf(name) {
-  var _a;
-  return (_a = name == null ? void 0 : name.trim().split(/\s+/)[0]) != null ? _a : "";
 }
 
 // src/pages/LoginForm/hooks/useLogin.ts
@@ -4531,10 +4526,12 @@ export {
   Toast,
   Typography,
   YesNoPrompt,
+  capitalize,
   fadeDown,
   fadeIn,
   fadeUp,
   fetchProfile,
+  firstNameOf,
   formatCPF,
   formatCurrency,
   isCompletePhone,

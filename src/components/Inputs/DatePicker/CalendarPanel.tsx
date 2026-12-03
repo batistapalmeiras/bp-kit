@@ -6,7 +6,8 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useScrollLock } from '../../../hooks/useScrollLock';
 import { theme } from '../../../styles/theme';
-import { capitalize, MONTH_NAMES, MONTH_SHORT_NAMES, toDateKey } from '../../../utils/dates';
+import { MONTH_NAMES, MONTH_SHORT_NAMES, toDateKey } from '../../../utils/dates';
+import { capitalize } from '../../../utils/text';
 import { ChoiceCell, ChoiceGrid } from '../_shared/ChoiceGrid';
 import { HeaderLabel, NavButton, PanelHeader } from '../_shared/PickerElements';
 // Local
