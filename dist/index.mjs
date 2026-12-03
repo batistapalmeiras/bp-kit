@@ -4138,6 +4138,34 @@ import { zodResolver as zodResolver3 } from "@hookform/resolvers/zod";
 import { useForm as useForm3 } from "react-hook-form";
 import { Save as Save2 } from "lucide-react";
 
+// src/pages/ChangePasswordPage/PasswordFields.tsx
+import { Fragment as Fragment8, jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
+function PasswordFields({ control, autoFocus }) {
+  return /* @__PURE__ */ jsxs26(Fragment8, { children: [
+    /* @__PURE__ */ jsx31(
+      TextInput,
+      {
+        label: "Nova senha",
+        control,
+        name: "password",
+        type: "password",
+        autoFocus,
+        placeholder: "M\xEDnimo 6 caracteres"
+      }
+    ),
+    /* @__PURE__ */ jsx31(
+      TextInput,
+      {
+        label: "Confirmar nova senha",
+        control,
+        name: "confirmPassword",
+        type: "password",
+        placeholder: "Repita a nova senha"
+      }
+    )
+  ] });
+}
+
 // src/pages/ChangePasswordPage/validators/schema.ts
 import { z as z3 } from "zod";
 var passwordSchema = z3.object({
@@ -4149,7 +4177,7 @@ var passwordSchema = z3.object({
 });
 
 // src/pages/ChangePasswordPage/index.tsx
-import { jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
 function ChangePasswordPage({ back = true }) {
   const { updatePassword } = useAuthCtx();
   const { show: showToast, toast } = useToast();
@@ -4172,23 +4200,11 @@ function ChangePasswordPage({ back = true }) {
     showToast("Senha atualizada com sucesso.");
     reset();
   };
-  return /* @__PURE__ */ jsxs26(Wrap3, { children: [
-    /* @__PURE__ */ jsx31(PageHeader, { title: "Alterar senha", back }),
-    /* @__PURE__ */ jsxs26(Section, { children: [
-      /* @__PURE__ */ jsx31(TextInput, { label: "Nova senha", control, name: "password", type: "password", placeholder: "M\xEDnimo 6 caracteres" }),
-      /* @__PURE__ */ jsx31(
-        TextInput,
-        {
-          label: "Confirmar nova senha",
-          control,
-          name: "confirmPassword",
-          type: "password",
-          placeholder: "Repita a nova senha"
-        }
-      )
-    ] }),
-    /* @__PURE__ */ jsx31(Actions, { children: /* @__PURE__ */ jsxs26(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
-      /* @__PURE__ */ jsx31(Save2, { size: 16 }),
+  return /* @__PURE__ */ jsxs27(Wrap3, { children: [
+    /* @__PURE__ */ jsx32(PageHeader, { title: "Alterar senha", back }),
+    /* @__PURE__ */ jsx32(Section, { children: /* @__PURE__ */ jsx32(PasswordFields, { control }) }),
+    /* @__PURE__ */ jsx32(Actions, { children: /* @__PURE__ */ jsxs27(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
+      /* @__PURE__ */ jsx32(Save2, { size: 16 }),
       "Salvar nova senha"
     ] }) }),
     toast
@@ -4230,7 +4246,7 @@ var forgotPasswordSchema = z4.object({
 });
 
 // src/pages/ForgotPasswordForm/index.tsx
-import { Fragment as Fragment8, jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
 function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
   const { submitting, sent, error, handleSubmit: submit } = useForgotPassword(resetPasswordPath);
   const navigate = useNavigate5();
@@ -4238,18 +4254,18 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
     resolver: zodResolver4(forgotPasswordSchema),
     defaultValues: { email: "" }
   });
-  return /* @__PURE__ */ jsxs27(Fragment8, { children: [
-    /* @__PURE__ */ jsxs27(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
-      /* @__PURE__ */ jsx32(ArrowLeft2, { size: 16 }),
+  return /* @__PURE__ */ jsxs28(Fragment9, { children: [
+    /* @__PURE__ */ jsxs28(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
+      /* @__PURE__ */ jsx33(ArrowLeft2, { size: 16 }),
       "Voltar para o login"
     ] }),
-    /* @__PURE__ */ jsxs27(FormHeader, { children: [
-      /* @__PURE__ */ jsx32(FormTitle, { children: "Esqueci minha senha" }),
-      /* @__PURE__ */ jsx32(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
+    /* @__PURE__ */ jsxs28(FormHeader, { children: [
+      /* @__PURE__ */ jsx33(FormTitle, { children: "Esqueci minha senha" }),
+      /* @__PURE__ */ jsx33(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
     ] }),
-    sent ? /* @__PURE__ */ jsx32(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ jsxs27(Form2, { onSubmit: handleSubmit(submit), children: [
-      /* @__PURE__ */ jsx32(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
-      /* @__PURE__ */ jsxs27(
+    sent ? /* @__PURE__ */ jsx33(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ jsxs28(Form2, { onSubmit: handleSubmit(submit), children: [
+      /* @__PURE__ */ jsx33(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
+      /* @__PURE__ */ jsxs28(
         SubmitButton,
         {
           variant: "primary",
@@ -4260,12 +4276,12 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
           loadingText: "Enviando...",
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ jsx32(Send, { size: 16 }),
+            /* @__PURE__ */ jsx33(Send, { size: 16 }),
             "Enviar link"
           ]
         }
       ),
-      error && /* @__PURE__ */ jsx32(ErrorMsg, { children: error })
+      error && /* @__PURE__ */ jsx33(ErrorMsg, { children: error })
     ] })
   ] });
 }
@@ -4276,7 +4292,7 @@ import { zodResolver as zodResolver5 } from "@hookform/resolvers/zod";
 import { useForm as useForm5 } from "react-hook-form";
 import { useNavigate as useNavigate6 } from "react-router-dom";
 import { Save as Save3 } from "lucide-react";
-import { Fragment as Fragment9, jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Fragment as Fragment10, jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
 function ResetPasswordForm({ loginPath }) {
   const { user, loading, updatePassword, logout } = useAuthCtx();
   const navigate = useNavigate6();
@@ -4300,42 +4316,22 @@ function ResetPasswordForm({ loginPath }) {
     setDone(true);
   };
   const invalidLink = !done && !loading && !user;
-  return /* @__PURE__ */ jsxs28(Fragment9, { children: [
-    /* @__PURE__ */ jsxs28(FormHeader, { children: [
-      /* @__PURE__ */ jsx33(FormTitle, { children: "Nova senha" }),
-      /* @__PURE__ */ jsx33(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
+  return /* @__PURE__ */ jsxs29(Fragment10, { children: [
+    /* @__PURE__ */ jsxs29(FormHeader, { children: [
+      /* @__PURE__ */ jsx34(FormTitle, { children: "Nova senha" }),
+      /* @__PURE__ */ jsx34(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
     ] }),
-    done && /* @__PURE__ */ jsxs28(Fragment9, { children: [
-      /* @__PURE__ */ jsx33(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
-      /* @__PURE__ */ jsx33(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
+    done && /* @__PURE__ */ jsxs29(Fragment10, { children: [
+      /* @__PURE__ */ jsx34(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
+      /* @__PURE__ */ jsx34(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
     ] }),
-    invalidLink && /* @__PURE__ */ jsxs28(Fragment9, { children: [
-      /* @__PURE__ */ jsx33(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
-      /* @__PURE__ */ jsx33(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
+    invalidLink && /* @__PURE__ */ jsxs29(Fragment10, { children: [
+      /* @__PURE__ */ jsx34(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
+      /* @__PURE__ */ jsx34(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
     ] }),
-    !done && !invalidLink && /* @__PURE__ */ jsxs28(Form2, { onSubmit: handleSubmit(onSubmit), children: [
-      /* @__PURE__ */ jsx33(
-        TextInput,
-        {
-          label: "Nova senha",
-          control,
-          name: "password",
-          type: "password",
-          autoFocus: true,
-          placeholder: "M\xEDnimo 6 caracteres"
-        }
-      ),
-      /* @__PURE__ */ jsx33(
-        TextInput,
-        {
-          label: "Confirmar nova senha",
-          control,
-          name: "confirmPassword",
-          type: "password",
-          placeholder: "Repita a nova senha"
-        }
-      ),
-      /* @__PURE__ */ jsxs28(
+    !done && !invalidLink && /* @__PURE__ */ jsxs29(Form2, { onSubmit: handleSubmit(onSubmit), children: [
+      /* @__PURE__ */ jsx34(PasswordFields, { control, autoFocus: true }),
+      /* @__PURE__ */ jsxs29(
         SubmitButton,
         {
           variant: "primary",
@@ -4345,7 +4341,7 @@ function ResetPasswordForm({ loginPath }) {
           loading: isSubmitting,
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ jsx33(Save3, { size: 16 }),
+            /* @__PURE__ */ jsx34(Save3, { size: 16 }),
             "Salvar nova senha"
           ]
         }
@@ -4458,18 +4454,18 @@ var Choices = styled35.div`
 `;
 
 // src/components/YesNoPrompt/index.tsx
-import { jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
 function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabel = "Sim", noLabel = "N\xE3o" }) {
-  return /* @__PURE__ */ jsxs29(Box4, { children: [
-    /* @__PURE__ */ jsxs29(Text, { children: [
-      /* @__PURE__ */ jsx34(Label3, { children: label }),
-      /* @__PURE__ */ jsx34(Subject, { children: subject })
+  return /* @__PURE__ */ jsxs30(Box4, { children: [
+    /* @__PURE__ */ jsxs30(Text, { children: [
+      /* @__PURE__ */ jsx35(Label3, { children: label }),
+      /* @__PURE__ */ jsx35(Subject, { children: subject })
     ] }),
-    /* @__PURE__ */ jsxs29(Choices, { children: [
-      /* @__PURE__ */ jsx34(
+    /* @__PURE__ */ jsxs30(Choices, { children: [
+      /* @__PURE__ */ jsx35(
         IconButton,
         {
-          icon: /* @__PURE__ */ jsx34(Check3, { size: 18 }),
+          icon: /* @__PURE__ */ jsx35(Check3, { size: 18 }),
           iconPosition: "center",
           variant: value === true ? "primary" : "secondary",
           title: yesLabel,
@@ -4479,10 +4475,10 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
           onClick: () => onChange(true)
         }
       ),
-      /* @__PURE__ */ jsx34(
+      /* @__PURE__ */ jsx35(
         IconButton,
         {
-          icon: /* @__PURE__ */ jsx34(X5, { size: 18 }),
+          icon: /* @__PURE__ */ jsx35(X5, { size: 18 }),
           iconPosition: "center",
           variant: value === false ? "danger" : "secondary",
           title: noLabel,
@@ -4524,6 +4520,7 @@ export {
   MultiSelect,
   PageHeader,
   Pagination,
+  PasswordFields,
   ProfilePage,
   RadioGroup,
   RawSelect,

@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router-dom';
 // Libs
 import { Save } from 'lucide-react';
 // Components
-import { TextInput } from '../../components/Inputs/TextInput';
 import { useAuthCtx } from '../../hooks/useAuth';
 // Local
 import {
@@ -19,6 +18,7 @@ import {
   SubmitButton,
   SuccessMsg,
 } from '../LoginForm/styles';
+import { PasswordFields } from '../ChangePasswordPage/PasswordFields';
 import { PasswordFormValues, passwordSchema } from '../ChangePasswordPage/validators';
 
 export interface ResetPasswordFormProps {
@@ -78,21 +78,7 @@ export function ResetPasswordForm({ loginPath }: ResetPasswordFormProps) {
 
       {!done && !invalidLink && (
         <Form onSubmit={handleSubmit(onSubmit)}>
-          <TextInput
-            label="Nova senha"
-            control={control}
-            name="password"
-            type="password"
-            autoFocus
-            placeholder="Mínimo 6 caracteres"
-          />
-          <TextInput
-            label="Confirmar nova senha"
-            control={control}
-            name="confirmPassword"
-            type="password"
-            placeholder="Repita a nova senha"
-          />
+          <PasswordFields control={control} autoFocus />
           <SubmitButton
             variant="primary"
             size="lg"

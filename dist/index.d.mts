@@ -33,13 +33,13 @@ interface OptionsProps<T extends string> extends CommonProps {
 type BottomSheetProps<T extends string> = ContentProps | OptionsProps<T>;
 declare function BottomSheet<T extends string = string>(props: BottomSheetProps<T>): react.JSX.Element;
 
-interface Props$5 {
+interface Props$6 {
     icon: string;
     alt: string;
     name: string;
     to?: string;
 }
-declare function Brand({ icon, alt, name, to }: Props$5): react.JSX.Element;
+declare function Brand({ icon, alt, name, to }: Props$6): react.JSX.Element;
 
 declare const Card: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<styled_components.FastOmit<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "$hoverable"> & {
     $hoverable?: boolean | undefined;
@@ -85,14 +85,14 @@ declare const IconButton: react.ForwardRefExoticComponent<IconButtonProps & reac
 
 type InfoBoxVariant = 'info' | 'warning' | 'success';
 
-interface Props$4 {
+interface Props$5 {
     variant?: InfoBoxVariant;
     icon?: LucideIcon;
     title?: react__default.ReactNode;
     children?: react__default.ReactNode;
     style?: react__default.CSSProperties;
 }
-declare function InfoBox({ variant, icon, title, children, style }: Props$4): react__default.JSX.Element;
+declare function InfoBox({ variant, icon, title, children, style }: Props$5): react__default.JSX.Element;
 
 interface LinkButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     /** Optional leading icon — pass a lucide-react icon element, e.g. <X size={16} />. */
@@ -245,8 +245,8 @@ interface TextFieldProps<T extends FieldValues, N extends FieldPath<T>> extends 
     mask?: TextMask;
 }
 
-type Props$3<T extends FieldValues, N extends FieldPath<T>> = TextFieldProps<T, N> | CurrencyFieldProps<T, N>;
-declare function TextInput<T extends FieldValues, N extends FieldPath<T>>(props: Props$3<T, N>): react.JSX.Element;
+type Props$4<T extends FieldValues, N extends FieldPath<T>> = TextFieldProps<T, N> | CurrencyFieldProps<T, N>;
+declare function TextInput<T extends FieldValues, N extends FieldPath<T>>(props: Props$4<T, N>): react.JSX.Element;
 
 type ModalVariant = 'dialog' | 'drawer' | 'drawer-wide';
 declare const ModalActions: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, never> & Partial<Pick<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, never>>> & string;
@@ -259,13 +259,13 @@ declare function ModalTitle({ children, onClose }: ModalTitleProps): react__defa
 declare function ModalFooter({ children }: {
     children: react__default.ReactNode;
 }): react__default.JSX.Element;
-interface Props$2 {
+interface Props$3 {
     children: react__default.ReactNode;
     close: () => void;
     variant?: ModalVariant;
     fullScreenOnMobile?: boolean;
 }
-declare function Modal({ children, close, variant, fullScreenOnMobile }: Props$2): react__default.JSX.Element;
+declare function Modal({ children, close, variant, fullScreenOnMobile }: Props$3): react__default.JSX.Element;
 
 interface PaginationProps {
     currentPage: number;
@@ -416,16 +416,22 @@ interface ProfilePageProps {
 }
 declare function ProfilePage({ roleLabel, changePasswordPath, onLogout, back }: ProfilePageProps): react.JSX.Element;
 
-interface Props$1 {
+interface Props$2 {
     back?: boolean;
 }
-declare function ChangePasswordPage({ back }: Props$1): react.JSX.Element;
+declare function ChangePasswordPage({ back }: Props$2): react.JSX.Element;
 
 declare const passwordSchema: z.ZodObject<{
     password: z.ZodString;
     confirmPassword: z.ZodString;
 }, z.core.$strip>;
 type PasswordFormValues = z.infer<typeof passwordSchema>;
+
+interface Props$1 {
+    control: Control<PasswordFormValues>;
+    autoFocus?: boolean;
+}
+declare function PasswordFields({ control, autoFocus }: Props$1): react.JSX.Element;
 
 interface ForgotPasswordFormProps {
     loginPath: string;
@@ -723,4 +729,4 @@ interface Props {
 }
 declare function YesNoPrompt({ label, subject, value, onChange, disabled, yesLabel, noLabel }: Props): react.JSX.Element;
 
-export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, fadeDown, fadeIn, fadeUp, fetchProfile, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, useToast };
+export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, PasswordFields, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, fadeDown, fadeIn, fadeUp, fetchProfile, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, useToast };

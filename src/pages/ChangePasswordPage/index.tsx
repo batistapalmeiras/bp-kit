@@ -5,12 +5,12 @@ import { useForm } from 'react-hook-form';
 import { Save } from 'lucide-react';
 // Components
 import { Button } from '../../components/Button';
-import { TextInput } from '../../components/Inputs/TextInput';
 import { PageHeader } from '../../components/PageHeader';
 import { useToast } from '../../components/Toast';
 // Local
 import { useAuthCtx } from '../../hooks/useAuth';
 import { Actions, Section, Wrap } from '../ProfilePage/styles';
+import { PasswordFields } from './PasswordFields';
 import { PasswordFormValues, passwordSchema } from './validators';
 
 interface Props {
@@ -47,14 +47,7 @@ export function ChangePasswordPage({ back = true }: Props) {
       <PageHeader title="Alterar senha" back={back} />
 
       <Section>
-        <TextInput label="Nova senha" control={control} name="password" type="password" placeholder="Mínimo 6 caracteres" />
-        <TextInput
-          label="Confirmar nova senha"
-          control={control}
-          name="confirmPassword"
-          type="password"
-          placeholder="Repita a nova senha"
-        />
+        <PasswordFields control={control} />
       </Section>
 
       <Actions>

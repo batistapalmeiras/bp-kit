@@ -58,6 +58,7 @@ __export(src_exports, {
   MultiSelect: () => MultiSelect,
   PageHeader: () => PageHeader,
   Pagination: () => Pagination,
+  PasswordFields: () => PasswordFields,
   ProfilePage: () => ProfilePage,
   RadioGroup: () => RadioGroup,
   RawSelect: () => RawSelect,
@@ -4250,6 +4251,34 @@ var import_zod6 = require("@hookform/resolvers/zod");
 var import_react_hook_form7 = require("react-hook-form");
 var import_lucide_react14 = require("lucide-react");
 
+// src/pages/ChangePasswordPage/PasswordFields.tsx
+var import_jsx_runtime32 = require("react/jsx-runtime");
+function PasswordFields({ control, autoFocus }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      TextInput,
+      {
+        label: "Nova senha",
+        control,
+        name: "password",
+        type: "password",
+        autoFocus,
+        placeholder: "M\xEDnimo 6 caracteres"
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+      TextInput,
+      {
+        label: "Confirmar nova senha",
+        control,
+        name: "confirmPassword",
+        type: "password",
+        placeholder: "Repita a nova senha"
+      }
+    )
+  ] });
+}
+
 // src/pages/ChangePasswordPage/validators/schema.ts
 var import_zod5 = require("zod");
 var passwordSchema = import_zod5.z.object({
@@ -4261,7 +4290,7 @@ var passwordSchema = import_zod5.z.object({
 });
 
 // src/pages/ChangePasswordPage/index.tsx
-var import_jsx_runtime32 = require("react/jsx-runtime");
+var import_jsx_runtime33 = require("react/jsx-runtime");
 function ChangePasswordPage({ back = true }) {
   const { updatePassword } = useAuthCtx();
   const { show: showToast, toast } = useToast();
@@ -4284,23 +4313,11 @@ function ChangePasswordPage({ back = true }) {
     showToast("Senha atualizada com sucesso.");
     reset();
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Wrap3, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PageHeader, { title: "Alterar senha", back }),
-    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Section, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(TextInput, { label: "Nova senha", control, name: "password", type: "password", placeholder: "M\xEDnimo 6 caracteres" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
-        TextInput,
-        {
-          label: "Confirmar nova senha",
-          control,
-          name: "confirmPassword",
-          type: "password",
-          placeholder: "Repita a nova senha"
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_lucide_react14.Save, { size: 16 }),
+  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Wrap3, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(PageHeader, { title: "Alterar senha", back }),
+    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Section, { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(PasswordFields, { control }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_lucide_react14.Save, { size: 16 }),
       "Salvar nova senha"
     ] }) }),
     toast
@@ -4342,7 +4359,7 @@ var forgotPasswordSchema = import_zod7.z.object({
 });
 
 // src/pages/ForgotPasswordForm/index.tsx
-var import_jsx_runtime33 = require("react/jsx-runtime");
+var import_jsx_runtime34 = require("react/jsx-runtime");
 function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
   const { submitting, sent, error, handleSubmit: submit } = useForgotPassword(resetPasswordPath);
   const navigate = (0, import_react_router_dom7.useNavigate)();
@@ -4350,18 +4367,18 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
     resolver: (0, import_zod8.zodResolver)(forgotPasswordSchema),
     defaultValues: { email: "" }
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_lucide_react15.ArrowLeft, { size: 16 }),
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_lucide_react15.ArrowLeft, { size: 16 }),
       "Voltar para o login"
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(FormHeader, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(FormTitle, { children: "Esqueci minha senha" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(FormHeader, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FormTitle, { children: "Esqueci minha senha" }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
     ] }),
-    sent ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Form2, { onSubmit: handleSubmit(submit), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(
+    sent ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Form2, { onSubmit: handleSubmit(submit), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
         SubmitButton,
         {
           variant: "primary",
@@ -4372,12 +4389,12 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
           loadingText: "Enviando...",
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_lucide_react15.Send, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_lucide_react15.Send, { size: 16 }),
             "Enviar link"
           ]
         }
       ),
-      error && /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(ErrorMsg, { children: error })
+      error && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ErrorMsg, { children: error })
     ] })
   ] });
 }
@@ -4388,7 +4405,7 @@ var import_zod9 = require("@hookform/resolvers/zod");
 var import_react_hook_form9 = require("react-hook-form");
 var import_react_router_dom8 = require("react-router-dom");
 var import_lucide_react16 = require("lucide-react");
-var import_jsx_runtime34 = require("react/jsx-runtime");
+var import_jsx_runtime35 = require("react/jsx-runtime");
 function ResetPasswordForm({ loginPath }) {
   const { user, loading, updatePassword, logout } = useAuthCtx();
   const navigate = (0, import_react_router_dom8.useNavigate)();
@@ -4412,42 +4429,22 @@ function ResetPasswordForm({ loginPath }) {
     setDone(true);
   };
   const invalidLink = !done && !loading && !user;
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(FormHeader, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FormTitle, { children: "Nova senha" }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(FormHeader, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormTitle, { children: "Nova senha" }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
     ] }),
-    done && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
+    done && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
     ] }),
-    invalidLink && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
+    invalidLink && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
     ] }),
-    !done && !invalidLink && /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Form2, { onSubmit: handleSubmit(onSubmit), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-        TextInput,
-        {
-          label: "Nova senha",
-          control,
-          name: "password",
-          type: "password",
-          autoFocus: true,
-          placeholder: "M\xEDnimo 6 caracteres"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
-        TextInput,
-        {
-          label: "Confirmar nova senha",
-          control,
-          name: "confirmPassword",
-          type: "password",
-          placeholder: "Repita a nova senha"
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+    !done && !invalidLink && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(Form2, { onSubmit: handleSubmit(onSubmit), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PasswordFields, { control, autoFocus: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
         SubmitButton,
         {
           variant: "primary",
@@ -4457,7 +4454,7 @@ function ResetPasswordForm({ loginPath }) {
           loading: isSubmitting,
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_lucide_react16.Save, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_lucide_react16.Save, { size: 16 }),
             "Salvar nova senha"
           ]
         }
@@ -4570,18 +4567,18 @@ var Choices = import_styled_components39.default.div`
 `;
 
 // src/components/YesNoPrompt/index.tsx
-var import_jsx_runtime35 = require("react/jsx-runtime");
+var import_jsx_runtime36 = require("react/jsx-runtime");
 function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabel = "Sim", noLabel = "N\xE3o" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(Box4, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(Text, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Label3, { children: label }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Subject, { children: subject })
+  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Box4, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Text, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Label3, { children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Subject, { children: subject })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(Choices, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Choices, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
         IconButton,
         {
-          icon: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_lucide_react17.Check, { size: 18 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react17.Check, { size: 18 }),
           iconPosition: "center",
           variant: value === true ? "primary" : "secondary",
           title: yesLabel,
@@ -4591,10 +4588,10 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
           onClick: () => onChange(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
         IconButton,
         {
-          icon: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_lucide_react17.X, { size: 18 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react17.X, { size: 18 }),
           iconPosition: "center",
           variant: value === false ? "danger" : "secondary",
           title: noLabel,
@@ -4637,6 +4634,7 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
   MultiSelect,
   PageHeader,
   Pagination,
+  PasswordFields,
   ProfilePage,
   RadioGroup,
   RawSelect,
