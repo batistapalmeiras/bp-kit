@@ -58,15 +58,9 @@ export function ChangePasswordPage({ back = true }: Props) {
       </Section>
 
       <Actions>
-        <Button variant="primary" size="md" onClick={handleSubmit(onSubmit)} disabled={isSubmitting}>
-          {isSubmitting ? (
-            'Salvando...'
-          ) : (
-            <>
-              <Save size={16} />
-              Salvar nova senha
-            </>
-          )}
+        <Button variant="primary" size="md" onClick={handleSubmit(onSubmit)} loading={isSubmitting}>
+          <Save size={16} />
+          Salvar nova senha
         </Button>
       </Actions>
       {toast}

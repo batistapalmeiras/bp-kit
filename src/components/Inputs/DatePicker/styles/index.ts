@@ -49,7 +49,7 @@ export const CalendarButton = styled.button`
 `;
 
 export const DatePanel = styled(Panel)`
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     position: fixed;
     inset: 0;
     z-index: 1100;
@@ -64,7 +64,7 @@ export const DatePanel = styled(Panel)`
 export const FullScreenBar = styled.div<{ $scrolled: boolean }>`
   display: none;
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     position: sticky;
     top: calc(-1 * ${({ theme }) => theme.spacing.base});
     z-index: 1;
@@ -133,7 +133,7 @@ export const DayCell = styled.button<{ $selected?: boolean; $today?: boolean }>`
   cursor: pointer;
   transition: background 0.15s;
 
-  @media (max-width: 744px) {
+  @media ${({ theme }) => theme.media.mobile} {
     width: 100%;
     height: 48px;
   }

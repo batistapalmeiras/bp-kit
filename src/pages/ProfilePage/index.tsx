@@ -67,9 +67,9 @@ export function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = tr
       </Section>
 
       <Actions>
-        <Button variant="primary" size="md" onClick={handleSubmit(onSubmit)} disabled={isSubmitting}>
+        <Button variant="primary" size="md" onClick={handleSubmit(onSubmit)} loading={isSubmitting}>
           <Save size={16} />
-          {isSubmitting ? 'Salvando...' : 'Salvar alterações'}
+          Salvar alterações
         </Button>
       </Actions>
 

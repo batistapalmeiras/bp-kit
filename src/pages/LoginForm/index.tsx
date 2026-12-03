@@ -134,8 +134,8 @@ export function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }: Logi
               Esqueci minha senha
             </ForgotLink>
           )}
-          <SubmitButton variant="primary" size="lg" fullWidth type="submit" disabled={submitting}>
-            {submitting ? 'Entrando...' : 'Entrar'}
+          <SubmitButton variant="primary" size="lg" fullWidth type="submit" loading={submitting} loadingText="Entrando...">
+            Entrar
           </SubmitButton>
           {error && <ErrorMsg>{error}</ErrorMsg>}
         </Form>

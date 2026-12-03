@@ -44,6 +44,174 @@ function useScrollLock() {
   }, []);
 }
 
+// src/styles/theme.ts
+var theme = {
+  colors: {
+    primary: "#78b9a4",
+    primaryActive: "#5a9d88",
+    primaryDisabled: "#c2dbd4",
+    primarySoft: "#E8F2EE",
+    primaryErrorText: "#c13515",
+    luxe: "#2d6a58",
+    ink: "#1C2421",
+    body: "#3D4643",
+    muted: "#5E6864",
+    mutedSoft: "#8A9590",
+    hairline: "#E3E7E5",
+    hairlineSoft: "#EEF1EF",
+    borderStrong: "#D5DBD8",
+    canvas: "#ffffff",
+    surfaceSoft: "#F6F7F6",
+    surfaceStrong: "#F2F4F3",
+    onPrimary: "#ffffff",
+    onDark: "#ffffff",
+    // Semantic status / feedback (surface = background, border, and foreground/text)
+    success: "#1a7a4a",
+    successSurface: "#f0faf5",
+    successBorder: "#b6e8cf",
+    warning: "#b45309",
+    warningSurface: "#fffbeb",
+    warningBorder: "#fde68a",
+    info: "#3b82f6",
+    infoSurface: "#eff6ff",
+    infoBorder: "#bfdbfe",
+    danger: "#ef4444"
+  },
+  typography: {
+    fontFamily: "Inter, -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif",
+    displayXl: {
+      fontSize: "28px",
+      fontWeight: 700,
+      lineHeight: 1.43,
+      letterSpacing: "0"
+    },
+    displayMd: {
+      fontSize: "21px",
+      fontWeight: 700,
+      lineHeight: 1.43,
+      letterSpacing: "0"
+    },
+    displaySm: {
+      fontSize: "20px",
+      fontWeight: 600,
+      lineHeight: 1.2,
+      letterSpacing: "-0.18px"
+    },
+    titleMd: {
+      fontSize: "16px",
+      fontWeight: 600,
+      lineHeight: 1.25,
+      letterSpacing: "0"
+    },
+    titleSm: {
+      fontSize: "16px",
+      fontWeight: 500,
+      lineHeight: 1.25,
+      letterSpacing: "0"
+    },
+    bodyMd: {
+      fontSize: "16px",
+      fontWeight: 400,
+      lineHeight: 1.5,
+      letterSpacing: "0"
+    },
+    bodySm: {
+      fontSize: "14px",
+      fontWeight: 400,
+      lineHeight: 1.43,
+      letterSpacing: "0"
+    },
+    caption: {
+      fontSize: "14px",
+      fontWeight: 500,
+      lineHeight: 1.29,
+      letterSpacing: "0"
+    },
+    captionSm: {
+      fontSize: "13px",
+      fontWeight: 400,
+      lineHeight: 1.23,
+      letterSpacing: "0"
+    },
+    badge: {
+      fontSize: "11px",
+      fontWeight: 600,
+      lineHeight: 1.18,
+      letterSpacing: "0"
+    },
+    microLabel: {
+      fontSize: "12px",
+      fontWeight: 700,
+      lineHeight: 1.33,
+      letterSpacing: "0"
+    },
+    buttonMd: {
+      fontSize: "16px",
+      fontWeight: 500,
+      lineHeight: 1.25,
+      letterSpacing: "0"
+    },
+    buttonSm: {
+      fontSize: "14px",
+      fontWeight: 500,
+      lineHeight: 1.29,
+      letterSpacing: "0"
+    },
+    link: {
+      fontSize: "14px",
+      fontWeight: 400,
+      lineHeight: 1.43,
+      letterSpacing: "0"
+    },
+    navLink: {
+      fontSize: "16px",
+      fontWeight: 600,
+      lineHeight: 1.25,
+      letterSpacing: "0"
+    }
+  },
+  rounded: {
+    none: "0px",
+    xs: "4px",
+    sm: "8px",
+    md: "14px",
+    lg: "20px",
+    xl: "32px",
+    full: "9999px"
+  },
+  spacing: {
+    xxs: "2px",
+    xs: "4px",
+    sm: "8px",
+    md: "12px",
+    base: "16px",
+    lg: "24px",
+    xl: "32px",
+    xxl: "48px",
+    section: "64px"
+  },
+  gradients: {
+    primary: "linear-gradient(135deg, #78b9a4, color-mix(in srgb, #78b9a4 92%, black))",
+    primaryActive: "linear-gradient(135deg, #5a9d88, color-mix(in srgb, #5a9d88 92%, black))",
+    primaryDisabled: "linear-gradient(135deg, #c2dbd4, color-mix(in srgb, #c2dbd4 92%, black))"
+  },
+  shadows: {
+    sm: "rgba(0, 0, 0, 0.08) 0px 1px 2px 0px",
+    md: "rgba(0, 0, 0, 0.12) 0px 6px 16px 0px",
+    lg: "rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0"
+  },
+  breakpoints: {
+    mobile: "744px",
+    tablet: "1128px",
+    desktop: "1440px"
+  },
+  media: {
+    mobile: "(max-width: 744px)",
+    aboveMobile: "(min-width: 745px)",
+    aboveTablet: "(min-width: 1128px)"
+  }
+};
+
 // src/components/BottomSheet/styles/BottomSheet.ts
 import styled from "styled-components";
 
@@ -189,7 +357,6 @@ var Option = styled.button`
 
 // src/components/BottomSheet/index.tsx
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
-var SHEET_MEDIA = "(max-width: 744px)";
 function CenteredDialog({ label, onClose, children }) {
   useScrollLock();
   return createPortal(
@@ -212,7 +379,7 @@ function SheetPanel({ half, onClose, children }) {
 }
 function BottomSheet(props) {
   const { title, onClose, height = "content" } = props;
-  const asSheet = useMediaQuery(SHEET_MEDIA);
+  const asSheet = useMediaQuery(theme.media.mobile);
   useEffect3(() => {
     const onKeyDown = (e) => {
       if (e.key === "Escape") onClose();
@@ -317,6 +484,46 @@ var Card = styled3.div`
 // src/components/Button/index.tsx
 import { forwardRef } from "react";
 
+// src/text/actions.ts
+var actions = {
+  cancel: "Cancelar",
+  confirm: "Confirmar",
+  remove: "Remover",
+  actionsColumn: "A\xE7\xF5es"
+};
+
+// src/text/fields.ts
+var fields = {
+  name: "Nome",
+  fullName: "Nome completo",
+  email: "E-mail",
+  emailPlaceholder: "seu@email.com",
+  phone: "Telefone",
+  status: "Status",
+  password: "Senha"
+};
+
+// src/text/validation.ts
+var validation = {
+  required: (what) => `Informe ${what}`,
+  selectRequired: (what) => `Selecione ${what}`,
+  emailInvalid: "E-mail inv\xE1lido",
+  phoneIncomplete: "Telefone incompleto",
+  cpfInvalid: "CPF inv\xE1lido. Confira os n\xFAmeros.",
+  passwordMin: "A senha deve ter pelo menos 6 caracteres",
+  passwordMismatch: "As senhas n\xE3o coincidem",
+  passwordSameAsOld: "A nova senha deve ser diferente da senha atual"
+};
+
+// src/text/feedback.ts
+var feedback = {
+  loadError: "Erro ao carregar",
+  saving: "Salvando..."
+};
+
+// src/text/index.ts
+var text = { actions, fields, validation, feedback };
+
 // src/components/Button/styles/Button.ts
 import styled4 from "styled-components";
 
@@ -402,8 +609,31 @@ var StyledButton = styled4.button`
 
 // src/components/Button/index.tsx
 import { jsx as jsx3 } from "react/jsx-runtime";
-var Button = forwardRef(function Button2({ variant = "primary", size = "md", fullWidth = false, type = "button", children, ...rest }, ref) {
-  return /* @__PURE__ */ jsx3(StyledButton, { ref, type, $variant: variant, $size: size, $fullWidth: fullWidth, ...rest, children });
+var Button = forwardRef(function Button2({
+  variant = "primary",
+  size = "md",
+  fullWidth = false,
+  type = "button",
+  loading = false,
+  loadingText = text.feedback.saving,
+  disabled,
+  children,
+  ...rest
+}, ref) {
+  return /* @__PURE__ */ jsx3(
+    StyledButton,
+    {
+      ref,
+      type,
+      $variant: variant,
+      $size: size,
+      $fullWidth: fullWidth,
+      disabled: disabled || loading,
+      "aria-busy": loading || void 0,
+      ...rest,
+      children: loading ? loadingText : children
+    }
+  );
 });
 
 // src/components/Typography/styles/Typography.ts
@@ -1056,7 +1286,7 @@ var CalendarButton = styled16.button`
   }
 `;
 var DatePanel = styled16(Panel)`
-  @media (max-width: 744px) {
+  @media ${({ theme: theme2 }) => theme2.media.mobile} {
     position: fixed;
     inset: 0;
     z-index: 1100;
@@ -1070,7 +1300,7 @@ var DatePanel = styled16(Panel)`
 var FullScreenBar = styled16.div`
   display: none;
 
-  @media (max-width: 744px) {
+  @media ${({ theme: theme2 }) => theme2.media.mobile} {
     position: sticky;
     top: calc(-1 * ${({ theme: theme2 }) => theme2.spacing.base});
     z-index: 1;
@@ -1134,7 +1364,7 @@ var DayCell = styled16.button`
   cursor: pointer;
   transition: background 0.15s;
 
-  @media (max-width: 744px) {
+  @media ${({ theme: theme2 }) => theme2.media.mobile} {
     width: 100%;
     height: 48px;
   }
@@ -1182,7 +1412,7 @@ function CalendarPanel({ label, selected, isDateDisabled, onSelect, onClose }) {
   const [scrolled, setScrolled] = useState2(false);
   const [viewDate, setViewDate] = useState2(() => selected != null ? selected : firstAvailableDate(isDateDisabled));
   const [pageStart, setPageStart] = useState2(() => firstYearOfPage(viewDate.getFullYear()));
-  const fullScreen = useMediaQuery("(max-width: 744px)");
+  const fullScreen = useMediaQuery(theme.media.mobile);
   const viewYear = viewDate.getFullYear();
   const viewMonth = viewDate.getMonth();
   const todayKey = toDateKey(/* @__PURE__ */ new Date());
@@ -2451,7 +2681,7 @@ var Overlay2 = styled24.div`
   z-index: 1000;
   animation: ${fadeIn} 0.2s ease;
 
-  @media (min-width: 745px) {
+  @media ${({ theme: theme2 }) => theme2.media.aboveMobile} {
     justify-content: ${({ $variant }) => $variant === "dialog" ? "center" : "flex-end"};
   }
 `;
@@ -2496,7 +2726,7 @@ var Box3 = styled24.div`
      the screen instead of hugging the edge — for a form substantial enough
      that 440px feels cramped. */
   ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && css7`
-        @media (min-width: 745px) {
+        @media ${({ theme: theme2 }) => theme2.media.aboveMobile} {
           --modal-x: 32px;
           --modal-top: 32px;
           --modal-bottom: 32px;
@@ -2511,7 +2741,7 @@ var Box3 = styled24.div`
   /* Opt-in via fullScreenOnMobile (see useModal) — on phones the modal fills
      the whole screen instead of hugging the bottom. */
   ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && css7`
-        @media (max-width: 744px) {
+        @media ${({ theme: theme2 }) => theme2.media.mobile} {
           --modal-x: 20px;
           --modal-top: 24px;
           --modal-bottom: 24px;
@@ -2762,7 +2992,7 @@ var Wrapper7 = styled26.div`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.md};
 
   ${({ $compact, theme: theme2 }) => $compact && `
-    @media (max-width: 744px) {
+    @media ${theme2.media.mobile} {
       display: flex;
       align-items: center;
       gap: ${theme2.spacing.sm};
@@ -2785,8 +3015,8 @@ var Back = styled26.button`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.sm};
   flex-shrink: 0;
 
-  ${({ $compact }) => $compact && `
-    @media (max-width: 744px) {
+  ${({ $compact, theme: theme2 }) => $compact && `
+    @media ${theme2.media.mobile} {
       margin-bottom: 0;
     }
   `}
@@ -2824,7 +3054,7 @@ var Title3 = styled26.h2`
   line-height: 1.2;
 
   ${({ $compact, theme: theme2 }) => $compact && `
-    @media (max-width: 744px) {
+    @media ${theme2.media.mobile} {
       font-size: ${theme2.typography.titleMd.fontSize};
       overflow: hidden;
       text-overflow: ellipsis;
@@ -2837,8 +3067,8 @@ var Subtitle = styled26.div`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 
-  ${({ $compact }) => $compact && `
-    @media (max-width: 744px) {
+  ${({ $compact, theme: theme2 }) => $compact && `
+    @media ${theme2.media.mobile} {
       display: none;
     }
   `}
@@ -3472,45 +3702,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useNavigate as useNavigate3 } from "react-router-dom";
 
-// src/text/actions.ts
-var actions = {
-  cancel: "Cancelar",
-  confirm: "Confirmar",
-  remove: "Remover",
-  actionsColumn: "A\xE7\xF5es"
-};
-
-// src/text/fields.ts
-var fields = {
-  name: "Nome",
-  fullName: "Nome completo",
-  email: "E-mail",
-  emailPlaceholder: "seu@email.com",
-  phone: "Telefone",
-  status: "Status",
-  password: "Senha"
-};
-
-// src/text/validation.ts
-var validation = {
-  required: (what) => `Informe ${what}`,
-  selectRequired: (what) => `Selecione ${what}`,
-  emailInvalid: "E-mail inv\xE1lido",
-  phoneIncomplete: "Telefone incompleto",
-  cpfInvalid: "CPF inv\xE1lido. Confira os n\xFAmeros.",
-  passwordMin: "A senha deve ter pelo menos 6 caracteres",
-  passwordMismatch: "As senhas n\xE3o coincidem",
-  passwordSameAsOld: "A nova senha deve ser diferente da senha atual"
-};
-
-// src/text/feedback.ts
-var feedback = {
-  loadError: "Erro ao carregar"
-};
-
-// src/text/index.ts
-var text = { actions, fields, validation, feedback };
-
 // src/pages/LoginForm/hooks/useLogin.ts
 import { useEffect as useEffect8, useRef as useRef7, useState as useState11 } from "react";
 import { useNavigate as useNavigate2 } from "react-router-dom";
@@ -3808,7 +3999,7 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
         }
       ),
       forgotPasswordPath && /* @__PURE__ */ jsx29(ForgotLink, { type: "button", onClick: () => navigate(forgotPasswordPath), children: "Esqueci minha senha" }),
-      /* @__PURE__ */ jsx29(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", disabled: submitting, children: submitting ? "Entrando..." : "Entrar" }),
+      /* @__PURE__ */ jsx29(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", loading: submitting, loadingText: "Entrando...", children: "Entrar" }),
       error && /* @__PURE__ */ jsx29(ErrorMsg, { children: error })
     ] }),
     footerSlot
@@ -3926,9 +4117,9 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx30(Actions, { children: /* @__PURE__ */ jsxs25(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), disabled: isSubmitting, children: [
+    /* @__PURE__ */ jsx30(Actions, { children: /* @__PURE__ */ jsxs25(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
       /* @__PURE__ */ jsx30(Save, { size: 16 }),
-      isSubmitting ? "Salvando..." : "Salvar altera\xE7\xF5es"
+      "Salvar altera\xE7\xF5es"
     ] }) }),
     changePasswordPath && /* @__PURE__ */ jsxs25(Fragment7, { children: [
       /* @__PURE__ */ jsx30(Section, { children: /* @__PURE__ */ jsx30(SectionTitle, { children: "Seguran\xE7a" }) }),
@@ -3958,7 +4149,7 @@ var passwordSchema = z3.object({
 });
 
 // src/pages/ChangePasswordPage/index.tsx
-import { Fragment as Fragment8, jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
+import { jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
 function ChangePasswordPage({ back = true }) {
   const { updatePassword } = useAuthCtx();
   const { show: showToast, toast } = useToast();
@@ -3996,10 +4187,10 @@ function ChangePasswordPage({ back = true }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx31(Actions, { children: /* @__PURE__ */ jsx31(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), disabled: isSubmitting, children: isSubmitting ? "Salvando..." : /* @__PURE__ */ jsxs26(Fragment8, { children: [
+    /* @__PURE__ */ jsx31(Actions, { children: /* @__PURE__ */ jsxs26(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
       /* @__PURE__ */ jsx31(Save2, { size: 16 }),
       "Salvar nova senha"
-    ] }) }) }),
+    ] }) }),
     toast
   ] });
 }
@@ -4039,7 +4230,7 @@ var forgotPasswordSchema = z4.object({
 });
 
 // src/pages/ForgotPasswordForm/index.tsx
-import { Fragment as Fragment9, jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
 function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
   const { submitting, sent, error, handleSubmit: submit } = useForgotPassword(resetPasswordPath);
   const navigate = useNavigate5();
@@ -4047,7 +4238,7 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
     resolver: zodResolver4(forgotPasswordSchema),
     defaultValues: { email: "" }
   });
-  return /* @__PURE__ */ jsxs27(Fragment9, { children: [
+  return /* @__PURE__ */ jsxs27(Fragment8, { children: [
     /* @__PURE__ */ jsxs27(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
       /* @__PURE__ */ jsx32(ArrowLeft2, { size: 16 }),
       "Voltar para o login"
@@ -4058,19 +4249,20 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
     ] }),
     sent ? /* @__PURE__ */ jsx32(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ jsxs27(Form2, { onSubmit: handleSubmit(submit), children: [
       /* @__PURE__ */ jsx32(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
-      /* @__PURE__ */ jsx32(
+      /* @__PURE__ */ jsxs27(
         SubmitButton,
         {
           variant: "primary",
           size: "lg",
           fullWidth: true,
           type: "submit",
-          disabled: submitting,
+          loading: submitting,
+          loadingText: "Enviando...",
           style: { marginTop: 8 },
-          children: submitting ? "Enviando..." : /* @__PURE__ */ jsxs27(Fragment9, { children: [
+          children: [
             /* @__PURE__ */ jsx32(Send, { size: 16 }),
             "Enviar link"
-          ] })
+          ]
         }
       ),
       error && /* @__PURE__ */ jsx32(ErrorMsg, { children: error })
@@ -4084,7 +4276,7 @@ import { zodResolver as zodResolver5 } from "@hookform/resolvers/zod";
 import { useForm as useForm5 } from "react-hook-form";
 import { useNavigate as useNavigate6 } from "react-router-dom";
 import { Save as Save3 } from "lucide-react";
-import { Fragment as Fragment10, jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
 function ResetPasswordForm({ loginPath }) {
   const { user, loading, updatePassword, logout } = useAuthCtx();
   const navigate = useNavigate6();
@@ -4108,16 +4300,16 @@ function ResetPasswordForm({ loginPath }) {
     setDone(true);
   };
   const invalidLink = !done && !loading && !user;
-  return /* @__PURE__ */ jsxs28(Fragment10, { children: [
+  return /* @__PURE__ */ jsxs28(Fragment9, { children: [
     /* @__PURE__ */ jsxs28(FormHeader, { children: [
       /* @__PURE__ */ jsx33(FormTitle, { children: "Nova senha" }),
       /* @__PURE__ */ jsx33(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
     ] }),
-    done && /* @__PURE__ */ jsxs28(Fragment10, { children: [
+    done && /* @__PURE__ */ jsxs28(Fragment9, { children: [
       /* @__PURE__ */ jsx33(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
       /* @__PURE__ */ jsx33(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
     ] }),
-    invalidLink && /* @__PURE__ */ jsxs28(Fragment10, { children: [
+    invalidLink && /* @__PURE__ */ jsxs28(Fragment9, { children: [
       /* @__PURE__ */ jsx33(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
       /* @__PURE__ */ jsx33(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
     ] }),
@@ -4143,19 +4335,19 @@ function ResetPasswordForm({ loginPath }) {
           placeholder: "Repita a nova senha"
         }
       ),
-      /* @__PURE__ */ jsx33(
+      /* @__PURE__ */ jsxs28(
         SubmitButton,
         {
           variant: "primary",
           size: "lg",
           fullWidth: true,
           type: "submit",
-          disabled: isSubmitting,
+          loading: isSubmitting,
           style: { marginTop: 8 },
-          children: isSubmitting ? "Salvando..." : /* @__PURE__ */ jsxs28(Fragment10, { children: [
+          children: [
             /* @__PURE__ */ jsx33(Save3, { size: 16 }),
             "Salvar nova senha"
-          ] })
+          ]
         }
       )
     ] })
@@ -4226,169 +4418,6 @@ var GlobalStyles = createGlobalStyle`
   }
 `;
 var GlobalStyles_default = GlobalStyles;
-
-// src/styles/theme.ts
-var theme = {
-  colors: {
-    primary: "#78b9a4",
-    primaryActive: "#5a9d88",
-    primaryDisabled: "#c2dbd4",
-    primarySoft: "#E8F2EE",
-    primaryErrorText: "#c13515",
-    luxe: "#2d6a58",
-    ink: "#1C2421",
-    body: "#3D4643",
-    muted: "#5E6864",
-    mutedSoft: "#8A9590",
-    hairline: "#E3E7E5",
-    hairlineSoft: "#EEF1EF",
-    borderStrong: "#D5DBD8",
-    canvas: "#ffffff",
-    surfaceSoft: "#F6F7F6",
-    surfaceStrong: "#F2F4F3",
-    onPrimary: "#ffffff",
-    onDark: "#ffffff",
-    // Semantic status / feedback (surface = background, border, and foreground/text)
-    success: "#1a7a4a",
-    successSurface: "#f0faf5",
-    successBorder: "#b6e8cf",
-    warning: "#b45309",
-    warningSurface: "#fffbeb",
-    warningBorder: "#fde68a",
-    info: "#3b82f6",
-    infoSurface: "#eff6ff",
-    infoBorder: "#bfdbfe",
-    danger: "#ef4444"
-  },
-  typography: {
-    fontFamily: "Inter, -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif",
-    displayXl: {
-      fontSize: "28px",
-      fontWeight: 700,
-      lineHeight: 1.43,
-      letterSpacing: "0"
-    },
-    displayMd: {
-      fontSize: "21px",
-      fontWeight: 700,
-      lineHeight: 1.43,
-      letterSpacing: "0"
-    },
-    displaySm: {
-      fontSize: "20px",
-      fontWeight: 600,
-      lineHeight: 1.2,
-      letterSpacing: "-0.18px"
-    },
-    titleMd: {
-      fontSize: "16px",
-      fontWeight: 600,
-      lineHeight: 1.25,
-      letterSpacing: "0"
-    },
-    titleSm: {
-      fontSize: "16px",
-      fontWeight: 500,
-      lineHeight: 1.25,
-      letterSpacing: "0"
-    },
-    bodyMd: {
-      fontSize: "16px",
-      fontWeight: 400,
-      lineHeight: 1.5,
-      letterSpacing: "0"
-    },
-    bodySm: {
-      fontSize: "14px",
-      fontWeight: 400,
-      lineHeight: 1.43,
-      letterSpacing: "0"
-    },
-    caption: {
-      fontSize: "14px",
-      fontWeight: 500,
-      lineHeight: 1.29,
-      letterSpacing: "0"
-    },
-    captionSm: {
-      fontSize: "13px",
-      fontWeight: 400,
-      lineHeight: 1.23,
-      letterSpacing: "0"
-    },
-    badge: {
-      fontSize: "11px",
-      fontWeight: 600,
-      lineHeight: 1.18,
-      letterSpacing: "0"
-    },
-    microLabel: {
-      fontSize: "12px",
-      fontWeight: 700,
-      lineHeight: 1.33,
-      letterSpacing: "0"
-    },
-    buttonMd: {
-      fontSize: "16px",
-      fontWeight: 500,
-      lineHeight: 1.25,
-      letterSpacing: "0"
-    },
-    buttonSm: {
-      fontSize: "14px",
-      fontWeight: 500,
-      lineHeight: 1.29,
-      letterSpacing: "0"
-    },
-    link: {
-      fontSize: "14px",
-      fontWeight: 400,
-      lineHeight: 1.43,
-      letterSpacing: "0"
-    },
-    navLink: {
-      fontSize: "16px",
-      fontWeight: 600,
-      lineHeight: 1.25,
-      letterSpacing: "0"
-    }
-  },
-  rounded: {
-    none: "0px",
-    xs: "4px",
-    sm: "8px",
-    md: "14px",
-    lg: "20px",
-    xl: "32px",
-    full: "9999px"
-  },
-  spacing: {
-    xxs: "2px",
-    xs: "4px",
-    sm: "8px",
-    md: "12px",
-    base: "16px",
-    lg: "24px",
-    xl: "32px",
-    xxl: "48px",
-    section: "64px"
-  },
-  gradients: {
-    primary: "linear-gradient(135deg, #78b9a4, color-mix(in srgb, #78b9a4 92%, black))",
-    primaryActive: "linear-gradient(135deg, #5a9d88, color-mix(in srgb, #5a9d88 92%, black))",
-    primaryDisabled: "linear-gradient(135deg, #c2dbd4, color-mix(in srgb, #c2dbd4 92%, black))"
-  },
-  shadows: {
-    sm: "rgba(0, 0, 0, 0.08) 0px 1px 2px 0px",
-    md: "rgba(0, 0, 0, 0.12) 0px 6px 16px 0px",
-    lg: "rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0"
-  },
-  breakpoints: {
-    mobile: "744px",
-    tablet: "1128px",
-    desktop: "1440px"
-  }
-};
 
 // src/components/YesNoPrompt/index.tsx
 import { Check as Check3, X as X5 } from "lucide-react";

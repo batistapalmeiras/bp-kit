@@ -167,6 +167,12 @@ export const theme = {
     tablet: '1128px',
     desktop: '1440px',
   },
+
+  media: {
+    mobile: '(max-width: 744px)',
+    aboveMobile: '(min-width: 745px)',
+    aboveTablet: '(min-width: 1128px)',
+  },
 } as const;
 
 export type Theme = typeof theme;

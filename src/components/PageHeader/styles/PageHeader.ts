@@ -7,7 +7,7 @@ export const Wrapper = styled.div<{ $compact: boolean }>`
   ${({ $compact, theme }) =>
     $compact &&
     `
-    @media (max-width: 744px) {
+    @media ${theme.media.mobile} {
       display: flex;
       align-items: center;
       gap: ${theme.spacing.sm};
@@ -31,10 +31,10 @@ export const Back = styled.button<{ $compact: boolean }>`
   margin-bottom: ${({ theme }) => theme.spacing.sm};
   flex-shrink: 0;
 
-  ${({ $compact }) =>
+  ${({ $compact, theme }) =>
     $compact &&
     `
-    @media (max-width: 744px) {
+    @media ${theme.media.mobile} {
       margin-bottom: 0;
     }
   `}
@@ -78,7 +78,7 @@ export const Title = styled.h2<{ $compact: boolean }>`
   ${({ $compact, theme }) =>
     $compact &&
     `
-    @media (max-width: 744px) {
+    @media ${theme.media.mobile} {
       font-size: ${theme.typography.titleMd.fontSize};
       overflow: hidden;
       text-overflow: ellipsis;
@@ -92,10 +92,10 @@ export const Subtitle = styled.div<{ $compact: boolean }>`
   font-size: ${({ theme }) => theme.typography.bodyMd.fontSize};
   color: ${({ theme }) => theme.colors.muted};
 
-  ${({ $compact }) =>
+  ${({ $compact, theme }) =>
     $compact &&
     `
-    @media (max-width: 744px) {
+    @media ${theme.media.mobile} {
       display: none;
     }
   `}

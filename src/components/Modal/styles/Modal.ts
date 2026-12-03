@@ -15,7 +15,7 @@ export const Overlay = styled.div<{ $variant: ModalVariant }>`
   z-index: 1000;
   animation: ${fadeIn} 0.2s ease;
 
-  @media (min-width: 745px) {
+  @media ${({ theme }) => theme.media.aboveMobile} {
     justify-content: ${({ $variant }) => ($variant === 'dialog' ? 'center' : 'flex-end')};
   }
 `;
@@ -64,7 +64,7 @@ export const Box = styled.div<{ $variant: ModalVariant; $fullScreenOnMobile: boo
   ${({ $variant }) =>
     (($variant === 'drawer' || $variant === 'drawer-wide') &&
       css`
-        @media (min-width: 745px) {
+        @media ${({ theme }) => theme.media.aboveMobile} {
           --modal-x: 32px;
           --modal-top: 32px;
           --modal-bottom: 32px;
@@ -82,7 +82,7 @@ export const Box = styled.div<{ $variant: ModalVariant; $fullScreenOnMobile: boo
   ${({ $fullScreenOnMobile }) =>
     ($fullScreenOnMobile &&
       css`
-        @media (max-width: 744px) {
+        @media ${({ theme }) => theme.media.mobile} {
           --modal-x: 20px;
           --modal-top: 24px;
           --modal-bottom: 24px;

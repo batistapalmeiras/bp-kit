@@ -98,17 +98,11 @@ export function ResetPasswordForm({ loginPath }: ResetPasswordFormProps) {
             size="lg"
             fullWidth
             type="submit"
-            disabled={isSubmitting}
+            loading={isSubmitting}
             style={{ marginTop: 8 }}
           >
-            {isSubmitting ? (
-              'Salvando...'
-            ) : (
-              <>
-                <Save size={16} />
-                Salvar nova senha
-              </>
-            )}
+            <Save size={16} />
+            Salvar nova senha
           </SubmitButton>
         </Form>
       )}

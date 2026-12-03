@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 // Components
 import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import { useScrollLock } from '../../../hooks/useScrollLock';
+import { theme } from '../../../styles/theme';
 import { capitalize, MONTH_NAMES, MONTH_SHORT_NAMES, toDateKey } from '../../../utils/dates';
 import { ChoiceCell, ChoiceGrid } from '../_shared/ChoiceGrid';
 import { HeaderLabel, NavButton, PanelHeader } from '../_shared/PickerElements';
@@ -66,7 +67,7 @@ export function CalendarPanel({ label, selected, isDateDisabled, onSelect, onClo
   const [scrolled, setScrolled] = useState(false);
   const [viewDate, setViewDate] = useState(() => selected ?? firstAvailableDate(isDateDisabled));
   const [pageStart, setPageStart] = useState(() => firstYearOfPage(viewDate.getFullYear()));
-  const fullScreen = useMediaQuery('(max-width: 744px)');
+  const fullScreen = useMediaQuery(theme.media.mobile);
 
   const viewYear = viewDate.getFullYear();
   const viewMonth = viewDate.getMonth();

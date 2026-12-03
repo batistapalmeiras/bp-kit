@@ -57,17 +57,12 @@ export function ForgotPasswordForm({ loginPath, resetPasswordPath }: ForgotPassw
             size="lg"
             fullWidth
             type="submit"
-            disabled={submitting}
+            loading={submitting}
+            loadingText="Enviando..."
             style={{ marginTop: 8 }}
           >
-            {submitting ? (
-              'Enviando...'
-            ) : (
-              <>
-                <Send size={16} />
-                Enviar link
-              </>
-            )}
+            <Send size={16} />
+            Enviar link
           </SubmitButton>
           {error && <ErrorMsg>{error}</ErrorMsg>}
         </Form>

@@ -56,6 +56,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: Variant$1;
     size?: Size$1;
     fullWidth?: boolean;
+    loading?: boolean;
+    loadingText?: string;
 }
 
 declare const Button: react.ForwardRefExoticComponent<ButtonProps & react.RefAttributes<HTMLButtonElement>>;
@@ -510,6 +512,7 @@ declare const text: {
     };
     feedback: {
         loadError: string;
+        saving: string;
     };
 };
 
@@ -671,6 +674,11 @@ declare const theme: {
         readonly mobile: "744px";
         readonly tablet: "1128px";
         readonly desktop: "1440px";
+    };
+    readonly media: {
+        readonly mobile: "(max-width: 744px)";
+        readonly aboveMobile: "(min-width: 745px)";
+        readonly aboveTablet: "(min-width: 1128px)";
     };
 };
 type Theme = typeof theme;

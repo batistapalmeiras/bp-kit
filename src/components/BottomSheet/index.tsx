@@ -6,9 +6,9 @@ import { Check, X } from 'lucide-react';
 // Local
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useScrollLock } from '../../hooks/useScrollLock';
+import { theme } from '../../styles/theme';
 import { Backdrop, CloseButton, Content, Dialog, Handle, Header, Option, OptionList, Overlay, Sheet, Title } from './styles';
 
-const SHEET_MEDIA = '(max-width: 744px)';
 
 export interface SheetOption<T extends string> {
   value: T;
@@ -66,7 +66,7 @@ function SheetPanel({ half, onClose, children }: { half: boolean; onClose: () =>
 
 export function BottomSheet<T extends string = string>(props: BottomSheetProps<T>) {
   const { title, onClose, height = 'content' } = props;
-  const asSheet = useMediaQuery(SHEET_MEDIA);
+  const asSheet = useMediaQuery(theme.media.mobile);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
