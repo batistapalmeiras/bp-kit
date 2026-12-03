@@ -38,18 +38,15 @@ export const invalidField = css`
   }
 `;
 
-export const InputField = styled.input`
-  height: 56px;
-  padding: 0 ${({ theme }) => theme.spacing.md};
+export const fieldBase = css`
+  width: 100%;
   background: ${({ theme }) => theme.colors.canvas};
   border: 1px solid ${({ theme }) => theme.colors.hairline};
   border-radius: ${({ theme }) => theme.rounded.sm};
   font-family: ${({ theme }) => theme.typography.fontFamily};
-  font-size: ${({ theme }) => theme.typography.bodyMd.fontSize};
   color: ${({ theme }) => theme.colors.ink};
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
-  width: 100%;
 
   &::placeholder {
     color: ${({ theme }) => theme.colors.mutedSoft};
@@ -62,7 +59,6 @@ export const InputField = styled.input`
   &:focus {
     border-color: ${({ theme }) => theme.colors.ink};
     border-width: 2px;
-    padding: 0 calc(${({ theme }) => theme.spacing.md} - 1px);
   }
 
   &:disabled {
@@ -72,4 +68,15 @@ export const InputField = styled.input`
   }
 
   ${invalidField}
+`;
+
+export const InputField = styled.input`
+  ${fieldBase}
+  height: 56px;
+  padding: 0 ${({ theme }) => theme.spacing.md};
+  font-size: ${({ theme }) => theme.typography.bodyMd.fontSize};
+
+  &:focus {
+    padding: 0 calc(${({ theme }) => theme.spacing.md} - 1px);
+  }
 `;

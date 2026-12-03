@@ -1,5 +1,7 @@
 // Libs
 import styled from 'styled-components';
+// Components
+import { roundIconButton } from '../../_shared/roundIconButton';
 
 export const Wrapper = styled.div<{ $compact: boolean }>`
   margin-bottom: ${({ theme }) => theme.spacing.md};
@@ -17,16 +19,11 @@ export const Wrapper = styled.div<{ $compact: boolean }>`
 `;
 
 export const Back = styled.button<{ $compact: boolean }>`
+  ${roundIconButton}
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 36px;
   height: 36px;
-  border: none;
-  border-radius: ${({ theme }) => theme.rounded.full};
-  background: transparent;
   color: ${({ theme }) => theme.colors.ink};
-  cursor: pointer;
   margin-left: -${({ theme }) => theme.spacing.xs};
   margin-bottom: ${({ theme }) => theme.spacing.sm};
   flex-shrink: 0;
@@ -39,10 +36,6 @@ export const Back = styled.button<{ $compact: boolean }>`
     }
   `}
   transition: background 0.15s;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.surfaceStrong};
-  }
 `;
 
 export const Row = styled.div<{ $actionAlign: 'center' | 'end' }>`

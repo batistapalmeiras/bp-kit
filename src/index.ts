@@ -57,6 +57,7 @@ export { ProfilePage } from './pages/ProfilePage';
 export type { ProfilePageProps } from './pages/ProfilePage';
 export { ChangePasswordPage } from './pages/ChangePasswordPage';
 export { PasswordFields } from './pages/ChangePasswordPage/PasswordFields';
+export { usePasswordForm } from './pages/ChangePasswordPage/usePasswordForm';
 export { passwordSchema } from './pages/ChangePasswordPage/validators';
 export type { PasswordFormValues } from './pages/ChangePasswordPage/validators';
 export { ForgotPasswordForm } from './pages/ForgotPasswordForm';

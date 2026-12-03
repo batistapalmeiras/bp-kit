@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 // Components
 import { fadeIn, fadeUp, slideInRight } from '../../../styles/animations';
+import { roundIconButton } from '../../_shared/roundIconButton';
 
 export type ModalVariant = 'dialog' | 'drawer' | 'drawer-wide';
 
@@ -143,21 +144,14 @@ export const TitleText = styled.h3`
 `;
 
 export const CloseButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${roundIconButton}
   flex-shrink: 0;
   width: 32px;
   height: 32px;
   margin-top: 2px;
-  border: none;
-  border-radius: ${({ theme }) => theme.rounded.full};
-  background: transparent;
   color: ${({ theme }) => theme.colors.muted};
-  cursor: pointer;
 
   &:hover {
-    background: ${({ theme }) => theme.colors.surfaceStrong};
     color: ${({ theme }) => theme.colors.ink};
   }
 `;

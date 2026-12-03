@@ -5,7 +5,7 @@ import { ButtonSize, ButtonVariant } from '../../_shared/buttonBase';
 
 export type Variant = ButtonVariant;
 export type Size = ButtonSize;
-export type IconPosition = 'left' | 'center' | 'right';
+type IconPosition = 'left' | 'center' | 'right';
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon: ReactNode;

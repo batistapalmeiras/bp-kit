@@ -3,6 +3,7 @@ import styled from 'styled-components';
 // Components
 import { InputField } from '../../BaseInput/styles';
 import { Panel } from '../../_shared/PickerElements';
+import { roundIconButton } from '../../../_shared/roundIconButton';
 
 export const Wrapper = styled.div`
   position: relative;
@@ -30,20 +31,13 @@ export const CalendarButton = styled.button`
   position: absolute;
   top: 50%;
   right: ${({ theme }) => theme.spacing.xs};
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${roundIconButton}
   width: 40px;
   height: 40px;
   transform: translateY(-50%);
-  border: none;
-  border-radius: ${({ theme }) => theme.rounded.full};
-  background: transparent;
   color: ${({ theme }) => theme.colors.muted};
-  cursor: pointer;
 
   &:hover {
-    background: ${({ theme }) => theme.colors.surfaceStrong};
     color: ${({ theme }) => theme.colors.ink};
   }
 `;

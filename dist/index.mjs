@@ -882,18 +882,15 @@ var invalidField = css5`
     border-color: ${({ theme: theme2 }) => theme2.colors.primaryErrorText};
   }
 `;
-var InputField = styled11.input`
-  height: 56px;
-  padding: 0 ${({ theme: theme2 }) => theme2.spacing.md};
+var fieldBase = css5`
+  width: 100%;
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   border-radius: ${({ theme: theme2 }) => theme2.rounded.sm};
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
-  font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
-  width: 100%;
 
   &::placeholder {
     color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
@@ -906,7 +903,6 @@ var InputField = styled11.input`
   &:focus {
     border-color: ${({ theme: theme2 }) => theme2.colors.ink};
     border-width: 2px;
-    padding: 0 calc(${({ theme: theme2 }) => theme2.spacing.md} - 1px);
   }
 
   &:disabled {
@@ -916,6 +912,16 @@ var InputField = styled11.input`
   }
 
   ${invalidField}
+`;
+var InputField = styled11.input`
+  ${fieldBase}
+  height: 56px;
+  padding: 0 ${({ theme: theme2 }) => theme2.spacing.md};
+  font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
+
+  &:focus {
+    padding: 0 calc(${({ theme: theme2 }) => theme2.spacing.md} - 1px);
+  }
 `;
 
 // src/components/Inputs/BaseInput/index.tsx
@@ -1218,6 +1224,24 @@ var ChoiceCell = styled14.button`
 
 // src/components/Inputs/_shared/PickerElements.ts
 import styled15 from "styled-components";
+
+// src/components/_shared/roundIconButton.ts
+import { css as css7 } from "styled-components";
+var roundIconButton = css7`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
+  background: transparent;
+  cursor: pointer;
+
+  &:hover {
+    background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
+  }
+`;
+
+// src/components/Inputs/_shared/PickerElements.ts
 var Panel = styled15.div`
   position: absolute;
   top: calc(100% + ${({ theme: theme2 }) => theme2.spacing.xs});
@@ -1244,20 +1268,10 @@ var HeaderLabel = styled15.span`
   color: ${({ theme: theme2 }) => theme2.colors.ink};
 `;
 var NavButton = styled15.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${roundIconButton}
   width: 32px;
   height: 32px;
-  border: none;
-  background: transparent;
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
-  cursor: pointer;
-
-  &:hover {
-    background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
-  }
 `;
 
 // src/components/Inputs/DatePicker/styles/index.ts
@@ -1285,20 +1299,13 @@ var CalendarButton = styled16.button`
   position: absolute;
   top: 50%;
   right: ${({ theme: theme2 }) => theme2.spacing.xs};
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${roundIconButton}
   width: 40px;
   height: 40px;
   transform: translateY(-50%);
-  border: none;
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
-  background: transparent;
   color: ${({ theme: theme2 }) => theme2.colors.muted};
-  cursor: pointer;
 
   &:hover {
-    background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
@@ -2251,22 +2258,22 @@ import { useController as useController2 } from "react-hook-form";
 import { useId, useMemo, useState as useState6 } from "react";
 
 // src/components/Inputs/Select/styles/Select.ts
-import styled20, { css as css7 } from "styled-components";
+import styled20, { css as css8 } from "styled-components";
 var sizeStyles2 = {
-  sm: css7`
+  sm: css8`
     height: 36px;
     padding: 0 ${({ theme: theme2 }) => theme2.spacing.sm};
     font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
     padding-right: ${({ theme: theme2 }) => theme2.spacing.lg};
   `,
-  md: css7`
+  md: css8`
     height: 56px;
     padding: 0 ${({ theme: theme2 }) => theme2.spacing.md};
     font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
     padding-right: ${({ theme: theme2 }) => theme2.spacing.xl};
   `
 };
-var chevron = css7`
+var chevron = css8`
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23222222' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -2521,41 +2528,16 @@ import { useController as useController3 } from "react-hook-form";
 // src/components/Inputs/Textarea/styles/Textarea.ts
 import styled22 from "styled-components";
 var TextareaField = styled22.textarea`
-  width: 100%;
+  ${fieldBase}
   min-height: 140px;
   padding: ${({ theme: theme2 }) => theme2.spacing.sm} ${({ theme: theme2 }) => theme2.spacing.md};
-  background: ${({ theme: theme2 }) => theme2.colors.canvas};
-  border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.sm};
-  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
-  color: ${({ theme: theme2 }) => theme2.colors.ink};
-  outline: none;
   resize: vertical;
   box-sizing: border-box;
-  transition: border-color 0.15s, box-shadow 0.15s;
-
-  &::placeholder {
-    color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
-  }
-
-  &:hover:not(:focus):not(:disabled) {
-    border-color: ${({ theme: theme2 }) => theme2.colors.borderStrong};
-  }
 
   &:focus {
-    border-color: ${({ theme: theme2 }) => theme2.colors.ink};
-    border-width: 2px;
     padding: calc(${({ theme: theme2 }) => theme2.spacing.sm} - 1px) calc(${({ theme: theme2 }) => theme2.spacing.md} - 1px);
   }
-
-  &:disabled {
-    background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
-    color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
-    cursor: not-allowed;
-  }
-
-  ${invalidField}
 `;
 
 // src/components/Inputs/Textarea/index.tsx
@@ -2664,7 +2646,7 @@ import { createPortal as createPortal2 } from "react-dom";
 import { X as X4 } from "lucide-react";
 
 // src/components/Modal/styles/Modal.ts
-import styled24, { css as css8 } from "styled-components";
+import styled24, { css as css9 } from "styled-components";
 var Overlay2 = styled24.div`
   position: fixed;
   inset: 0;
@@ -2719,7 +2701,7 @@ var Box3 = styled24.div`
      drawer, just noticeably wider — reaching further toward the middle of
      the screen instead of hugging the edge — for a form substantial enough
      that 440px feels cramped. */
-  ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && css8`
+  ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && css9`
         @media ${({ theme: theme2 }) => theme2.media.aboveMobile} {
           --modal-x: 32px;
           --modal-top: 32px;
@@ -2734,7 +2716,7 @@ var Box3 = styled24.div`
 
   /* Opt-in via fullScreenOnMobile (see useModal) — on phones the modal fills
      the whole screen instead of hugging the bottom. */
-  ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && css8`
+  ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && css9`
         @media ${({ theme: theme2 }) => theme2.media.mobile} {
           --modal-x: 20px;
           --modal-top: 24px;
@@ -2785,21 +2767,14 @@ var TitleText = styled24.h3`
   color: ${({ theme: theme2 }) => theme2.colors.ink};
 `;
 var CloseButton2 = styled24.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${roundIconButton}
   flex-shrink: 0;
   width: 32px;
   height: 32px;
   margin-top: 2px;
-  border: none;
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
-  background: transparent;
   color: ${({ theme: theme2 }) => theme2.colors.muted};
-  cursor: pointer;
 
   &:hover {
-    background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
@@ -2995,16 +2970,11 @@ var Wrapper7 = styled26.div`
   `}
 `;
 var Back = styled26.button`
+  ${roundIconButton}
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 36px;
   height: 36px;
-  border: none;
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
-  background: transparent;
   color: ${({ theme: theme2 }) => theme2.colors.ink};
-  cursor: pointer;
   margin-left: -${({ theme: theme2 }) => theme2.spacing.xs};
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.sm};
   flex-shrink: 0;
@@ -3015,10 +2985,6 @@ var Back = styled26.button`
     }
   `}
   transition: background 0.15s;
-
-  &:hover {
-    background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
-  }
 `;
 var Row = styled26.div`
   display: flex;
@@ -3091,7 +3057,7 @@ function PageHeader({ title, subtitle, icon, back, action, actionAlign = "center
 import { Search } from "lucide-react";
 
 // src/components/SearchInput/styles/SearchInput.ts
-import styled27, { css as css9 } from "styled-components";
+import styled27, { css as css10 } from "styled-components";
 var Wrapper8 = styled27.div`
   position: relative;
 
@@ -3105,10 +3071,10 @@ var Wrapper8 = styled27.div`
   }
 `;
 var sizeStyles3 = {
-  sm: css9`
+  sm: css10`
     height: 36px;
   `,
-  md: css9`
+  md: css10`
     height: 40px;
   `
 };
@@ -3419,7 +3385,7 @@ function Toast({ message, leaving, action }) {
 import { Outlet } from "react-router-dom";
 
 // src/pages/LoginForm/styles/Login.ts
-import styled33, { css as css10 } from "styled-components";
+import styled33, { css as css11 } from "styled-components";
 var Page = styled33.div`
   min-height: 100vh;
   display: flex;
@@ -3571,7 +3537,7 @@ var SubmitButton = styled33(Button)`
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   }
 `;
-var textLink = css10`
+var textLink = css11`
   border: none;
   background: none;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
@@ -3888,7 +3854,7 @@ function useLogin(resolveRoute) {
 // src/pages/LoginForm/validators/schema.ts
 import { z } from "zod";
 var loginSchema = z.object({
-  email: z.string().email("E-mail inv\xE1lido"),
+  email: z.string().email(text.validation.emailInvalid),
   password: z.string().min(1, "Senha obrigat\xF3ria")
 });
 
@@ -4117,8 +4083,6 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
 }
 
 // src/pages/ChangePasswordPage/index.tsx
-import { zodResolver as zodResolver3 } from "@hookform/resolvers/zod";
-import { useForm as useForm3 } from "react-hook-form";
 import { Save as Save2 } from "lucide-react";
 
 // src/pages/ChangePasswordPage/PasswordFields.tsx
@@ -4149,6 +4113,10 @@ function PasswordFields({ control, autoFocus }) {
   ] });
 }
 
+// src/pages/ChangePasswordPage/usePasswordForm.ts
+import { zodResolver as zodResolver3 } from "@hookform/resolvers/zod";
+import { useForm as useForm3 } from "react-hook-form";
+
 // src/pages/ChangePasswordPage/validators/schema.ts
 import { z as z3 } from "zod";
 var passwordSchema = z3.object({
@@ -4159,11 +4127,9 @@ var passwordSchema = z3.object({
   path: ["confirmPassword"]
 });
 
-// src/pages/ChangePasswordPage/index.tsx
-import { jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
-function ChangePasswordPage({ back = true }) {
+// src/pages/ChangePasswordPage/usePasswordForm.ts
+function usePasswordForm(onUpdated) {
   const { updatePassword } = useAuthCtx();
-  const { show: showToast, toast } = useToast();
   const {
     control,
     handleSubmit,
@@ -4174,19 +4140,27 @@ function ChangePasswordPage({ back = true }) {
     resolver: zodResolver3(passwordSchema),
     defaultValues: { password: "", confirmPassword: "" }
   });
-  const onSubmit = async (data) => {
-    const err = await updatePassword(data.password);
-    if (err) {
-      setError("password", { message: err });
+  const submit = handleSubmit(async ({ password }) => {
+    var _a;
+    const error = (_a = await updatePassword(password)) != null ? _a : await onUpdated();
+    if (error) {
+      setError("password", { message: error });
       return;
     }
-    showToast("Senha atualizada com sucesso.");
     reset();
-  };
+  });
+  return { control, submit, isSubmitting };
+}
+
+// src/pages/ChangePasswordPage/index.tsx
+import { jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
+function ChangePasswordPage({ back = true }) {
+  const { show: showToast, toast } = useToast();
+  const { control, submit, isSubmitting } = usePasswordForm(() => showToast("Senha atualizada com sucesso."));
   return /* @__PURE__ */ jsxs27(Wrap3, { children: [
     /* @__PURE__ */ jsx32(PageHeader, { title: "Alterar senha", back }),
     /* @__PURE__ */ jsx32(Section, { children: /* @__PURE__ */ jsx32(PasswordFields, { control }) }),
-    /* @__PURE__ */ jsx32(Actions, { children: /* @__PURE__ */ jsxs27(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
+    /* @__PURE__ */ jsx32(Actions, { children: /* @__PURE__ */ jsxs27(Button, { variant: "primary", size: "md", onClick: submit, loading: isSubmitting, children: [
       /* @__PURE__ */ jsx32(Save2, { size: 16 }),
       "Salvar nova senha"
     ] }) }),
@@ -4271,33 +4245,17 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
 
 // src/pages/ResetPasswordForm/index.tsx
 import { useState as useState14 } from "react";
-import { zodResolver as zodResolver5 } from "@hookform/resolvers/zod";
-import { useForm as useForm5 } from "react-hook-form";
 import { useNavigate as useNavigate6 } from "react-router-dom";
 import { Save as Save3 } from "lucide-react";
 import { Fragment as Fragment10, jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
 function ResetPasswordForm({ loginPath }) {
-  const { user, loading, updatePassword, logout } = useAuthCtx();
+  const { user, loading, logout } = useAuthCtx();
   const navigate = useNavigate6();
   const [done, setDone] = useState14(false);
-  const {
-    control,
-    handleSubmit,
-    setError,
-    formState: { isSubmitting }
-  } = useForm5({
-    resolver: zodResolver5(passwordSchema),
-    defaultValues: { password: "", confirmPassword: "" }
-  });
-  const onSubmit = async (data) => {
-    const err = await updatePassword(data.password);
-    if (err) {
-      setError("password", { message: err });
-      return;
-    }
+  const { control, submit, isSubmitting } = usePasswordForm(async () => {
     await logout();
     setDone(true);
-  };
+  });
   const invalidLink = !done && !loading && !user;
   return /* @__PURE__ */ jsxs29(Fragment10, { children: [
     /* @__PURE__ */ jsxs29(FormHeader, { children: [
@@ -4312,7 +4270,7 @@ function ResetPasswordForm({ loginPath }) {
       /* @__PURE__ */ jsx34(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
       /* @__PURE__ */ jsx34(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
     ] }),
-    !done && !invalidLink && /* @__PURE__ */ jsxs29(Form2, { onSubmit: handleSubmit(onSubmit), children: [
+    !done && !invalidLink && /* @__PURE__ */ jsxs29(Form2, { onSubmit: submit, children: [
       /* @__PURE__ */ jsx34(PasswordFields, { control, autoFocus: true }),
       /* @__PURE__ */ jsxs29(
         SubmitButton,
@@ -4554,5 +4512,6 @@ export {
   useAuthCtx,
   useMediaQuery,
   useModal,
+  usePasswordForm,
   useToast
 };

@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 // Local
 import { fadeDown } from '../../../styles/animations';
+import { roundIconButton } from '../../_shared/roundIconButton';
 
 export const Panel = styled.div`
   position: absolute;
@@ -32,18 +33,8 @@ export const HeaderLabel = styled.span`
 `;
 
 export const NavButton = styled.button`
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  ${roundIconButton}
   width: 32px;
   height: 32px;
-  border: none;
-  background: transparent;
-  border-radius: ${({ theme }) => theme.rounded.full};
   color: ${({ theme }) => theme.colors.ink};
-  cursor: pointer;
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.surfaceStrong};
-  }
 `;

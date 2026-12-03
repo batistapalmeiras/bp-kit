@@ -1,7 +1,5 @@
 // React
 import { useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 // Libs
 import { Save } from 'lucide-react';
@@ -19,35 +17,20 @@ import {
   SuccessMsg,
 } from '../LoginForm/styles';
 import { PasswordFields } from '../ChangePasswordPage/PasswordFields';
-import { PasswordFormValues, passwordSchema } from '../ChangePasswordPage/validators';
+import { usePasswordForm } from '../ChangePasswordPage/usePasswordForm';
 
 export interface ResetPasswordFormProps {
   loginPath: string;
 }
 
 export function ResetPasswordForm({ loginPath }: ResetPasswordFormProps) {
-  const { user, loading, updatePassword, logout } = useAuthCtx();
+  const { user, loading, logout } = useAuthCtx();
   const navigate = useNavigate();
   const [done, setDone] = useState(false);
-  const {
-    control,
-    handleSubmit,
-    setError,
-    formState: { isSubmitting },
-  } = useForm<PasswordFormValues>({
-    resolver: zodResolver(passwordSchema),
-    defaultValues: { password: '', confirmPassword: '' },
-  });
-
-  const onSubmit = async (data: PasswordFormValues) => {
-    const err = await updatePassword(data.password);
-    if (err) {
-      setError('password', { message: err });
-      return;
-    }
+  const { control, submit, isSubmitting } = usePasswordForm(async () => {
     await logout();
     setDone(true);
-  };
+  });
 
   const invalidLink = !done && !loading && !user;
 
@@ -77,7 +60,7 @@ export function ResetPasswordForm({ loginPath }: ResetPasswordFormProps) {
       )}
 
       {!done && !invalidLink && (
-        <Form onSubmit={handleSubmit(onSubmit)}>
+        <Form onSubmit={submit}>
           <PasswordFields control={control} autoFocus />
           <SubmitButton
             variant="primary"
