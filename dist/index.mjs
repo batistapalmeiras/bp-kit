@@ -958,6 +958,9 @@ import { Check as Check2 } from "lucide-react";
 // src/components/Inputs/Checkbox/styles/Checkbox.ts
 import styled13 from "styled-components";
 
+// src/components/Inputs/_shared/choiceMark.ts
+import { css as css6 } from "styled-components";
+
 // src/components/Inputs/_shared/HiddenInput.ts
 import styled12 from "styled-components";
 var HiddenInput = styled12.input`
@@ -973,8 +976,8 @@ var HiddenInput = styled12.input`
   }
 `;
 
-// src/components/Inputs/Checkbox/styles/Checkbox.ts
-var Box2 = styled13.span`
+// src/components/Inputs/_shared/choiceMark.ts
+var choiceMark = css6`
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -982,29 +985,9 @@ var Box2 = styled13.span`
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.xs};
   border: 1.5px solid ${({ theme: theme2 }) => theme2.colors.borderStrong};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
   transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-
-  svg {
-    width: 13px;
-    height: 13px;
-    color: ${({ theme: theme2 }) => theme2.colors.onPrimary};
-    opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.1s ease, transform 0.1s ease;
-  }
-
-  ${HiddenInput}:checked + & {
-    background: ${({ theme: theme2 }) => theme2.colors.primary};
-    border-color: ${({ theme: theme2 }) => theme2.colors.primary};
-  }
-
-  ${HiddenInput}:checked + & svg {
-    opacity: 1;
-    transform: scale(1);
-  }
 
   ${HiddenInput}:hover:not(:disabled) + & {
     border-color: ${({ theme: theme2 }) => theme2.colors.primary};
@@ -1016,6 +999,34 @@ var Box2 = styled13.span`
 
   ${HiddenInput}:disabled + & {
     opacity: 0.5;
+  }
+`;
+var choiceIndicator = css6`
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+`;
+
+// src/components/Inputs/Checkbox/styles/Checkbox.ts
+var Box2 = styled13.span`
+  ${choiceMark}
+  border-radius: ${({ theme: theme2 }) => theme2.rounded.xs};
+
+  svg {
+    width: 13px;
+    height: 13px;
+    color: ${({ theme: theme2 }) => theme2.colors.onPrimary};
+    ${choiceIndicator}
+  }
+
+  ${HiddenInput}:checked + & {
+    background: ${({ theme: theme2 }) => theme2.colors.primary};
+    border-color: ${({ theme: theme2 }) => theme2.colors.primary};
+  }
+
+  ${HiddenInput}:checked + & svg {
+    opacity: 1;
+    transform: scale(1);
   }
 
   ${HiddenInput}[aria-invalid='true']:not(:checked) + & {
@@ -2127,17 +2138,8 @@ function MultiSelect({
 // src/components/Inputs/RadioGroup/styles/RadioGroup.ts
 import styled19 from "styled-components";
 var Dot = styled19.span`
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+  ${choiceMark}
   border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
-  border: 1.5px solid ${({ theme: theme2 }) => theme2.colors.borderStrong};
-  background: ${({ theme: theme2 }) => theme2.colors.canvas};
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 
   &::after {
     content: '';
@@ -2145,9 +2147,7 @@ var Dot = styled19.span`
     height: 10px;
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
     background: ${({ theme: theme2 }) => theme2.colors.onPrimary};
-    opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.1s ease, transform 0.1s ease;
+    ${choiceIndicator}
   }
 
   ${HiddenInput}:checked + & {
@@ -2158,18 +2158,6 @@ var Dot = styled19.span`
     background: ${({ theme: theme2 }) => theme2.colors.primary};
     opacity: 1;
     transform: scale(1);
-  }
-
-  ${HiddenInput}:hover:not(:disabled) + & {
-    border-color: ${({ theme: theme2 }) => theme2.colors.primary};
-  }
-
-  ${HiddenInput}:focus-visible + & {
-    box-shadow: 0 0 0 3px ${({ theme: theme2 }) => theme2.colors.primaryDisabled};
-  }
-
-  ${HiddenInput}:disabled + & {
-    opacity: 0.5;
   }
 
   ${HiddenInput}[aria-invalid='true'] + & {
@@ -2257,22 +2245,22 @@ import { useController as useController2 } from "react-hook-form";
 import { useId, useMemo, useState as useState6 } from "react";
 
 // src/components/Inputs/Select/styles/Select.ts
-import styled20, { css as css6 } from "styled-components";
+import styled20, { css as css7 } from "styled-components";
 var sizeStyles2 = {
-  sm: css6`
+  sm: css7`
     height: 36px;
     padding: 0 ${({ theme: theme2 }) => theme2.spacing.sm};
     font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
     padding-right: ${({ theme: theme2 }) => theme2.spacing.lg};
   `,
-  md: css6`
+  md: css7`
     height: 56px;
     padding: 0 ${({ theme: theme2 }) => theme2.spacing.md};
     font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
     padding-right: ${({ theme: theme2 }) => theme2.spacing.xl};
   `
 };
-var chevron = css6`
+var chevron = css7`
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23222222' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
@@ -2670,7 +2658,7 @@ import { createPortal as createPortal2 } from "react-dom";
 import { X as X4 } from "lucide-react";
 
 // src/components/Modal/styles/Modal.ts
-import styled24, { css as css7 } from "styled-components";
+import styled24, { css as css8 } from "styled-components";
 var Overlay2 = styled24.div`
   position: fixed;
   inset: 0;
@@ -2725,7 +2713,7 @@ var Box3 = styled24.div`
      drawer, just noticeably wider — reaching further toward the middle of
      the screen instead of hugging the edge — for a form substantial enough
      that 440px feels cramped. */
-  ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && css7`
+  ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && css8`
         @media ${({ theme: theme2 }) => theme2.media.aboveMobile} {
           --modal-x: 32px;
           --modal-top: 32px;
@@ -2740,7 +2728,7 @@ var Box3 = styled24.div`
 
   /* Opt-in via fullScreenOnMobile (see useModal) — on phones the modal fills
      the whole screen instead of hugging the bottom. */
-  ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && css7`
+  ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && css8`
         @media ${({ theme: theme2 }) => theme2.media.mobile} {
           --modal-x: 20px;
           --modal-top: 24px;
@@ -3097,7 +3085,7 @@ function PageHeader({ title, subtitle, icon, back, action, actionAlign = "center
 import { Search } from "lucide-react";
 
 // src/components/SearchInput/styles/SearchInput.ts
-import styled27, { css as css8 } from "styled-components";
+import styled27, { css as css9 } from "styled-components";
 var Wrapper8 = styled27.div`
   position: relative;
 
@@ -3111,10 +3099,10 @@ var Wrapper8 = styled27.div`
   }
 `;
 var sizeStyles3 = {
-  sm: css8`
+  sm: css9`
     height: 36px;
   `,
-  md: css8`
+  md: css9`
     height: 40px;
   `
 };

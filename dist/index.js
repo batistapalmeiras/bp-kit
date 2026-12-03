@@ -1069,7 +1069,10 @@ var import_react7 = require("react");
 var import_lucide_react3 = require("lucide-react");
 
 // src/components/Inputs/Checkbox/styles/Checkbox.ts
-var import_styled_components15 = __toESM(require("styled-components"));
+var import_styled_components16 = __toESM(require("styled-components"));
+
+// src/components/Inputs/_shared/choiceMark.ts
+var import_styled_components15 = require("styled-components");
 
 // src/components/Inputs/_shared/HiddenInput.ts
 var import_styled_components14 = __toESM(require("styled-components"));
@@ -1086,8 +1089,8 @@ var HiddenInput = import_styled_components14.default.input`
   }
 `;
 
-// src/components/Inputs/Checkbox/styles/Checkbox.ts
-var Box2 = import_styled_components15.default.span`
+// src/components/Inputs/_shared/choiceMark.ts
+var choiceMark = import_styled_components15.css`
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -1095,29 +1098,9 @@ var Box2 = import_styled_components15.default.span`
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  border-radius: ${({ theme: theme2 }) => theme2.rounded.xs};
   border: 1.5px solid ${({ theme: theme2 }) => theme2.colors.borderStrong};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
   transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-
-  svg {
-    width: 13px;
-    height: 13px;
-    color: ${({ theme: theme2 }) => theme2.colors.onPrimary};
-    opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.1s ease, transform 0.1s ease;
-  }
-
-  ${HiddenInput}:checked + & {
-    background: ${({ theme: theme2 }) => theme2.colors.primary};
-    border-color: ${({ theme: theme2 }) => theme2.colors.primary};
-  }
-
-  ${HiddenInput}:checked + & svg {
-    opacity: 1;
-    transform: scale(1);
-  }
 
   ${HiddenInput}:hover:not(:disabled) + & {
     border-color: ${({ theme: theme2 }) => theme2.colors.primary};
@@ -1130,12 +1113,40 @@ var Box2 = import_styled_components15.default.span`
   ${HiddenInput}:disabled + & {
     opacity: 0.5;
   }
+`;
+var choiceIndicator = import_styled_components15.css`
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.1s ease, transform 0.1s ease;
+`;
+
+// src/components/Inputs/Checkbox/styles/Checkbox.ts
+var Box2 = import_styled_components16.default.span`
+  ${choiceMark}
+  border-radius: ${({ theme: theme2 }) => theme2.rounded.xs};
+
+  svg {
+    width: 13px;
+    height: 13px;
+    color: ${({ theme: theme2 }) => theme2.colors.onPrimary};
+    ${choiceIndicator}
+  }
+
+  ${HiddenInput}:checked + & {
+    background: ${({ theme: theme2 }) => theme2.colors.primary};
+    border-color: ${({ theme: theme2 }) => theme2.colors.primary};
+  }
+
+  ${HiddenInput}:checked + & svg {
+    opacity: 1;
+    transform: scale(1);
+  }
 
   ${HiddenInput}[aria-invalid='true']:not(:checked) + & {
     border-color: ${({ theme: theme2 }) => theme2.colors.primaryErrorText};
   }
 `;
-var Wrapper3 = import_styled_components15.default.label`
+var Wrapper3 = import_styled_components16.default.label`
   position: relative;
   display: inline-flex;
   align-items: flex-start;
@@ -1284,13 +1295,13 @@ var import_react8 = require("react");
 var import_lucide_react4 = require("lucide-react");
 
 // src/components/Inputs/_shared/ChoiceGrid.ts
-var import_styled_components16 = __toESM(require("styled-components"));
-var ChoiceGrid = import_styled_components16.default.div`
+var import_styled_components17 = __toESM(require("styled-components"));
+var ChoiceGrid = import_styled_components17.default.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var ChoiceCell = import_styled_components16.default.button`
+var ChoiceCell = import_styled_components17.default.button`
   padding: ${({ theme: theme2 }) => theme2.spacing.sm} 0;
   border: none;
   border-radius: ${({ theme: theme2 }) => theme2.rounded.sm};
@@ -1313,8 +1324,8 @@ var ChoiceCell = import_styled_components16.default.button`
 `;
 
 // src/components/Inputs/_shared/PickerElements.ts
-var import_styled_components17 = __toESM(require("styled-components"));
-var Panel = import_styled_components17.default.div`
+var import_styled_components18 = __toESM(require("styled-components"));
+var Panel = import_styled_components18.default.div`
   position: absolute;
   top: calc(100% + ${({ theme: theme2 }) => theme2.spacing.xs});
   left: 0;
@@ -1327,19 +1338,19 @@ var Panel = import_styled_components17.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.base};
   animation: ${fadeDown} 0.15s ease-out;
 `;
-var PanelHeader = import_styled_components17.default.div`
+var PanelHeader = import_styled_components18.default.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.base};
 `;
-var HeaderLabel = import_styled_components17.default.span`
+var HeaderLabel = import_styled_components18.default.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.titleSm.fontSize};
   font-weight: ${({ theme: theme2 }) => theme2.typography.titleSm.fontWeight};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
 `;
-var NavButton = import_styled_components17.default.button`
+var NavButton = import_styled_components18.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1357,18 +1368,18 @@ var NavButton = import_styled_components17.default.button`
 `;
 
 // src/components/Inputs/DatePicker/styles/index.ts
-var import_styled_components18 = __toESM(require("styled-components"));
-var Wrapper4 = import_styled_components18.default.div`
+var import_styled_components19 = __toESM(require("styled-components"));
+var Wrapper4 = import_styled_components19.default.div`
   position: relative;
   display: flex;
   flex-direction: column;
 `;
-var DateField = (0, import_styled_components18.default)(InputField)`
+var DateField = (0, import_styled_components19.default)(InputField)`
   && {
     padding-right: 48px;
   }
 `;
-var TrailingIcon = import_styled_components18.default.span`
+var TrailingIcon = import_styled_components19.default.span`
   position: absolute;
   top: 50%;
   right: ${({ theme: theme2 }) => theme2.spacing.md};
@@ -1377,7 +1388,7 @@ var TrailingIcon = import_styled_components18.default.span`
   color: ${({ theme: theme2 }) => theme2.colors.muted};
   pointer-events: none;
 `;
-var CalendarButton = import_styled_components18.default.button`
+var CalendarButton = import_styled_components19.default.button`
   position: absolute;
   top: 50%;
   right: ${({ theme: theme2 }) => theme2.spacing.xs};
@@ -1398,7 +1409,7 @@ var CalendarButton = import_styled_components18.default.button`
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
-var DatePanel = (0, import_styled_components18.default)(Panel)`
+var DatePanel = (0, import_styled_components19.default)(Panel)`
   @media ${({ theme: theme2 }) => theme2.media.mobile} {
     position: fixed;
     inset: 0;
@@ -1410,7 +1421,7 @@ var DatePanel = (0, import_styled_components18.default)(Panel)`
     padding: ${({ theme: theme2 }) => theme2.spacing.base} 20px;
   }
 `;
-var FullScreenBar = import_styled_components18.default.div`
+var FullScreenBar = import_styled_components19.default.div`
   display: none;
 
   @media ${({ theme: theme2 }) => theme2.media.mobile} {
@@ -1426,7 +1437,7 @@ var FullScreenBar = import_styled_components18.default.div`
     background: ${({ theme: theme2 }) => theme2.colors.canvas};
   }
 `;
-var HeaderButton = import_styled_components18.default.button`
+var HeaderButton = import_styled_components19.default.button`
   padding: ${({ theme: theme2 }) => theme2.spacing.xs} ${({ theme: theme2 }) => theme2.spacing.sm};
   border: none;
   border-radius: ${({ theme: theme2 }) => theme2.rounded.sm};
@@ -1441,12 +1452,12 @@ var HeaderButton = import_styled_components18.default.button`
     background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
   }
 `;
-var WeekdayRow = import_styled_components18.default.div`
+var WeekdayRow = import_styled_components19.default.div`
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var WeekdayLabel = import_styled_components18.default.span`
+var WeekdayLabel = import_styled_components19.default.span`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1455,12 +1466,12 @@ var WeekdayLabel = import_styled_components18.default.span`
   font-size: ${({ theme: theme2 }) => theme2.typography.captionSm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
 `;
-var DayGrid = import_styled_components18.default.div`
+var DayGrid = import_styled_components19.default.div`
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
 `;
-var DayCell = import_styled_components18.default.button`
+var DayCell = import_styled_components19.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1760,8 +1771,8 @@ var import_react10 = require("react");
 var import_lucide_react6 = require("lucide-react");
 
 // src/components/Inputs/ImageUpload/styles/ImageUpload.ts
-var import_styled_components19 = __toESM(require("styled-components"));
-var Dropzone = import_styled_components19.default.div`
+var import_styled_components20 = __toESM(require("styled-components"));
+var Dropzone = import_styled_components20.default.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1773,7 +1784,7 @@ var Dropzone = import_styled_components19.default.div`
   background: ${({ theme: theme2, $dragOver }) => $dragOver ? theme2.colors.surfaceSoft : theme2.colors.canvas};
   transition: border-color 0.15s, background 0.15s;
 `;
-var EmptyState = import_styled_components19.default.div`
+var EmptyState = import_styled_components20.default.div`
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1783,33 +1794,33 @@ var EmptyState = import_styled_components19.default.div`
   text-align: center;
   cursor: pointer;
 `;
-var DropzoneText = import_styled_components19.default.p`
+var DropzoneText = import_styled_components20.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
 `;
-var DropzoneHint = import_styled_components19.default.p`
+var DropzoneHint = import_styled_components20.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.captionSm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
 `;
-var HiddenInput2 = import_styled_components19.default.input`
+var HiddenInput2 = import_styled_components20.default.input`
   display: none;
 `;
-var Thumb = import_styled_components19.default.div`
+var Thumb = import_styled_components20.default.div`
   position: relative;
   width: 72px;
   height: 72px;
   flex-shrink: 0;
 `;
-var ThumbImage = import_styled_components19.default.img`
+var ThumbImage = import_styled_components20.default.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: ${({ theme: theme2 }) => theme2.rounded.sm};
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
 `;
-var RemoveButton = import_styled_components19.default.button`
+var RemoveButton = import_styled_components20.default.button`
   position: absolute;
   top: -6px;
   right: -6px;
@@ -1829,7 +1840,7 @@ var RemoveButton = import_styled_components19.default.button`
     background: ${({ theme: theme2 }) => theme2.colors.body};
   }
 `;
-var AddTile = import_styled_components19.default.button`
+var AddTile = import_styled_components20.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1966,11 +1977,11 @@ function pinnedFirst(options, pinned) {
 }
 
 // src/components/Inputs/MultiSelect/styles/MultiSelect.ts
-var import_styled_components20 = __toESM(require("styled-components"));
-var Wrap = import_styled_components20.default.div`
+var import_styled_components21 = __toESM(require("styled-components"));
+var Wrap = import_styled_components21.default.div`
   position: relative;
 `;
-var Field = import_styled_components20.default.div`
+var Field = import_styled_components21.default.div`
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -2002,7 +2013,7 @@ var Field = import_styled_components20.default.div`
       cursor: not-allowed;
     `}
 `;
-var ToggleButton = import_styled_components20.default.button`
+var ToggleButton = import_styled_components21.default.button`
   flex: 1;
   min-width: 0;
   min-height: 40px;
@@ -2026,7 +2037,7 @@ var ToggleButton = import_styled_components20.default.button`
     transform: rotate(${({ $open }) => $open ? "180deg" : "0deg"});
   }
 `;
-var ToggleText = import_styled_components20.default.span`
+var ToggleText = import_styled_components21.default.span`
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -2037,7 +2048,7 @@ var ToggleText = import_styled_components20.default.span`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
   color: ${({ theme: theme2, $empty }) => $empty ? theme2.colors.mutedSoft : theme2.colors.ink};
 `;
-var SearchBox = import_styled_components20.default.div`
+var SearchBox = import_styled_components21.default.div`
   position: sticky;
   top: calc(-1 * ${({ theme: theme2 }) => theme2.spacing.xs});
   z-index: 1;
@@ -2047,7 +2058,7 @@ var SearchBox = import_styled_components20.default.div`
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
 `;
-var SearchInput = import_styled_components20.default.input`
+var SearchInput = import_styled_components21.default.input`
   width: 100%;
   height: 40px;
   padding: 0 ${({ theme: theme2 }) => theme2.spacing.md};
@@ -2067,7 +2078,7 @@ var SearchInput = import_styled_components20.default.input`
     color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
   }
 `;
-var Dropdown = import_styled_components20.default.div`
+var Dropdown = import_styled_components21.default.div`
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
@@ -2083,7 +2094,7 @@ var Dropdown = import_styled_components20.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.xs};
   scroll-margin-bottom: 128px;
 `;
-var DropdownOption = import_styled_components20.default.div`
+var DropdownOption = import_styled_components21.default.div`
   display: flex;
   align-items: center;
   width: 100%;
@@ -2111,7 +2122,7 @@ var DropdownOption = import_styled_components20.default.div`
       pointer-events: none;
     `}
 `;
-var EmptyOption = import_styled_components20.default.div`
+var EmptyOption = import_styled_components21.default.div`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
@@ -2238,19 +2249,10 @@ function MultiSelect({
 }
 
 // src/components/Inputs/RadioGroup/styles/RadioGroup.ts
-var import_styled_components21 = __toESM(require("styled-components"));
-var Dot = import_styled_components21.default.span`
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
+var import_styled_components22 = __toESM(require("styled-components"));
+var Dot = import_styled_components22.default.span`
+  ${choiceMark}
   border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
-  border: 1.5px solid ${({ theme: theme2 }) => theme2.colors.borderStrong};
-  background: ${({ theme: theme2 }) => theme2.colors.canvas};
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 
   &::after {
     content: '';
@@ -2258,9 +2260,7 @@ var Dot = import_styled_components21.default.span`
     height: 10px;
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
     background: ${({ theme: theme2 }) => theme2.colors.onPrimary};
-    opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.1s ease, transform 0.1s ease;
+    ${choiceIndicator}
   }
 
   ${HiddenInput}:checked + & {
@@ -2273,23 +2273,11 @@ var Dot = import_styled_components21.default.span`
     transform: scale(1);
   }
 
-  ${HiddenInput}:hover:not(:disabled) + & {
-    border-color: ${({ theme: theme2 }) => theme2.colors.primary};
-  }
-
-  ${HiddenInput}:focus-visible + & {
-    box-shadow: 0 0 0 3px ${({ theme: theme2 }) => theme2.colors.primaryDisabled};
-  }
-
-  ${HiddenInput}:disabled + & {
-    opacity: 0.5;
-  }
-
   ${HiddenInput}[aria-invalid='true'] + & {
     border-color: ${({ theme: theme2 }) => theme2.colors.primaryErrorText};
   }
 `;
-var OptionWrapper = import_styled_components21.default.label`
+var OptionWrapper = import_styled_components22.default.label`
   position: relative;
   display: inline-flex;
   align-items: ${({ $described }) => $described ? "flex-start" : "center"};
@@ -2304,25 +2292,25 @@ var OptionWrapper = import_styled_components21.default.label`
     color: ${({ theme: theme2 }) => theme2.colors.mutedSoft};
   }
 `;
-var OptionText = import_styled_components21.default.span`
+var OptionText = import_styled_components22.default.span`
   display: flex;
   flex-direction: column;
   gap: 2px;
 `;
-var OptionTitle = import_styled_components21.default.span`
+var OptionTitle = import_styled_components22.default.span`
   font-weight: 600;
 `;
-var OptionDescription = import_styled_components21.default.span`
+var OptionDescription = import_styled_components22.default.span`
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
   line-height: ${({ theme: theme2 }) => theme2.typography.caption.lineHeight};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Group = import_styled_components21.default.div`
+var Group = import_styled_components22.default.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
 `;
-var GroupLabel = import_styled_components21.default.span`
+var GroupLabel = import_styled_components22.default.span`
   display: block;
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
   font-weight: ${({ theme: theme2 }) => theme2.typography.caption.fontWeight};
@@ -2330,7 +2318,7 @@ var GroupLabel = import_styled_components21.default.span`
   color: ${({ theme: theme2 }) => theme2.colors.muted};
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.base};
 `;
-var GroupError = (0, import_styled_components21.default)(ErrorText)`
+var GroupError = (0, import_styled_components22.default)(ErrorText)`
   display: block;
   margin-top: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
@@ -2370,28 +2358,28 @@ var import_react_hook_form3 = require("react-hook-form");
 var import_react13 = require("react");
 
 // src/components/Inputs/Select/styles/Select.ts
-var import_styled_components22 = __toESM(require("styled-components"));
+var import_styled_components23 = __toESM(require("styled-components"));
 var sizeStyles2 = {
-  sm: import_styled_components22.css`
+  sm: import_styled_components23.css`
     height: 36px;
     padding: 0 ${({ theme: theme2 }) => theme2.spacing.sm};
     font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
     padding-right: ${({ theme: theme2 }) => theme2.spacing.lg};
   `,
-  md: import_styled_components22.css`
+  md: import_styled_components23.css`
     height: 56px;
     padding: 0 ${({ theme: theme2 }) => theme2.spacing.md};
     font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
     padding-right: ${({ theme: theme2 }) => theme2.spacing.xl};
   `
 };
-var chevron = import_styled_components22.css`
+var chevron = import_styled_components23.css`
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23222222' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right ${({ theme: theme2 }) => theme2.spacing.md} center;
 `;
-var SelectField = import_styled_components22.default.select`
+var SelectField = import_styled_components23.default.select`
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   border-radius: ${({ theme: theme2 }) => theme2.rounded.sm};
@@ -2411,7 +2399,7 @@ var SelectField = import_styled_components22.default.select`
 
   ${invalidField}
 `;
-var ComboInput = (0, import_styled_components22.default)(InputField)`
+var ComboInput = (0, import_styled_components23.default)(InputField)`
   ${chevron}
   cursor: pointer;
   padding-right: ${({ theme: theme2 }) => theme2.spacing.xl};
@@ -2421,7 +2409,7 @@ var ComboInput = (0, import_styled_components22.default)(InputField)`
     padding-right: calc(${({ theme: theme2 }) => theme2.spacing.xl} - 1px);
   }
 `;
-var SearchOption = (0, import_styled_components22.default)(DropdownOption)`
+var SearchOption = (0, import_styled_components23.default)(DropdownOption)`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
@@ -2563,12 +2551,12 @@ function Select({
 var import_react14 = require("react");
 
 // src/components/Inputs/Switch/styles/Switch.ts
-var import_styled_components23 = __toESM(require("styled-components"));
-var HiddenInput3 = (0, import_styled_components23.default)(HiddenInput)`
+var import_styled_components24 = __toESM(require("styled-components"));
+var HiddenInput3 = (0, import_styled_components24.default)(HiddenInput)`
   width: 40px;
   height: 22px;
 `;
-var Track = import_styled_components23.default.span`
+var Track = import_styled_components24.default.span`
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -2608,7 +2596,7 @@ var Track = import_styled_components23.default.span`
     opacity: 0.5;
   }
 `;
-var Wrapper5 = import_styled_components23.default.label`
+var Wrapper5 = import_styled_components24.default.label`
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -2638,8 +2626,8 @@ var Switch = (0, import_react14.forwardRef)(function Switch2({ label, ...rest },
 var import_react_hook_form4 = require("react-hook-form");
 
 // src/components/Inputs/Textarea/styles/Textarea.ts
-var import_styled_components24 = __toESM(require("styled-components"));
-var TextareaField = import_styled_components24.default.textarea`
+var import_styled_components25 = __toESM(require("styled-components"));
+var TextareaField = import_styled_components25.default.textarea`
   width: 100%;
   min-height: 140px;
   padding: ${({ theme: theme2 }) => theme2.spacing.sm} ${({ theme: theme2 }) => theme2.spacing.md};
@@ -2711,13 +2699,13 @@ var import_react15 = require("react");
 var import_lucide_react8 = require("lucide-react");
 
 // src/components/Inputs/TextInput/styles/TextInput.ts
-var import_styled_components25 = __toESM(require("styled-components"));
-var InputWrapper = import_styled_components25.default.div`
+var import_styled_components26 = __toESM(require("styled-components"));
+var InputWrapper = import_styled_components26.default.div`
   position: relative;
   display: flex;
   align-items: center;
 `;
-var EyeButton = import_styled_components25.default.button`
+var EyeButton = import_styled_components26.default.button`
   position: absolute;
   right: 14px;
   background: none;
@@ -2783,8 +2771,8 @@ var import_react_dom2 = require("react-dom");
 var import_lucide_react9 = require("lucide-react");
 
 // src/components/Modal/styles/Modal.ts
-var import_styled_components26 = __toESM(require("styled-components"));
-var Overlay2 = import_styled_components26.default.div`
+var import_styled_components27 = __toESM(require("styled-components"));
+var Overlay2 = import_styled_components27.default.div`
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
@@ -2798,13 +2786,13 @@ var Overlay2 = import_styled_components26.default.div`
     justify-content: ${({ $variant }) => $variant === "dialog" ? "center" : "flex-end"};
   }
 `;
-var TitleRow = import_styled_components26.default.div`
+var TitleRow = import_styled_components27.default.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var Box3 = import_styled_components26.default.div`
+var Box3 = import_styled_components27.default.div`
   --modal-x: 32px;
   --modal-top: 28px;
   --modal-bottom: 28px;
@@ -2838,7 +2826,7 @@ var Box3 = import_styled_components26.default.div`
      drawer, just noticeably wider — reaching further toward the middle of
      the screen instead of hugging the edge — for a form substantial enough
      that 440px feels cramped. */
-  ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && import_styled_components26.css`
+  ${({ $variant }) => ($variant === "drawer" || $variant === "drawer-wide") && import_styled_components27.css`
         @media ${({ theme: theme2 }) => theme2.media.aboveMobile} {
           --modal-x: 32px;
           --modal-top: 32px;
@@ -2853,7 +2841,7 @@ var Box3 = import_styled_components26.default.div`
 
   /* Opt-in via fullScreenOnMobile (see useModal) — on phones the modal fills
      the whole screen instead of hugging the bottom. */
-  ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && import_styled_components26.css`
+  ${({ $fullScreenOnMobile }) => $fullScreenOnMobile && import_styled_components27.css`
         @media ${({ theme: theme2 }) => theme2.media.mobile} {
           --modal-x: 20px;
           --modal-top: 24px;
@@ -2866,7 +2854,7 @@ var Box3 = import_styled_components26.default.div`
         }
       ` || void 0}
 `;
-var ModalHeader = import_styled_components26.default.div`
+var ModalHeader = import_styled_components27.default.div`
   flex: none;
   padding: var(--modal-top) var(--modal-x) 16px;
   border-bottom: 1px solid ${({ theme: theme2, $scrolled }) => $scrolled ? theme2.colors.hairline : "transparent"};
@@ -2875,7 +2863,7 @@ var ModalHeader = import_styled_components26.default.div`
     display: none;
   }
 `;
-var ModalBody = import_styled_components26.default.div`
+var ModalBody = import_styled_components27.default.div`
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -2885,25 +2873,25 @@ var ModalBody = import_styled_components26.default.div`
     padding-top: var(--modal-top);
   }
 `;
-var ModalFooterSlot = import_styled_components26.default.div`
+var ModalFooterSlot = import_styled_components27.default.div`
   flex: none;
 
   &:empty {
     display: none;
   }
 `;
-var ModalFooterRow = import_styled_components26.default.div`
+var ModalFooterRow = import_styled_components27.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.md} var(--modal-x)
     calc(${({ theme: theme2 }) => theme2.spacing.md} + env(safe-area-inset-bottom));
   border-top: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
 `;
-var TitleText = import_styled_components26.default.h3`
+var TitleText = import_styled_components27.default.h3`
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: ${({ theme: theme2 }) => theme2.typography.displaySm.fontWeight};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
 `;
-var CloseButton2 = import_styled_components26.default.button`
+var CloseButton2 = import_styled_components27.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2922,7 +2910,7 @@ var CloseButton2 = import_styled_components26.default.button`
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
-var ModalActions = import_styled_components26.default.div`
+var ModalActions = import_styled_components27.default.div`
   position: sticky;
   bottom: 0;
   z-index: 1;
@@ -3009,15 +2997,15 @@ function getPageItems(currentPage, totalPages) {
 }
 
 // src/components/Pagination/styles/Pagination.ts
-var import_styled_components27 = __toESM(require("styled-components"));
-var Wrapper6 = import_styled_components27.default.div`
+var import_styled_components28 = __toESM(require("styled-components"));
+var Wrapper6 = import_styled_components28.default.div`
   display: flex;
   align-items: center;
   justify-content: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
   margin-top: ${({ theme: theme2 }) => theme2.spacing.lg};
 `;
-var PageButton = import_styled_components27.default.button`
+var PageButton = import_styled_components28.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3039,7 +3027,7 @@ var PageButton = import_styled_components27.default.button`
     background: ${({ theme: theme2, $active }) => $active ? theme2.gradients.primary : theme2.colors.surfaceStrong};
   }
 `;
-var PageGap = import_styled_components27.default.span`
+var PageGap = import_styled_components28.default.span`
   width: 36px;
   text-align: center;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
@@ -3100,8 +3088,8 @@ var import_react_router_dom2 = require("react-router-dom");
 var import_lucide_react11 = require("lucide-react");
 
 // src/components/PageHeader/styles/PageHeader.ts
-var import_styled_components28 = __toESM(require("styled-components"));
-var Wrapper7 = import_styled_components28.default.div`
+var import_styled_components29 = __toESM(require("styled-components"));
+var Wrapper7 = import_styled_components29.default.div`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.md};
 
   ${({ $compact, theme: theme2 }) => $compact && `
@@ -3113,7 +3101,7 @@ var Wrapper7 = import_styled_components28.default.div`
     }
   `}
 `;
-var Back = import_styled_components28.default.button`
+var Back = import_styled_components29.default.button`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3139,7 +3127,7 @@ var Back = import_styled_components28.default.button`
     background: ${({ theme: theme2 }) => theme2.colors.surfaceStrong};
   }
 `;
-var Row = import_styled_components28.default.div`
+var Row = import_styled_components29.default.div`
   display: flex;
   flex: 1;
   min-width: 0;
@@ -3147,19 +3135,19 @@ var Row = import_styled_components28.default.div`
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.base};
 `;
-var Heading = import_styled_components28.default.div`
+var Heading = import_styled_components29.default.div`
   display: flex;
   align-items: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
   min-width: 0;
 `;
-var Titles = import_styled_components28.default.div`
+var Titles = import_styled_components29.default.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 `;
-var Title3 = import_styled_components28.default.h2`
+var Title3 = import_styled_components29.default.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -3175,7 +3163,7 @@ var Title3 = import_styled_components28.default.h2`
     }
   `}
 `;
-var Subtitle = import_styled_components28.default.div`
+var Subtitle = import_styled_components29.default.div`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
@@ -3210,8 +3198,8 @@ function PageHeader({ title, subtitle, icon, back, action, actionAlign = "center
 var import_lucide_react12 = require("lucide-react");
 
 // src/components/SearchInput/styles/SearchInput.ts
-var import_styled_components29 = __toESM(require("styled-components"));
-var Wrapper8 = import_styled_components29.default.div`
+var import_styled_components30 = __toESM(require("styled-components"));
+var Wrapper8 = import_styled_components30.default.div`
   position: relative;
 
   svg {
@@ -3224,14 +3212,14 @@ var Wrapper8 = import_styled_components29.default.div`
   }
 `;
 var sizeStyles3 = {
-  sm: import_styled_components29.css`
+  sm: import_styled_components30.css`
     height: 36px;
   `,
-  md: import_styled_components29.css`
+  md: import_styled_components30.css`
     height: 40px;
   `
 };
-var Field2 = import_styled_components29.default.input`
+var Field2 = import_styled_components30.default.input`
   width: 100%;
   padding: 0 ${({ theme: theme2 }) => theme2.spacing.base} 0 36px;
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
@@ -3273,13 +3261,13 @@ function SearchInput2({ value, onChange, placeholder, size = "md", autoFocus }) 
 }
 
 // src/components/Inputs/SegmentedControl/styles/SegmentedControl.ts
-var import_styled_components30 = __toESM(require("styled-components"));
-var Wrap2 = import_styled_components30.default.div`
+var import_styled_components31 = __toESM(require("styled-components"));
+var Wrap2 = import_styled_components31.default.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var Label2 = import_styled_components30.default.p`
+var Label2 = import_styled_components31.default.p`
   margin: 0;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
@@ -3287,7 +3275,7 @@ var Label2 = import_styled_components30.default.p`
   line-height: ${({ theme: theme2 }) => theme2.typography.caption.lineHeight};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Toggle = import_styled_components30.default.div`
+var Toggle = import_styled_components31.default.div`
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
@@ -3296,7 +3284,7 @@ var Toggle = import_styled_components30.default.div`
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
 `;
-var Btn = import_styled_components30.default.button`
+var Btn = import_styled_components31.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3342,12 +3330,12 @@ function SegmentedControl({
 }
 
 // src/components/Skeleton/styles/Skeleton.ts
-var import_styled_components31 = __toESM(require("styled-components"));
-var pulse = import_styled_components31.keyframes`
+var import_styled_components32 = __toESM(require("styled-components"));
+var pulse = import_styled_components32.keyframes`
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.4; }
 `;
-var Skeleton = import_styled_components31.default.div`
+var Skeleton = import_styled_components32.default.div`
   height: ${({ $h }) => $h != null ? $h : "16px"};
   width: ${({ $w }) => $w != null ? $w : "100%"};
   border-radius: 6px;
@@ -3356,8 +3344,8 @@ var Skeleton = import_styled_components31.default.div`
 `;
 
 // src/components/StatsGrid/styles/StatsGrid.ts
-var import_styled_components32 = __toESM(require("styled-components"));
-var StatsGrid = import_styled_components32.default.div`
+var import_styled_components33 = __toESM(require("styled-components"));
+var StatsGrid = import_styled_components33.default.div`
   display: grid;
   grid-template-columns: repeat(${({ $columns }) => $columns != null ? $columns : 4}, 1fr);
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
@@ -3371,7 +3359,7 @@ var StatsGrid = import_styled_components32.default.div`
     grid-template-columns: 1fr;
   }
 `;
-var StatCard = import_styled_components32.default.div`
+var StatCard = import_styled_components33.default.div`
   min-width: 0;
   background: ${({ theme: theme2, $tone }) => $tone === "warning" ? theme2.colors.warningSurface : $tone === "danger" ? "#fff0f3" : theme2.colors.canvas};
   border: 1px solid ${({ theme: theme2, $tone }) => $tone === "warning" ? theme2.colors.warningBorder : $tone === "danger" ? "#ffd1da" : theme2.colors.hairline};
@@ -3379,7 +3367,7 @@ var StatCard = import_styled_components32.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.base};
   box-shadow: ${({ theme: theme2 }) => theme2.shadows.sm};
 `;
-var StatLabel = import_styled_components32.default.p`
+var StatLabel = import_styled_components33.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.captionSm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
@@ -3388,7 +3376,7 @@ var StatLabel = import_styled_components32.default.p`
   overflow: hidden;
   text-overflow: ellipsis;
 `;
-var StatValue = import_styled_components32.default.p`
+var StatValue = import_styled_components33.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -3397,14 +3385,14 @@ var StatValue = import_styled_components32.default.p`
 `;
 
 // src/components/Tabs/styles/Tabs.ts
-var import_styled_components33 = __toESM(require("styled-components"));
-var TabBar = import_styled_components33.default.div.attrs({ role: "tablist" })`
+var import_styled_components34 = __toESM(require("styled-components"));
+var TabBar = import_styled_components34.default.div.attrs({ role: "tablist" })`
   display: flex;
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.lg};
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var Tab = import_styled_components33.default.button.attrs(({ $active }) => ({
+var Tab = import_styled_components34.default.button.attrs(({ $active }) => ({
   type: "button",
   role: "tab",
   "aria-selected": $active
@@ -3427,7 +3415,7 @@ var Tab = import_styled_components33.default.button.attrs(({ $active }) => ({
 
   &:hover { color: ${({ theme: theme2 }) => theme2.colors.ink}; }
 `;
-var TabBadge = import_styled_components33.default.span`
+var TabBadge = import_styled_components34.default.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3446,12 +3434,12 @@ var TabBadge = import_styled_components33.default.span`
 var import_react_dom3 = require("react-dom");
 
 // src/components/Toast/styles/Toast.ts
-var import_styled_components34 = __toESM(require("styled-components"));
-var fadeOut = import_styled_components34.keyframes`
+var import_styled_components35 = __toESM(require("styled-components"));
+var fadeOut = import_styled_components35.keyframes`
   from { opacity: 1; transform: translateY(0); }
   to   { opacity: 0; transform: translateY(8px); }
 `;
-var ToastEl = import_styled_components34.default.div`
+var ToastEl = import_styled_components35.default.div`
   position: fixed;
   bottom: 80px;
   left: 0;
@@ -3475,7 +3463,7 @@ var ToastEl = import_styled_components34.default.div`
   text-align: center;
   animation: ${({ $leaving }) => $leaving ? fadeOut : fadeUp} 0.25s ease forwards;
 `;
-var ToastAction = import_styled_components34.default.button`
+var ToastAction = import_styled_components35.default.button`
   padding: 0;
   border: none;
   background: transparent;
@@ -3538,8 +3526,8 @@ function Toast({ message, leaving, action }) {
 var import_react_router_dom3 = require("react-router-dom");
 
 // src/pages/LoginForm/styles/Login.ts
-var import_styled_components35 = __toESM(require("styled-components"));
-var Page = import_styled_components35.default.div`
+var import_styled_components36 = __toESM(require("styled-components"));
+var Page = import_styled_components36.default.div`
   min-height: 100vh;
   display: flex;
 
@@ -3547,7 +3535,7 @@ var Page = import_styled_components35.default.div`
     flex-direction: column;
   }
 `;
-var Brand2 = import_styled_components35.default.div`
+var Brand2 = import_styled_components36.default.div`
   flex: 1 1 50%;
   background: ${({ theme: theme2 }) => theme2.gradients.primary};
   display: flex;
@@ -3574,7 +3562,7 @@ var Brand2 = import_styled_components35.default.div`
     gap: ${({ theme: theme2 }) => theme2.spacing.md};
   }
 `;
-var BrandMark = import_styled_components35.default.div`
+var BrandMark = import_styled_components36.default.div`
   width: 300px;
   height: 300px;
   display: flex;
@@ -3594,7 +3582,7 @@ var BrandMark = import_styled_components35.default.div`
     height: 230px;
   }
 `;
-var Motto = import_styled_components35.default.div`
+var Motto = import_styled_components36.default.div`
   position: relative;
   z-index: 1;
   display: grid;
@@ -3608,7 +3596,7 @@ var Motto = import_styled_components35.default.div`
     display: none;
   }
 `;
-var MottoWord = import_styled_components35.default.span`
+var MottoWord = import_styled_components36.default.span`
   justify-self: ${({ $end }) => $end ? "end" : "start"};
   font-size: clamp(2.5rem, 4.5vw, 4rem);
   font-weight: 800;
@@ -3617,11 +3605,11 @@ var MottoWord = import_styled_components35.default.span`
   letter-spacing: -0.02em;
   text-transform: uppercase;
 `;
-var MottoWide = (0, import_styled_components35.default)(MottoWord)`
+var MottoWide = (0, import_styled_components36.default)(MottoWord)`
   grid-column: 1 / -1;
   justify-self: center;
 `;
-var MottoNote = import_styled_components35.default.span`
+var MottoNote = import_styled_components36.default.span`
   justify-self: ${({ $end }) => $end ? "end" : "start"};
   text-align: ${({ $end }) => $end ? "right" : "left"};
   font-size: 0.6875rem;
@@ -3632,7 +3620,7 @@ var MottoNote = import_styled_components35.default.span`
   white-space: pre-line;
   opacity: 0.85;
 `;
-var FormPanel = import_styled_components35.default.div`
+var FormPanel = import_styled_components36.default.div`
   flex: 1 1 50%;
   display: flex;
   flex-direction: column;
@@ -3654,15 +3642,15 @@ var FormPanel = import_styled_components35.default.div`
     animation: ${slideUp} 0.35s ease;
   }
 `;
-var FormBox = import_styled_components35.default.div`
+var FormBox = import_styled_components36.default.div`
   width: 100%;
   max-width: 400px;
   animation: ${fadeUp} 0.35s ease;
 `;
-var FormHeader = import_styled_components35.default.div`
+var FormHeader = import_styled_components36.default.div`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.lg};
 `;
-var FormTitle = import_styled_components35.default.h2`
+var FormTitle = import_styled_components36.default.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: 1.375rem;
   font-weight: 700;
@@ -3671,26 +3659,26 @@ var FormTitle = import_styled_components35.default.h2`
   line-height: 1.2;
   margin: 0 0 ${({ theme: theme2 }) => theme2.spacing.xxs};
 `;
-var FormSubtitle = import_styled_components35.default.p`
+var FormSubtitle = import_styled_components36.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
   margin: 0;
 `;
-var RememberField = import_styled_components35.default.div`
+var RememberField = import_styled_components36.default.div`
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
 `;
-var Form2 = import_styled_components35.default.form`
+var Form2 = import_styled_components36.default.form`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var SubmitButton = (0, import_styled_components35.default)(Button)`
+var SubmitButton = (0, import_styled_components36.default)(Button)`
   @media (max-width: 768px) {
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   }
 `;
-var FooterLink = import_styled_components35.default.button`
+var FooterLink = import_styled_components36.default.button`
   display: block;
   width: 100%;
   text-align: center;
@@ -3707,7 +3695,7 @@ var FooterLink = import_styled_components35.default.button`
     text-decoration: underline;
   }
 `;
-var ForgotLink = import_styled_components35.default.button`
+var ForgotLink = import_styled_components36.default.button`
   align-self: flex-end;
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
   border: none;
@@ -3723,7 +3711,7 @@ var ForgotLink = import_styled_components35.default.button`
     text-decoration: underline;
   }
 `;
-var BackLink = import_styled_components35.default.button`
+var BackLink = import_styled_components36.default.button`
   display: inline-flex;
   align-items: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
@@ -3740,7 +3728,7 @@ var BackLink = import_styled_components35.default.button`
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
-var SuccessMsg = import_styled_components35.default.p`
+var SuccessMsg = import_styled_components36.default.p`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
@@ -3750,7 +3738,7 @@ var SuccessMsg = import_styled_components35.default.p`
   text-align: center;
   line-height: 1.5;
 `;
-var ErrorMsg = import_styled_components35.default.p`
+var ErrorMsg = import_styled_components36.default.p`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.primaryErrorText};
   background: #fef2f2;
@@ -3759,13 +3747,13 @@ var ErrorMsg = import_styled_components35.default.p`
   padding: ${({ theme: theme2 }) => `${theme2.spacing.sm} ${theme2.spacing.md}`};
   text-align: center;
 `;
-var EmailRow = import_styled_components35.default.div`
+var EmailRow = import_styled_components36.default.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var EmailText = import_styled_components35.default.span`
+var EmailText = import_styled_components36.default.span`
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3774,7 +3762,7 @@ var EmailText = import_styled_components35.default.span`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var ChangeButton = import_styled_components35.default.button`
+var ChangeButton = import_styled_components36.default.button`
   flex-shrink: 0;
   padding: ${({ theme: theme2 }) => `${theme2.spacing.xs} ${theme2.spacing.md}`};
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
@@ -4126,15 +4114,15 @@ var import_react_router_dom6 = require("react-router-dom");
 var import_lucide_react13 = require("lucide-react");
 
 // src/pages/ProfilePage/styles/ProfilePage.ts
-var import_styled_components36 = __toESM(require("styled-components"));
-var Wrap3 = import_styled_components36.default.div`
+var import_styled_components37 = __toESM(require("styled-components"));
+var Wrap3 = import_styled_components37.default.div`
   max-width: 560px;
 `;
-var Identity = import_styled_components36.default.div`
+var Identity = import_styled_components37.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.lg} 0;
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairlineSoft};
 `;
-var Name = import_styled_components36.default.h2`
+var Name = import_styled_components37.default.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -4142,18 +4130,18 @@ var Name = import_styled_components36.default.h2`
   line-height: 1.1;
   margin-bottom: 4px;
 `;
-var RoleLabel = import_styled_components36.default.p`
+var RoleLabel = import_styled_components37.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Section = import_styled_components36.default.div`
+var Section = import_styled_components37.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.lg} 0;
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var SectionTitle = import_styled_components36.default.p`
+var SectionTitle = import_styled_components37.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
   font-weight: 600;
@@ -4161,10 +4149,10 @@ var SectionTitle = import_styled_components36.default.p`
   text-transform: uppercase;
   letter-spacing: 0.5px;
 `;
-var SectionDivider = import_styled_components36.default.div`
+var SectionDivider = import_styled_components37.default.div`
   border-top: 1px solid ${({ theme: theme2 }) => theme2.colors.hairlineSoft};
 `;
-var Actions = import_styled_components36.default.div`
+var Actions = import_styled_components37.default.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
@@ -4175,7 +4163,7 @@ var Actions = import_styled_components36.default.div`
     width: 100%;
   }
 `;
-var LogoutAction = import_styled_components36.default.div`
+var LogoutAction = import_styled_components37.default.div`
   margin-top: ${({ theme: theme2 }) => theme2.spacing.md};
 
   @media (min-width: ${({ theme: theme2 }) => theme2.breakpoints.mobile}) {
@@ -4475,11 +4463,11 @@ function useModal(variant = "dialog", { fullScreenOnMobile = false } = {}) {
 }
 
 // src/styles/styled.d.ts
-var import_styled_components37 = require("styled-components");
+var import_styled_components38 = require("styled-components");
 
 // src/styles/GlobalStyles.ts
-var import_styled_components38 = require("styled-components");
-var GlobalStyles = import_styled_components38.createGlobalStyle`
+var import_styled_components39 = require("styled-components");
+var GlobalStyles = import_styled_components39.createGlobalStyle`
   *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -4532,8 +4520,8 @@ var GlobalStyles_default = GlobalStyles;
 var import_lucide_react17 = require("lucide-react");
 
 // src/components/YesNoPrompt/styles/YesNoPrompt.ts
-var import_styled_components39 = __toESM(require("styled-components"));
-var Box4 = import_styled_components39.default.div`
+var import_styled_components40 = __toESM(require("styled-components"));
+var Box4 = import_styled_components40.default.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4542,25 +4530,25 @@ var Box4 = import_styled_components39.default.div`
   background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
 `;
-var Text = import_styled_components39.default.div`
+var Text = import_styled_components40.default.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 `;
-var Label3 = import_styled_components39.default.span`
+var Label3 = import_styled_components40.default.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Subject = import_styled_components39.default.span`
+var Subject = import_styled_components40.default.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.titleMd.fontSize};
   font-weight: 600;
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   overflow-wrap: anywhere;
 `;
-var Choices = import_styled_components39.default.div`
+var Choices = import_styled_components40.default.div`
   flex-shrink: 0;
   display: flex;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
