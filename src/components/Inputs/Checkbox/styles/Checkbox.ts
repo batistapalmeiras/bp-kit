@@ -1,18 +1,9 @@
 // Libs
 import styled from 'styled-components';
+// Components
+import { HiddenInput } from '../../_shared/HiddenInput';
 
-export const HiddenInput = styled.input`
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-
-  &:disabled {
-    cursor: not-allowed;
-  }
-`;
+export { HiddenInput };
 
 export const Box = styled.span`
   position: relative;

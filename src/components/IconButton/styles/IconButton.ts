@@ -4,7 +4,7 @@ import styled, { css } from 'styled-components';
 import { buttonBaseCss, sizeStyles, variantStyles } from '../../_shared/buttonBase';
 import { Size, Variant } from '../types';
 
-export const iconBoxSize: Record<Size, number> = { xs: 14, sm: 16, md: 18, lg: 20 };
+const iconBoxSize: Record<Size, number> = { xs: 14, sm: 16, md: 18, lg: 20 };
 
 export const IconWrap = styled.span<{ $size: Size }>`
   display: flex;

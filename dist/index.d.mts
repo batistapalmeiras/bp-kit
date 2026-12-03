@@ -3,7 +3,8 @@ import react__default, { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, S
 import * as styled_components_dist_types from 'styled-components/dist/types';
 import * as styled_components from 'styled-components';
 import { LucideIcon } from 'lucide-react';
-import { FieldValues, FieldPath, Control, ControllerRenderProps } from 'react-hook-form';
+import { FieldValues, FieldPath, Control } from 'react-hook-form';
+import { z } from 'zod';
 import { SupabaseClient } from '@supabase/supabase-js';
 import * as styled_components_dist_models_Keyframes from 'styled-components/dist/models/Keyframes';
 
@@ -32,13 +33,13 @@ interface OptionsProps<T extends string> extends CommonProps {
 type BottomSheetProps<T extends string> = ContentProps | OptionsProps<T>;
 declare function BottomSheet<T extends string = string>(props: BottomSheetProps<T>): react.JSX.Element;
 
-interface Props$6 {
+interface Props$5 {
     icon: string;
     alt: string;
     name: string;
     to?: string;
 }
-declare function Brand({ icon, alt, name, to }: Props$6): react.JSX.Element;
+declare function Brand({ icon, alt, name, to }: Props$5): react.JSX.Element;
 
 declare const Card: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<styled_components.FastOmit<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, "$hoverable"> & {
     $hoverable?: boolean | undefined;
@@ -58,13 +59,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 declare const Button: react.ForwardRefExoticComponent<ButtonProps & react.RefAttributes<HTMLButtonElement>>;
-
-declare const ChipBar: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, never> & Partial<Pick<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, never>>> & string;
-declare const Chip: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<styled_components.FastOmit<react.DetailedHTMLProps<react.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "$active"> & {
-    $active: boolean;
-}, never> & Partial<Pick<styled_components.FastOmit<react.DetailedHTMLProps<react.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "$active"> & {
-    $active: boolean;
-}, never>>> & string;
 
 interface IEmptyProps {
     title: string;
@@ -89,14 +83,14 @@ declare const IconButton: react.ForwardRefExoticComponent<IconButtonProps & reac
 
 type InfoBoxVariant = 'info' | 'warning' | 'success';
 
-interface Props$5 {
+interface Props$4 {
     variant?: InfoBoxVariant;
     icon?: LucideIcon;
     title?: react__default.ReactNode;
     children?: react__default.ReactNode;
     style?: react__default.CSSProperties;
 }
-declare function InfoBox({ variant, icon, title, children, style }: Props$5): react__default.JSX.Element;
+declare function InfoBox({ variant, icon, title, children, style }: Props$4): react__default.JSX.Element;
 
 interface LinkButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
     /** Optional leading icon — pass a lucide-react icon element, e.g. <X size={16} />. */
@@ -112,18 +106,10 @@ interface BaseInputProps {
     error?: string;
     children: ReactNode;
 }
-interface ControlledBaseProps<T extends FieldValues, N extends FieldPath<T>> {
-    label: string;
-    control: Control<T>;
-    name: N;
-    wrapperStyle?: React.CSSProperties;
-    children: (field: ControllerRenderProps<T, N>, error?: string) => React.ReactNode;
-}
 
 declare const InputField: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<react.DetailedHTMLProps<react.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, never> & Partial<Pick<react.DetailedHTMLProps<react.InputHTMLAttributes<HTMLInputElement>, HTMLInputElement>, never>>> & string;
 
 declare function BaseInput({ label, aside, wrapperStyle, error, children }: BaseInputProps): react.JSX.Element;
-declare function ControlledBase<T extends FieldValues, N extends FieldPath<T>>({ label, control, name, wrapperStyle, children, }: ControlledBaseProps<T, N>): react.JSX.Element;
 
 interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
     label?: ReactNode;
@@ -160,16 +146,6 @@ interface ImageUploadProps {
 }
 
 declare function ImageUpload({ label, value, onChange, maxFiles, accept, hint, error, wrapperStyle, }: ImageUploadProps): react.JSX.Element;
-
-interface MonthPickerProps<T extends FieldValues, N extends FieldPath<T>> {
-    label: string;
-    control: Control<T>;
-    name: N;
-    wrapperStyle?: React.CSSProperties;
-    placeholder?: string;
-}
-
-declare function MonthPicker<T extends FieldValues, N extends FieldPath<T>>({ label, control, name, wrapperStyle, placeholder, }: MonthPickerProps<T, N>): react.JSX.Element;
 
 interface MultiSelectOption {
     value: string;
@@ -267,8 +243,8 @@ interface TextFieldProps<T extends FieldValues, N extends FieldPath<T>> extends 
     mask?: TextMask;
 }
 
-type Props$4<T extends FieldValues, N extends FieldPath<T>> = TextFieldProps<T, N> | CurrencyFieldProps<T, N>;
-declare function TextInput<T extends FieldValues, N extends FieldPath<T>>(props: Props$4<T, N>): react.JSX.Element;
+type Props$3<T extends FieldValues, N extends FieldPath<T>> = TextFieldProps<T, N> | CurrencyFieldProps<T, N>;
+declare function TextInput<T extends FieldValues, N extends FieldPath<T>>(props: Props$3<T, N>): react.JSX.Element;
 
 type ModalVariant = 'dialog' | 'drawer' | 'drawer-wide';
 declare const ModalActions: styled_components_dist_types.IStyledComponentBase<"web", styled_components.FastOmit<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, never> & Partial<Pick<react.DetailedHTMLProps<react.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, never>>> & string;
@@ -281,13 +257,13 @@ declare function ModalTitle({ children, onClose }: ModalTitleProps): react__defa
 declare function ModalFooter({ children }: {
     children: react__default.ReactNode;
 }): react__default.JSX.Element;
-interface Props$3 {
+interface Props$2 {
     children: react__default.ReactNode;
     close: () => void;
     variant?: ModalVariant;
     fullScreenOnMobile?: boolean;
 }
-declare function Modal({ children, close, variant, fullScreenOnMobile }: Props$3): react__default.JSX.Element;
+declare function Modal({ children, close, variant, fullScreenOnMobile }: Props$2): react__default.JSX.Element;
 
 interface PaginationProps {
     currentPage: number;
@@ -296,16 +272,16 @@ interface PaginationProps {
 }
 declare function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps): react.JSX.Element | null;
 
-interface Props$2 {
+interface PageHeaderProps {
     title: string;
-    subtitle?: string;
+    subtitle?: react__default.ReactNode;
     icon?: react__default.ReactNode;
     back?: boolean;
     action?: react__default.ReactNode;
     actionAlign?: 'center' | 'end';
     compact?: boolean;
 }
-declare function PageHeader({ title, subtitle, icon, back, action, actionAlign, compact }: Props$2): react__default.JSX.Element;
+declare function PageHeader({ title, subtitle, icon, back, action, actionAlign, compact }: PageHeaderProps): react__default.JSX.Element;
 
 type SearchInputSize = 'sm' | 'md';
 interface SearchInputProps {
@@ -443,6 +419,12 @@ interface Props$1 {
 }
 declare function ChangePasswordPage({ back }: Props$1): react.JSX.Element;
 
+declare const passwordSchema: z.ZodObject<{
+    password: z.ZodString;
+    confirmPassword: z.ZodString;
+}, z.core.$strip>;
+type PasswordFormValues = z.infer<typeof passwordSchema>;
+
 interface ForgotPasswordFormProps {
     loginPath: string;
     resetPasswordPath: string;
@@ -538,9 +520,7 @@ declare const theme: {
         readonly primaryDisabled: "#c2dbd4";
         readonly primarySoft: "#E8F2EE";
         readonly primaryErrorText: "#c13515";
-        readonly primaryErrorTextHover: "#b32505";
         readonly luxe: "#2d6a58";
-        readonly plus: "#4a9e82";
         readonly ink: "#1C2421";
         readonly body: "#3D4643";
         readonly muted: "#5E6864";
@@ -550,13 +530,9 @@ declare const theme: {
         readonly borderStrong: "#D5DBD8";
         readonly canvas: "#ffffff";
         readonly surfaceSoft: "#F6F7F6";
-        readonly surfaceCard: "#ffffff";
         readonly surfaceStrong: "#F2F4F3";
         readonly onPrimary: "#ffffff";
         readonly onDark: "#ffffff";
-        readonly legalLink: "#428bff";
-        readonly starRating: "#222222";
-        readonly scrim: "#000000";
         readonly success: "#1a7a4a";
         readonly successSurface: "#f0faf5";
         readonly successBorder: "#b6e8cf";
@@ -575,12 +551,6 @@ declare const theme: {
             readonly fontWeight: 700;
             readonly lineHeight: 1.43;
             readonly letterSpacing: "0";
-        };
-        readonly displayLg: {
-            readonly fontSize: "22px";
-            readonly fontWeight: 500;
-            readonly lineHeight: 1.18;
-            readonly letterSpacing: "-0.44px";
         };
         readonly displayMd: {
             readonly fontSize: "21px";
@@ -605,12 +575,6 @@ declare const theme: {
             readonly fontWeight: 500;
             readonly lineHeight: 1.25;
             readonly letterSpacing: "0";
-        };
-        readonly ratingDisplay: {
-            readonly fontSize: "64px";
-            readonly fontWeight: 700;
-            readonly lineHeight: 1.1;
-            readonly letterSpacing: "-1px";
         };
         readonly bodyMd: {
             readonly fontSize: "16px";
@@ -647,13 +611,6 @@ declare const theme: {
             readonly fontWeight: 700;
             readonly lineHeight: 1.33;
             readonly letterSpacing: "0";
-        };
-        readonly uppercaseTag: {
-            readonly fontSize: "8px";
-            readonly fontWeight: 700;
-            readonly lineHeight: 1.25;
-            readonly letterSpacing: "0.32px";
-            readonly textTransform: "uppercase";
         };
         readonly buttonMd: {
             readonly fontSize: "16px";
@@ -758,4 +715,4 @@ interface Props {
 }
 declare function YesNoPrompt({ label, subject, value, onChange, disabled, yesLabel, noLabel }: Props): react.JSX.Element;
 
-export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, Chip, ChipBar, ControlledBase, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MonthPicker, type MonthPickerProps, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, Pagination, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, fadeDown, fadeIn, fadeUp, fetchProfile, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, useToast };
+export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, fadeDown, fadeIn, fadeUp, fetchProfile, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, useToast };

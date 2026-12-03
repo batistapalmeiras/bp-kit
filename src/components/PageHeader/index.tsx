@@ -6,9 +6,9 @@ import { ArrowLeft } from 'lucide-react';
 // Local
 import { Back, Heading, Row, Subtitle, Title, Titles, Wrapper } from './styles';
 
-interface Props {
+export interface PageHeaderProps {
   title: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   icon?: React.ReactNode;
   back?: boolean;
   action?: React.ReactNode;
@@ -16,13 +16,13 @@ interface Props {
   compact?: boolean;
 }
 
-export function PageHeader({ title, subtitle, icon, back, action, actionAlign = 'center', compact = false }: Props) {
+export function PageHeader({ title, subtitle, icon, back, action, actionAlign = 'center', compact = false }: PageHeaderProps) {
   const navigate = useNavigate();
 
   return (
     <Wrapper $compact={compact}>
       {back && (
-        <Back $compact={compact} onClick={() => navigate(-1)} aria-label="Voltar">
+        <Back type="button" $compact={compact} onClick={() => navigate(-1)} aria-label="Voltar">
           <ArrowLeft size={20} />
         </Back>
       )}

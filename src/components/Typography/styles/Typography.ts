@@ -3,7 +3,7 @@ import styled, { css } from 'styled-components';
 // Components
 import { TypographyType } from '../types';
 
-export const styleMap: Record<TypographyType, ReturnType<typeof css>> = {
+const styleMap: Record<TypographyType, ReturnType<typeof css>> = {
   h1: css`font-size: ${({ theme }) => theme.typography.displayXl.fontSize}; font-weight: ${({ theme }) => theme.typography.displayXl.fontWeight}; line-height: ${({ theme }) => theme.typography.displayXl.lineHeight}; color: ${({ theme }) => theme.colors.ink};`,
   h2: css`font-size: ${({ theme }) => theme.typography.displayMd.fontSize}; font-weight: ${({ theme }) => theme.typography.displayMd.fontWeight}; line-height: ${({ theme }) => theme.typography.displayMd.lineHeight}; color: ${({ theme }) => theme.colors.ink};`,
   h3: css`font-size: ${({ theme }) => theme.typography.displaySm.fontSize}; font-weight: ${({ theme }) => theme.typography.displaySm.fontWeight}; line-height: ${({ theme }) => theme.typography.displaySm.lineHeight}; color: ${({ theme }) => theme.colors.ink};`,

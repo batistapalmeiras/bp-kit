@@ -1,17 +1,11 @@
 // Libs
 import styled from 'styled-components';
+// Components
+import { HiddenInput as BaseHiddenInput } from '../../_shared/HiddenInput';
 
-export const HiddenInput = styled.input`
-  position: absolute;
+export const HiddenInput = styled(BaseHiddenInput)`
   width: 40px;
   height: 22px;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-
-  &:disabled {
-    cursor: not-allowed;
-  }
 `;
 
 export const Track = styled.span`

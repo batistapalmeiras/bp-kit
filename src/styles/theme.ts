@@ -5,9 +5,7 @@ export const theme = {
     primaryDisabled: '#c2dbd4',
     primarySoft: '#E8F2EE',
     primaryErrorText: '#c13515',
-    primaryErrorTextHover: '#b32505',
     luxe: '#2d6a58',
-    plus: '#4a9e82',
     ink: '#1C2421',
     body: '#3D4643',
     muted: '#5E6864',
@@ -17,13 +15,9 @@ export const theme = {
     borderStrong: '#D5DBD8',
     canvas: '#ffffff',
     surfaceSoft: '#F6F7F6',
-    surfaceCard: '#ffffff',
     surfaceStrong: '#F2F4F3',
     onPrimary: '#ffffff',
     onDark: '#ffffff',
-    legalLink: '#428bff',
-    starRating: '#222222',
-    scrim: '#000000',
 
     // Semantic status / feedback (surface = background, border, and foreground/text)
     success: '#1a7a4a',
@@ -48,12 +42,6 @@ export const theme = {
       lineHeight: 1.43,
       letterSpacing: '0',
     },
-    displayLg: {
-      fontSize: '22px',
-      fontWeight: 500,
-      lineHeight: 1.18,
-      letterSpacing: '-0.44px',
-    },
     displayMd: {
       fontSize: '21px',
       fontWeight: 700,
@@ -77,12 +65,6 @@ export const theme = {
       fontWeight: 500,
       lineHeight: 1.25,
       letterSpacing: '0',
-    },
-    ratingDisplay: {
-      fontSize: '64px',
-      fontWeight: 700,
-      lineHeight: 1.1,
-      letterSpacing: '-1px',
     },
     bodyMd: {
       fontSize: '16px',
@@ -119,13 +101,6 @@ export const theme = {
       fontWeight: 700,
       lineHeight: 1.33,
       letterSpacing: '0',
-    },
-    uppercaseTag: {
-      fontSize: '8px',
-      fontWeight: 700,
-      lineHeight: 1.25,
-      letterSpacing: '0.32px',
-      textTransform: 'uppercase' as const,
     },
     buttonMd: {
       fontSize: '16px',

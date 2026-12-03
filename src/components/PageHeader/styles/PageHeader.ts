@@ -87,7 +87,7 @@ export const Title = styled.h2<{ $compact: boolean }>`
   `}
 `;
 
-export const Subtitle = styled.p<{ $compact: boolean }>`
+export const Subtitle = styled.div<{ $compact: boolean }>`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: ${({ theme }) => theme.typography.bodyMd.fontSize};
   color: ${({ theme }) => theme.colors.muted};
