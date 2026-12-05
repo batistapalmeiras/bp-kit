@@ -37,6 +37,8 @@ export { PageHeader } from './components/PageHeader';
 export type { PageHeaderProps } from './components/PageHeader';
 export { SearchInput } from './components/SearchInput';
 export type { SearchInputProps } from './components/SearchInput/types';
+export { ChipGroup } from './components/Inputs/ChipGroup';
+export type { ChipGroupOption } from './components/Inputs/ChipGroup/types';
 export { SegmentedControl } from './components/Inputs/SegmentedControl';
 export type { SegmentedControlOption, SegmentedControlTone } from './components/Inputs/SegmentedControl/types';
 export { Skeleton } from './components/Skeleton';

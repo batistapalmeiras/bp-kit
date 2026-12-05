@@ -300,6 +300,19 @@ interface SearchInputProps {
 
 declare function SearchInput({ value, onChange, placeholder, size, autoFocus }: SearchInputProps): react.JSX.Element;
 
+interface ChipGroupOption<T extends string> {
+    value: T;
+    label: string;
+}
+interface ChipGroupProps<T extends string> {
+    value: T[];
+    onChange: (value: T[]) => void;
+    options: ChipGroupOption<T>[];
+    label?: string;
+}
+
+declare function ChipGroup<T extends string>({ value, onChange, options, label }: ChipGroupProps<T>): react.JSX.Element;
+
 interface SegmentedControlOption<T extends string | number | boolean> {
     value: T;
     label: string;
@@ -745,4 +758,4 @@ interface Props {
 }
 declare function YesNoPrompt({ label, subject, value, onChange, disabled, yesLabel, noLabel }: Props): react.JSX.Element;
 
-export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, PasswordFields, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, capitalize, fadeDown, fadeIn, fadeUp, fetchProfile, firstNameOf, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, usePasswordForm, useToast };
+export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, ChipGroup, type ChipGroupOption, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, PasswordFields, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, capitalize, fadeDown, fadeIn, fadeUp, fetchProfile, firstNameOf, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, usePasswordForm, useToast };

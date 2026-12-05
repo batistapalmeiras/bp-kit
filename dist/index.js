@@ -40,6 +40,7 @@ __export(src_exports, {
   Card: () => Card,
   ChangePasswordPage: () => ChangePasswordPage,
   Checkbox: () => Checkbox,
+  ChipGroup: () => ChipGroup,
   DatePicker: () => DatePicker,
   Empty: () => Empty,
   ForgotPasswordForm: () => ForgotPasswordForm,
@@ -3235,7 +3236,7 @@ function SearchInput2({ value, onChange, placeholder, size = "md", autoFocus }) 
   ] });
 }
 
-// src/components/Inputs/SegmentedControl/styles/SegmentedControl.ts
+// src/components/Inputs/ChipGroup/styles/ChipGroup.ts
 var import_styled_components32 = __toESM(require("styled-components"));
 var Wrap2 = import_styled_components32.default.div`
   display: flex;
@@ -3250,7 +3251,63 @@ var Label2 = import_styled_components32.default.p`
   line-height: ${({ theme: theme2 }) => theme2.typography.caption.lineHeight};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Toggle = import_styled_components32.default.div`
+var Chips = import_styled_components32.default.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${({ theme: theme2 }) => theme2.spacing.sm};
+`;
+var Chip = import_styled_components32.default.button`
+  min-height: 40px;
+  padding: 0 ${({ theme: theme2 }) => theme2.spacing.lg};
+  border: 1px solid ${({ theme: theme2, $selected }) => $selected ? "transparent" : theme2.colors.hairline};
+  border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
+  background: ${({ theme: theme2, $selected }) => $selected ? theme2.gradients.primary : theme2.colors.canvas};
+  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
+  font-size: ${({ theme: theme2 }) => theme2.typography.buttonSm.fontSize};
+  font-weight: 600;
+  color: ${({ theme: theme2, $selected }) => $selected ? theme2.colors.onPrimary : theme2.colors.ink};
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+`;
+
+// src/components/Inputs/ChipGroup/index.tsx
+var import_jsx_runtime25 = require("react/jsx-runtime");
+function ChipGroup({ value, onChange, options, label }) {
+  const toggle = (item) => onChange(value.includes(item) ? value.filter((chosen) => chosen !== item) : [...value, item]);
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(Wrap2, { children: [
+    label && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Label2, { children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Chips, { role: "group", "aria-label": label, children: options.map((option) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+      Chip,
+      {
+        type: "button",
+        "aria-pressed": value.includes(option.value),
+        $selected: value.includes(option.value),
+        onClick: () => toggle(option.value),
+        children: option.label
+      },
+      option.value
+    )) })
+  ] });
+}
+
+// src/components/Inputs/SegmentedControl/styles/SegmentedControl.ts
+var import_styled_components33 = __toESM(require("styled-components"));
+var Wrap3 = import_styled_components33.default.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme: theme2 }) => theme2.spacing.xs};
+`;
+var Label3 = import_styled_components33.default.p`
+  margin: 0;
+  font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
+  font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
+  font-weight: ${({ theme: theme2 }) => theme2.typography.caption.fontWeight};
+  line-height: ${({ theme: theme2 }) => theme2.typography.caption.lineHeight};
+  color: ${({ theme: theme2 }) => theme2.colors.muted};
+`;
+var Toggle = import_styled_components33.default.div`
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
@@ -3259,7 +3316,7 @@ var Toggle = import_styled_components32.default.div`
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
 `;
-var Btn = import_styled_components32.default.button`
+var Btn = import_styled_components33.default.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3278,7 +3335,7 @@ var Btn = import_styled_components32.default.button`
 `;
 
 // src/components/Inputs/SegmentedControl/index.tsx
-var import_jsx_runtime25 = require("react/jsx-runtime");
+var import_jsx_runtime26 = require("react/jsx-runtime");
 function SegmentedControl({
   value,
   onChange,
@@ -3286,9 +3343,9 @@ function SegmentedControl({
   label,
   tone: tone2 = "ink"
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(Wrap2, { children: [
-    label && /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Label2, { children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Toggle, { role: "radiogroup", "aria-label": label, children: options.map((option) => /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(Wrap3, { children: [
+    label && /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Label3, { children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Toggle, { role: "radiogroup", "aria-label": label, children: options.map((option) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
       Btn,
       {
         type: "button",
@@ -3305,12 +3362,12 @@ function SegmentedControl({
 }
 
 // src/components/Skeleton/styles/Skeleton.ts
-var import_styled_components33 = __toESM(require("styled-components"));
-var pulse = import_styled_components33.keyframes`
+var import_styled_components34 = __toESM(require("styled-components"));
+var pulse = import_styled_components34.keyframes`
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.4; }
 `;
-var Skeleton = import_styled_components33.default.div`
+var Skeleton = import_styled_components34.default.div`
   height: ${({ $h }) => $h != null ? $h : "16px"};
   width: ${({ $w }) => $w != null ? $w : "100%"};
   border-radius: 6px;
@@ -3319,8 +3376,8 @@ var Skeleton = import_styled_components33.default.div`
 `;
 
 // src/components/StatsGrid/styles/StatsGrid.ts
-var import_styled_components34 = __toESM(require("styled-components"));
-var StatsGrid = import_styled_components34.default.div`
+var import_styled_components35 = __toESM(require("styled-components"));
+var StatsGrid = import_styled_components35.default.div`
   display: grid;
   grid-template-columns: repeat(${({ $columns }) => $columns != null ? $columns : 4}, 1fr);
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
@@ -3334,7 +3391,7 @@ var StatsGrid = import_styled_components34.default.div`
     grid-template-columns: 1fr;
   }
 `;
-var StatCard = import_styled_components34.default.div`
+var StatCard = import_styled_components35.default.div`
   min-width: 0;
   background: ${({ theme: theme2, $tone }) => $tone === "warning" ? theme2.colors.warningSurface : $tone === "danger" ? "#fff0f3" : theme2.colors.canvas};
   border: 1px solid ${({ theme: theme2, $tone }) => $tone === "warning" ? theme2.colors.warningBorder : $tone === "danger" ? "#ffd1da" : theme2.colors.hairline};
@@ -3342,7 +3399,7 @@ var StatCard = import_styled_components34.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.base};
   box-shadow: ${({ theme: theme2 }) => theme2.shadows.sm};
 `;
-var StatLabel = import_styled_components34.default.p`
+var StatLabel = import_styled_components35.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.captionSm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
@@ -3351,7 +3408,7 @@ var StatLabel = import_styled_components34.default.p`
   overflow: hidden;
   text-overflow: ellipsis;
 `;
-var StatValue = import_styled_components34.default.p`
+var StatValue = import_styled_components35.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -3360,14 +3417,14 @@ var StatValue = import_styled_components34.default.p`
 `;
 
 // src/components/Tabs/styles/Tabs.ts
-var import_styled_components35 = __toESM(require("styled-components"));
-var TabBar = import_styled_components35.default.div.attrs({ role: "tablist" })`
+var import_styled_components36 = __toESM(require("styled-components"));
+var TabBar = import_styled_components36.default.div.attrs({ role: "tablist" })`
   display: flex;
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.lg};
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var Tab = import_styled_components35.default.button.attrs(({ $active }) => ({
+var Tab = import_styled_components36.default.button.attrs(({ $active }) => ({
   type: "button",
   role: "tab",
   "aria-selected": $active
@@ -3390,7 +3447,7 @@ var Tab = import_styled_components35.default.button.attrs(({ $active }) => ({
 
   &:hover { color: ${({ theme: theme2 }) => theme2.colors.ink}; }
 `;
-var TabBadge = import_styled_components35.default.span`
+var TabBadge = import_styled_components36.default.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3409,12 +3466,12 @@ var TabBadge = import_styled_components35.default.span`
 var import_react_dom3 = require("react-dom");
 
 // src/components/Toast/styles/Toast.ts
-var import_styled_components36 = __toESM(require("styled-components"));
-var fadeOut = import_styled_components36.keyframes`
+var import_styled_components37 = __toESM(require("styled-components"));
+var fadeOut = import_styled_components37.keyframes`
   from { opacity: 1; transform: translateY(0); }
   to   { opacity: 0; transform: translateY(8px); }
 `;
-var ToastEl = import_styled_components36.default.div`
+var ToastEl = import_styled_components37.default.div`
   position: fixed;
   bottom: 80px;
   left: 0;
@@ -3438,7 +3495,7 @@ var ToastEl = import_styled_components36.default.div`
   text-align: center;
   animation: ${({ $leaving }) => $leaving ? fadeOut : fadeUp} 0.25s ease forwards;
 `;
-var ToastAction = import_styled_components36.default.button`
+var ToastAction = import_styled_components37.default.button`
   padding: 0;
   border: none;
   background: transparent;
@@ -3449,7 +3506,7 @@ var ToastAction = import_styled_components36.default.button`
 
 // src/components/Toast/hooks/useToast.tsx
 var import_react17 = require("react");
-var import_jsx_runtime26 = require("react/jsx-runtime");
+var import_jsx_runtime27 = require("react/jsx-runtime");
 var ACTION_DURATION = 6e3;
 function useToast(duration = 2500) {
   const [state, setState] = (0, import_react17.useState)(null);
@@ -3467,7 +3524,7 @@ function useToast(duration = 2500) {
     },
     [duration, hide]
   );
-  const toast = state ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
+  const toast = state ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
     Toast,
     {
       message: state.message,
@@ -3486,12 +3543,12 @@ function useToast(duration = 2500) {
 }
 
 // src/components/Toast/index.tsx
-var import_jsx_runtime27 = require("react/jsx-runtime");
+var import_jsx_runtime28 = require("react/jsx-runtime");
 function Toast({ message, leaving, action }) {
   return (0, import_react_dom3.createPortal)(
-    /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(ToastEl, { $leaving: leaving, $interactive: !!action, role: "status", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(ToastEl, { $leaving: leaving, $interactive: !!action, role: "status", children: [
       message,
-      action && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(ToastAction, { type: "button", onClick: action.onClick, children: action.label })
+      action && /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(ToastAction, { type: "button", onClick: action.onClick, children: action.label })
     ] }),
     document.body
   );
@@ -3501,8 +3558,8 @@ function Toast({ message, leaving, action }) {
 var import_react_router_dom3 = require("react-router-dom");
 
 // src/pages/LoginForm/styles/Login.ts
-var import_styled_components37 = __toESM(require("styled-components"));
-var Page = import_styled_components37.default.div`
+var import_styled_components38 = __toESM(require("styled-components"));
+var Page = import_styled_components38.default.div`
   min-height: 100vh;
   display: flex;
 
@@ -3510,7 +3567,7 @@ var Page = import_styled_components37.default.div`
     flex-direction: column;
   }
 `;
-var Brand2 = import_styled_components37.default.div`
+var Brand2 = import_styled_components38.default.div`
   flex: 1 1 50%;
   background: ${({ theme: theme2 }) => theme2.gradients.primary};
   display: flex;
@@ -3537,7 +3594,7 @@ var Brand2 = import_styled_components37.default.div`
     gap: ${({ theme: theme2 }) => theme2.spacing.md};
   }
 `;
-var BrandMark = import_styled_components37.default.div`
+var BrandMark = import_styled_components38.default.div`
   width: 300px;
   height: 300px;
   display: flex;
@@ -3557,7 +3614,7 @@ var BrandMark = import_styled_components37.default.div`
     height: 230px;
   }
 `;
-var Motto = import_styled_components37.default.div`
+var Motto = import_styled_components38.default.div`
   position: relative;
   z-index: 1;
   display: grid;
@@ -3571,7 +3628,7 @@ var Motto = import_styled_components37.default.div`
     display: none;
   }
 `;
-var MottoWord = import_styled_components37.default.span`
+var MottoWord = import_styled_components38.default.span`
   justify-self: ${({ $end }) => $end ? "end" : "start"};
   font-size: clamp(2.5rem, 4.5vw, 4rem);
   font-weight: 800;
@@ -3580,11 +3637,11 @@ var MottoWord = import_styled_components37.default.span`
   letter-spacing: -0.02em;
   text-transform: uppercase;
 `;
-var MottoWide = (0, import_styled_components37.default)(MottoWord)`
+var MottoWide = (0, import_styled_components38.default)(MottoWord)`
   grid-column: 1 / -1;
   justify-self: center;
 `;
-var MottoNote = import_styled_components37.default.span`
+var MottoNote = import_styled_components38.default.span`
   justify-self: ${({ $end }) => $end ? "end" : "start"};
   text-align: ${({ $end }) => $end ? "right" : "left"};
   font-size: 0.6875rem;
@@ -3595,7 +3652,7 @@ var MottoNote = import_styled_components37.default.span`
   white-space: pre-line;
   opacity: 0.85;
 `;
-var FormPanel = import_styled_components37.default.div`
+var FormPanel = import_styled_components38.default.div`
   flex: 1 1 50%;
   display: flex;
   flex-direction: column;
@@ -3617,15 +3674,15 @@ var FormPanel = import_styled_components37.default.div`
     animation: ${slideUp} 0.35s ease;
   }
 `;
-var FormBox = import_styled_components37.default.div`
+var FormBox = import_styled_components38.default.div`
   width: 100%;
   max-width: 400px;
   animation: ${fadeUp} 0.35s ease;
 `;
-var FormHeader = import_styled_components37.default.div`
+var FormHeader = import_styled_components38.default.div`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.lg};
 `;
-var FormTitle = import_styled_components37.default.h2`
+var FormTitle = import_styled_components38.default.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: 1.375rem;
   font-weight: 700;
@@ -3634,26 +3691,26 @@ var FormTitle = import_styled_components37.default.h2`
   line-height: 1.2;
   margin: 0 0 ${({ theme: theme2 }) => theme2.spacing.xxs};
 `;
-var FormSubtitle = import_styled_components37.default.p`
+var FormSubtitle = import_styled_components38.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
   margin: 0;
 `;
-var RememberField = import_styled_components37.default.div`
+var RememberField = import_styled_components38.default.div`
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
 `;
-var Form2 = import_styled_components37.default.form`
+var Form2 = import_styled_components38.default.form`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var SubmitButton = (0, import_styled_components37.default)(Button)`
+var SubmitButton = (0, import_styled_components38.default)(Button)`
   @media (max-width: 768px) {
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   }
 `;
-var textLink = import_styled_components37.css`
+var textLink = import_styled_components38.css`
   border: none;
   background: none;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
@@ -3666,20 +3723,20 @@ var textLink = import_styled_components37.css`
     text-decoration: underline;
   }
 `;
-var FooterLink = import_styled_components37.default.button`
+var FooterLink = import_styled_components38.default.button`
   ${textLink}
   display: block;
   width: 100%;
   text-align: center;
   padding: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
 `;
-var ForgotLink = import_styled_components37.default.button`
+var ForgotLink = import_styled_components38.default.button`
   ${textLink}
   align-self: flex-end;
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
   padding: 0;
 `;
-var BackLink = import_styled_components37.default.button`
+var BackLink = import_styled_components38.default.button`
   display: inline-flex;
   align-items: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
@@ -3696,7 +3753,7 @@ var BackLink = import_styled_components37.default.button`
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
-var SuccessMsg = import_styled_components37.default.p`
+var SuccessMsg = import_styled_components38.default.p`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
@@ -3706,7 +3763,7 @@ var SuccessMsg = import_styled_components37.default.p`
   text-align: center;
   line-height: 1.5;
 `;
-var ErrorMsg = import_styled_components37.default.p`
+var ErrorMsg = import_styled_components38.default.p`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.primaryErrorText};
   background: #fef2f2;
@@ -3715,13 +3772,13 @@ var ErrorMsg = import_styled_components37.default.p`
   padding: ${({ theme: theme2 }) => `${theme2.spacing.sm} ${theme2.spacing.md}`};
   text-align: center;
 `;
-var EmailRow = import_styled_components37.default.div`
+var EmailRow = import_styled_components38.default.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var EmailText = import_styled_components37.default.span`
+var EmailText = import_styled_components38.default.span`
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3730,7 +3787,7 @@ var EmailText = import_styled_components37.default.span`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var ChangeButton = import_styled_components37.default.button`
+var ChangeButton = import_styled_components38.default.button`
   flex-shrink: 0;
   padding: ${({ theme: theme2 }) => `${theme2.spacing.xs} ${theme2.spacing.md}`};
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
@@ -3748,20 +3805,20 @@ var ChangeButton = import_styled_components37.default.button`
 `;
 
 // src/pages/AuthLayout/index.tsx
-var import_jsx_runtime28 = require("react/jsx-runtime");
+var import_jsx_runtime29 = require("react/jsx-runtime");
 function AuthLayout({ brand, children }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Page, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Brand2, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(BrandMark, { children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("img", { src: brand.icon, alt: brand.iconAlt }) }),
-      brand.motto && /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)(Motto, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MottoNote, { $end: true, children: brand.motto.lead }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MottoWord, { children: brand.motto.words[0] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MottoWide, { $italic: true, children: brand.motto.words[1] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MottoWord, { $end: true, children: brand.motto.words[2] }),
-        /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(MottoNote, { children: brand.motto.closing })
+  return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Page, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Brand2, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(BrandMark, { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("img", { src: brand.icon, alt: brand.iconAlt }) }),
+      brand.motto && /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(Motto, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MottoNote, { $end: true, children: brand.motto.lead }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MottoWord, { children: brand.motto.words[0] }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MottoWide, { $italic: true, children: brand.motto.words[1] }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MottoWord, { $end: true, children: brand.motto.words[2] }),
+        /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(MottoNote, { children: brand.motto.closing })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(FormPanel, { children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(FormBox, { children: children != null ? children : /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(import_react_router_dom3.Outlet, {}) }) })
+    /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(FormPanel, { children: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(FormBox, { children: children != null ? children : /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(import_react_router_dom3.Outlet, {}) }) })
   ] });
 }
 
@@ -3780,11 +3837,11 @@ var import_react19 = require("react");
 
 // src/contexts/AuthContext.tsx
 var import_react18 = require("react");
-var import_jsx_runtime29 = require("react/jsx-runtime");
+var import_jsx_runtime30 = require("react/jsx-runtime");
 var AuthContext = (0, import_react18.createContext)(null);
 function AuthProvider({ client, profileSource, children }) {
   const authValue = useAuth(client, profileSource);
-  return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(AuthContext.Provider, { value: authValue, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(AuthContext.Provider, { value: authValue, children });
 }
 
 // src/hooks/useAuth.ts
@@ -3975,7 +4032,7 @@ var loginSchema = import_zod.z.object({
 });
 
 // src/pages/LoginForm/index.tsx
-var import_jsx_runtime30 = require("react/jsx-runtime");
+var import_jsx_runtime31 = require("react/jsx-runtime");
 function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
   var _a;
   const { error, submitting, handleLogin } = useLogin(resolveRoute);
@@ -4000,12 +4057,12 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
   };
   const submit = handleSubmit((values) => handleLogin(values, remember));
   if (step === "email") {
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(FormHeader, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(FormTitle, { children: "Bem-vindo" }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(FormSubtitle, { children: "Informe seu e-mail para continuar" })
+    return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(FormHeader, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(FormTitle, { children: "Bem-vindo" }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(FormSubtitle, { children: "Informe seu e-mail para continuar" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(
         Form2,
         {
           onSubmit: (event) => {
@@ -4013,7 +4070,7 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
             continueToPassword();
           },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
               TextInput,
               {
                 label: text.fields.email,
@@ -4025,33 +4082,33 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
                 placeholder: text.fields.emailPlaceholder
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(RememberField, { children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Checkbox, { label: "Lembrar de mim", checked: remember, onChange: (event) => setRemember(event.target.checked) }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(RememberField, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Checkbox, { label: "Lembrar de mim", checked: remember, onChange: (event) => setRemember(event.target.checked) }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
           ]
         }
       ),
       footerSlot
     ] });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(import_jsx_runtime30.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(FormHeader, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(FormTitle, { children: greeting }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(EmailRow, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(EmailText, { children: getValues("email") }),
-        /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ChangeButton, { type: "button", onClick: changeEmail, children: "Alterar" })
+  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(FormHeader, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(FormTitle, { children: greeting }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(EmailRow, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(EmailText, { children: getValues("email") }),
+        /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ChangeButton, { type: "button", onClick: changeEmail, children: "Alterar" })
       ] })
     ] }),
-    step === "confirm" ? /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+    step === "confirm" ? /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
       Form2,
       {
         onSubmit: (event) => {
           event.preventDefault();
           setStep("password");
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
+        children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
       }
-    ) : /* @__PURE__ */ (0, import_jsx_runtime30.jsxs)(Form2, { onSubmit: submit, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(
+    ) : /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Form2, { onSubmit: submit, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
         TextInput,
         {
           label: "Senha",
@@ -4063,9 +4120,9 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
           placeholder: "Sua senha"
         }
       ),
-      forgotPasswordPath && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ForgotLink, { type: "button", onClick: () => navigate(forgotPasswordPath), children: "Esqueci minha senha" }),
-      /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", loading: submitting, loadingText: "Entrando...", children: "Entrar" }),
-      error && /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(ErrorMsg, { children: error })
+      forgotPasswordPath && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ForgotLink, { type: "button", onClick: () => navigate(forgotPasswordPath), children: "Esqueci minha senha" }),
+      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", loading: submitting, loadingText: "Entrando...", children: "Entrar" }),
+      error && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(ErrorMsg, { children: error })
     ] }),
     footerSlot
   ] });
@@ -4078,15 +4135,15 @@ var import_react_router_dom6 = require("react-router-dom");
 var import_lucide_react13 = require("lucide-react");
 
 // src/pages/ProfilePage/styles/ProfilePage.ts
-var import_styled_components38 = __toESM(require("styled-components"));
-var Wrap3 = import_styled_components38.default.div`
+var import_styled_components39 = __toESM(require("styled-components"));
+var Wrap4 = import_styled_components39.default.div`
   max-width: 560px;
 `;
-var Identity = import_styled_components38.default.div`
+var Identity = import_styled_components39.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.lg} 0;
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairlineSoft};
 `;
-var Name = import_styled_components38.default.h2`
+var Name = import_styled_components39.default.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -4094,18 +4151,18 @@ var Name = import_styled_components38.default.h2`
   line-height: 1.1;
   margin-bottom: 4px;
 `;
-var RoleLabel = import_styled_components38.default.p`
+var RoleLabel = import_styled_components39.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Section = import_styled_components38.default.div`
+var Section = import_styled_components39.default.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.lg} 0;
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var SectionTitle = import_styled_components38.default.p`
+var SectionTitle = import_styled_components39.default.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
   font-weight: 600;
@@ -4113,10 +4170,10 @@ var SectionTitle = import_styled_components38.default.p`
   text-transform: uppercase;
   letter-spacing: 0.5px;
 `;
-var SectionDivider = import_styled_components38.default.div`
+var SectionDivider = import_styled_components39.default.div`
   border-top: 1px solid ${({ theme: theme2 }) => theme2.colors.hairlineSoft};
 `;
-var Actions = import_styled_components38.default.div`
+var Actions = import_styled_components39.default.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
@@ -4127,7 +4184,7 @@ var Actions = import_styled_components38.default.div`
     width: 100%;
   }
 `;
-var LogoutAction = import_styled_components38.default.div`
+var LogoutAction = import_styled_components39.default.div`
   margin-top: ${({ theme: theme2 }) => theme2.spacing.md};
 
   @media (min-width: ${({ theme: theme2 }) => theme2.breakpoints.mobile}) {
@@ -4143,7 +4200,7 @@ var profileSchema = import_zod3.z.object({
 });
 
 // src/pages/ProfilePage/index.tsx
-var import_jsx_runtime31 = require("react/jsx-runtime");
+var import_jsx_runtime32 = require("react/jsx-runtime");
 function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
   var _a, _b;
   const { user, userEmail, updateProfile } = useAuthCtx();
@@ -4161,17 +4218,17 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
     const err = await updateProfile(data.name, data.email);
     showToast(err != null ? err : "Perfil atualizado com sucesso.");
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Wrap3, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(PageHeader, { title: "Meu perfil", back }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Identity, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Name, { children: (_b = user == null ? void 0 : user.name) != null ? _b : "\u2014" }),
-      roleLabel && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(RoleLabel, { children: roleLabel })
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Wrap4, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(PageHeader, { title: "Meu perfil", back }),
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Identity, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Name, { children: (_b = user == null ? void 0 : user.name) != null ? _b : "\u2014" }),
+      roleLabel && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(RoleLabel, { children: roleLabel })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Section, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SectionTitle, { children: "Informa\xE7\xF5es pessoais" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SectionDivider, {}),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(TextInput, { label: text.fields.fullName, control, name: "name", placeholder: "Nome e sobrenome" }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Section, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SectionTitle, { children: "Informa\xE7\xF5es pessoais" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SectionDivider, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(TextInput, { label: text.fields.fullName, control, name: "name", placeholder: "Nome e sobrenome" }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
         TextInput,
         {
           label: "E-mail de acesso",
@@ -4182,16 +4239,16 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_lucide_react13.Save, { size: 16 }),
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_lucide_react13.Save, { size: 16 }),
       "Salvar altera\xE7\xF5es"
     ] }) }),
-    changePasswordPath && /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(import_jsx_runtime31.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Section, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(SectionTitle, { children: "Seguran\xE7a" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Button, { variant: "secondary", size: "md", onClick: () => navigate(changePasswordPath), children: "Alterar senha" }) })
+    changePasswordPath && /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Section, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(SectionTitle, { children: "Seguran\xE7a" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Button, { variant: "secondary", size: "md", onClick: () => navigate(changePasswordPath), children: "Alterar senha" }) })
     ] }),
-    onLogout && /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(LogoutAction, { children: /* @__PURE__ */ (0, import_jsx_runtime31.jsxs)(Button, { variant: "danger", size: "md", onClick: onLogout, fullWidth: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_lucide_react13.LogOut, { size: 16 }),
+    onLogout && /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(LogoutAction, { children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(Button, { variant: "danger", size: "md", onClick: onLogout, fullWidth: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(import_lucide_react13.LogOut, { size: 16 }),
       "Sair"
     ] }) }),
     toast
@@ -4202,10 +4259,10 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
 var import_lucide_react14 = require("lucide-react");
 
 // src/pages/ChangePasswordPage/PasswordFields.tsx
-var import_jsx_runtime32 = require("react/jsx-runtime");
+var import_jsx_runtime33 = require("react/jsx-runtime");
 function PasswordFields({ control, autoFocus }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
       TextInput,
       {
         label: "Nova senha",
@@ -4216,7 +4273,7 @@ function PasswordFields({ control, autoFocus }) {
         placeholder: "M\xEDnimo 6 caracteres"
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
       TextInput,
       {
         label: "Confirmar nova senha",
@@ -4269,15 +4326,15 @@ function usePasswordForm(onUpdated) {
 }
 
 // src/pages/ChangePasswordPage/index.tsx
-var import_jsx_runtime33 = require("react/jsx-runtime");
+var import_jsx_runtime34 = require("react/jsx-runtime");
 function ChangePasswordPage({ back = true }) {
   const { show: showToast, toast } = useToast();
   const { control, submit, isSubmitting } = usePasswordForm(() => showToast("Senha atualizada com sucesso."));
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Wrap3, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(PageHeader, { title: "Alterar senha", back }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Section, { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(PasswordFields, { control }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(Button, { variant: "primary", size: "md", onClick: submit, loading: isSubmitting, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(import_lucide_react14.Save, { size: 16 }),
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Wrap4, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PageHeader, { title: "Alterar senha", back }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Section, { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(PasswordFields, { control }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Actions, { children: /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Button, { variant: "primary", size: "md", onClick: submit, loading: isSubmitting, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_lucide_react14.Save, { size: 16 }),
       "Salvar nova senha"
     ] }) }),
     toast
@@ -4319,7 +4376,7 @@ var forgotPasswordSchema = import_zod7.z.object({
 });
 
 // src/pages/ForgotPasswordForm/index.tsx
-var import_jsx_runtime34 = require("react/jsx-runtime");
+var import_jsx_runtime35 = require("react/jsx-runtime");
 function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
   const { submitting, sent, error, handleSubmit: submit } = useForgotPassword(resetPasswordPath);
   const navigate = (0, import_react_router_dom7.useNavigate)();
@@ -4327,18 +4384,18 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
     resolver: (0, import_zod8.zodResolver)(forgotPasswordSchema),
     defaultValues: { email: "" }
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_lucide_react15.ArrowLeft, { size: 16 }),
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_lucide_react15.ArrowLeft, { size: 16 }),
       "Voltar para o login"
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(FormHeader, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FormTitle, { children: "Esqueci minha senha" }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
+    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(FormHeader, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormTitle, { children: "Esqueci minha senha" }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
     ] }),
-    sent ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(Form2, { onSubmit: handleSubmit(submit), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(
+    sent ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(Form2, { onSubmit: handleSubmit(submit), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
         SubmitButton,
         {
           variant: "primary",
@@ -4349,12 +4406,12 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
           loadingText: "Enviando...",
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(import_lucide_react15.Send, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_lucide_react15.Send, { size: 16 }),
             "Enviar link"
           ]
         }
       ),
-      error && /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ErrorMsg, { children: error })
+      error && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ErrorMsg, { children: error })
     ] })
   ] });
 }
@@ -4363,7 +4420,7 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
 var import_react23 = require("react");
 var import_react_router_dom8 = require("react-router-dom");
 var import_lucide_react16 = require("lucide-react");
-var import_jsx_runtime35 = require("react/jsx-runtime");
+var import_jsx_runtime36 = require("react/jsx-runtime");
 function ResetPasswordForm({ loginPath }) {
   const { user, loading, logout } = useAuthCtx();
   const navigate = (0, import_react_router_dom8.useNavigate)();
@@ -4373,22 +4430,22 @@ function ResetPasswordForm({ loginPath }) {
     setDone(true);
   });
   const invalidLink = !done && !loading && !user;
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(FormHeader, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormTitle, { children: "Nova senha" }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
+  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(FormHeader, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(FormTitle, { children: "Nova senha" }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
     ] }),
-    done && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
+    done && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
     ] }),
-    invalidLink && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
+    invalidLink && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
     ] }),
-    !done && !invalidLink && /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(Form2, { onSubmit: submit, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(PasswordFields, { control, autoFocus: true }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
+    !done && !invalidLink && /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Form2, { onSubmit: submit, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(PasswordFields, { control, autoFocus: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
         SubmitButton,
         {
           variant: "primary",
@@ -4398,7 +4455,7 @@ function ResetPasswordForm({ loginPath }) {
           loading: isSubmitting,
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_lucide_react16.Save, { size: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react16.Save, { size: 16 }),
             "Salvar nova senha"
           ]
         }
@@ -4419,11 +4476,11 @@ function useModal(variant = "dialog", { fullScreenOnMobile = false } = {}) {
 }
 
 // src/styles/styled.d.ts
-var import_styled_components39 = require("styled-components");
+var import_styled_components40 = require("styled-components");
 
 // src/styles/GlobalStyles.ts
-var import_styled_components40 = require("styled-components");
-var GlobalStyles = import_styled_components40.createGlobalStyle`
+var import_styled_components41 = require("styled-components");
+var GlobalStyles = import_styled_components41.createGlobalStyle`
   *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
@@ -4476,8 +4533,8 @@ var GlobalStyles_default = GlobalStyles;
 var import_lucide_react17 = require("lucide-react");
 
 // src/components/YesNoPrompt/styles/YesNoPrompt.ts
-var import_styled_components41 = __toESM(require("styled-components"));
-var Box4 = import_styled_components41.default.div`
+var import_styled_components42 = __toESM(require("styled-components"));
+var Box4 = import_styled_components42.default.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4486,43 +4543,43 @@ var Box4 = import_styled_components41.default.div`
   background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
 `;
-var Text = import_styled_components41.default.div`
+var Text = import_styled_components42.default.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 `;
-var Label3 = import_styled_components41.default.span`
+var Label4 = import_styled_components42.default.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Subject = import_styled_components41.default.span`
+var Subject = import_styled_components42.default.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.titleMd.fontSize};
   font-weight: 600;
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   overflow-wrap: anywhere;
 `;
-var Choices = import_styled_components41.default.div`
+var Choices = import_styled_components42.default.div`
   flex-shrink: 0;
   display: flex;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
 `;
 
 // src/components/YesNoPrompt/index.tsx
-var import_jsx_runtime36 = require("react/jsx-runtime");
+var import_jsx_runtime37 = require("react/jsx-runtime");
 function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabel = "Sim", noLabel = "N\xE3o" }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Box4, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Text, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Label3, { children: label }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Subject, { children: subject })
+  return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Box4, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Text, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Label4, { children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Subject, { children: subject })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(Choices, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(Choices, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
         IconButton,
         {
-          icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react17.Check, { size: 18 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_lucide_react17.Check, { size: 18 }),
           iconPosition: "center",
           variant: value === true ? "primary" : "secondary",
           title: yesLabel,
@@ -4532,10 +4589,10 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
           onClick: () => onChange(true)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
         IconButton,
         {
-          icon: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_lucide_react17.X, { size: 18 }),
+          icon: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(import_lucide_react17.X, { size: 18 }),
           iconPosition: "center",
           variant: value === false ? "danger" : "secondary",
           title: noLabel,
@@ -4560,6 +4617,7 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
   Card,
   ChangePasswordPage,
   Checkbox,
+  ChipGroup,
   DatePicker,
   Empty,
   ForgotPasswordForm,
