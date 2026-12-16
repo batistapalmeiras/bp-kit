@@ -1,13 +1,7 @@
 // Libs
 import styled from 'styled-components';
 
-export const InputWrapper = styled.div`
-  position: relative;
-  display: flex;
-  align-items: center;
-`;
-
-export const EyeButton = styled.button`
+export const FieldIconButton = styled.button`
   position: absolute;
   right: 14px;
   background: none;

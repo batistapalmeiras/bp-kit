@@ -29,6 +29,8 @@ export { Switch } from './components/Inputs/Switch';
 export type { SwitchProps } from './components/Inputs/Switch/types';
 export { RawTextarea, Textarea } from './components/Inputs/Textarea';
 export type { RawTextareaProps, TextareaProps } from './components/Inputs/Textarea/types';
+export { ClearableInput } from './components/Inputs/ClearableInput';
+export type { ClearableInputProps } from './components/Inputs/ClearableInput';
 export { TextInput } from './components/Inputs/TextInput';
 export type { CurrencyFieldProps, TextFieldProps, TextMask } from './components/Inputs/TextInput/types';
 export { Modal, ModalActions, ModalFooter, ModalTitle } from './components/Modal';

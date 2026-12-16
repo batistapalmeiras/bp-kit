@@ -2569,18 +2569,13 @@ function Textarea({
   ) });
 }
 
-// src/components/Inputs/TextInput/index.tsx
-import { useState as useState7 } from "react";
-import { Eye, EyeOff } from "lucide-react";
+// src/components/Inputs/ClearableInput/index.tsx
+import { useRef as useRef4 } from "react";
+import { X as X4 } from "lucide-react";
 
-// src/components/Inputs/TextInput/styles/TextInput.ts
+// src/components/Inputs/_shared/FieldIconButton.ts
 import styled23 from "styled-components";
-var InputWrapper = styled23.div`
-  position: relative;
-  display: flex;
-  align-items: center;
-`;
-var EyeButton = styled23.button`
+var FieldIconButton = styled23.button`
   position: absolute;
   right: 14px;
   background: none;
@@ -2596,8 +2591,48 @@ var EyeButton = styled23.button`
   }
 `;
 
-// src/components/Inputs/TextInput/index.tsx
+// src/components/Inputs/ClearableInput/styles/ClearableInput.ts
+import styled24 from "styled-components";
+var InputWrapper = styled24.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+`;
+
+// src/components/Inputs/ClearableInput/index.tsx
 import { jsx as jsx19, jsxs as jsxs16 } from "react/jsx-runtime";
+var hasValue = (value) => value !== "" && !(typeof value === "number" && Number.isNaN(value));
+function ClearableInput({ value, onClear, clearable = true, ref, style, ...rest }) {
+  const inputRef = useRef4(null);
+  const canClear = clearable && !rest.disabled && !rest.readOnly;
+  const setRef = (element) => {
+    inputRef.current = element;
+    if (typeof ref === "function") ref(element);
+    else if (ref) ref.current = element;
+  };
+  return /* @__PURE__ */ jsxs16(InputWrapper, { children: [
+    /* @__PURE__ */ jsx19(InputField, { ...rest, value, style: canClear ? { paddingRight: 44, ...style } : style, ref: setRef }),
+    canClear && hasValue(value) && /* @__PURE__ */ jsx19(
+      FieldIconButton,
+      {
+        type: "button",
+        tabIndex: -1,
+        "aria-label": "Limpar",
+        onClick: () => {
+          var _a;
+          onClear();
+          (_a = inputRef.current) == null ? void 0 : _a.focus();
+        },
+        children: /* @__PURE__ */ jsx19(X4, { size: 18 })
+      }
+    )
+  ] });
+}
+
+// src/components/Inputs/TextInput/index.tsx
+import { useState as useState7 } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { jsx as jsx20, jsxs as jsxs17 } from "react/jsx-runtime";
 var MASKS = {
   phone: maskPhone,
   cpf: formatCPF,
@@ -2608,46 +2643,45 @@ function TextInput(props) {
   const { label, control, name, wrapperStyle, placeholder, currency, mask, ...rest } = props;
   const isPassword = rest.type === "password";
   const [showPassword, setShowPassword] = useState7(false);
-  return /* @__PURE__ */ jsx19(ControlledBase, { label, control, name, wrapperStyle, children: (field, error) => {
+  return /* @__PURE__ */ jsx20(ControlledBase, { label, control, name, wrapperStyle, children: (field, error) => {
     var _a;
-    return /* @__PURE__ */ jsxs16(InputWrapper, { children: [
-      /* @__PURE__ */ jsx19(
-        InputField,
-        {
-          ...rest,
-          type: isPassword ? showPassword ? "text" : "password" : rest.type,
-          placeholder,
-          "aria-invalid": !!error,
-          style: isPassword ? { paddingRight: 44 } : void 0,
-          value: currency ? maskCurrencyInput(field.value != null && field.value !== "" ? Number(field.value).toFixed(2) : "") : (_a = field.value) != null ? _a : "",
-          onChange: (e) => {
-            if (currency) {
-              field.onChange(parseCurrency(e.target.value));
-            } else if (mask) {
-              field.onChange(MASKS[mask](e.target.value));
-            } else if (rest.type === "number") {
-              field.onChange(e.target.valueAsNumber);
-            } else {
-              field.onChange(e.target.value);
-            }
-          },
-          onBlur: field.onBlur,
-          ref: field.ref
+    const inputProps = {
+      ...rest,
+      placeholder,
+      "aria-invalid": !!error,
+      value: currency ? maskCurrencyInput(field.value != null && field.value !== "" ? Number(field.value).toFixed(2) : "") : (_a = field.value) != null ? _a : "",
+      onChange: (e) => {
+        if (currency) {
+          field.onChange(parseCurrency(e.target.value));
+        } else if (mask) {
+          field.onChange(MASKS[mask](e.target.value));
+        } else if (rest.type === "number") {
+          field.onChange(e.target.valueAsNumber);
+        } else {
+          field.onChange(e.target.value);
         }
-      ),
-      isPassword && /* @__PURE__ */ jsx19(EyeButton, { type: "button", tabIndex: -1, onClick: () => setShowPassword((v) => !v), children: showPassword ? /* @__PURE__ */ jsx19(EyeOff, { size: 20 }) : /* @__PURE__ */ jsx19(Eye, { size: 20 }) })
+      },
+      onBlur: field.onBlur,
+      ref: field.ref
+    };
+    if (!isPassword) {
+      return /* @__PURE__ */ jsx20(ClearableInput, { ...inputProps, clearable: !currency, onClear: () => field.onChange("") });
+    }
+    return /* @__PURE__ */ jsxs17(InputWrapper, { children: [
+      /* @__PURE__ */ jsx20(InputField, { ...inputProps, type: showPassword ? "text" : "password", style: { paddingRight: 44 } }),
+      /* @__PURE__ */ jsx20(FieldIconButton, { type: "button", tabIndex: -1, onClick: () => setShowPassword((v) => !v), children: showPassword ? /* @__PURE__ */ jsx20(EyeOff, { size: 20 }) : /* @__PURE__ */ jsx20(Eye, { size: 20 }) })
     ] });
   } });
 }
 
 // src/components/Modal/index.tsx
-import { createContext, useContext, useEffect as useEffect6, useRef as useRef4, useState as useState8 } from "react";
+import { createContext, useContext, useEffect as useEffect6, useRef as useRef5, useState as useState8 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
-import { X as X4 } from "lucide-react";
+import { X as X5 } from "lucide-react";
 
 // src/components/Modal/styles/Modal.ts
-import styled24, { css as css9 } from "styled-components";
-var Overlay2 = styled24.div`
+import styled25, { css as css9 } from "styled-components";
+var Overlay2 = styled25.div`
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.35);
@@ -2661,13 +2695,13 @@ var Overlay2 = styled24.div`
     justify-content: ${({ $variant }) => $variant === "dialog" ? "center" : "flex-end"};
   }
 `;
-var TitleRow = styled24.div`
+var TitleRow = styled25.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var Box3 = styled24.div`
+var Box3 = styled25.div`
   --modal-x: 32px;
   --modal-top: 28px;
   --modal-bottom: 28px;
@@ -2729,7 +2763,7 @@ var Box3 = styled24.div`
         }
       ` || void 0}
 `;
-var ModalHeader = styled24.div`
+var ModalHeader = styled25.div`
   flex: none;
   padding: var(--modal-top) var(--modal-x) 16px;
   border-bottom: 1px solid ${({ theme: theme2, $scrolled }) => $scrolled ? theme2.colors.hairline : "transparent"};
@@ -2738,7 +2772,7 @@ var ModalHeader = styled24.div`
     display: none;
   }
 `;
-var ModalBody = styled24.div`
+var ModalBody = styled25.div`
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -2748,25 +2782,25 @@ var ModalBody = styled24.div`
     padding-top: var(--modal-top);
   }
 `;
-var ModalFooterSlot = styled24.div`
+var ModalFooterSlot = styled25.div`
   flex: none;
 
   &:empty {
     display: none;
   }
 `;
-var ModalFooterRow = styled24.div`
+var ModalFooterRow = styled25.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.md} var(--modal-x)
     calc(${({ theme: theme2 }) => theme2.spacing.md} + env(safe-area-inset-bottom));
   border-top: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
 `;
-var TitleText = styled24.h3`
+var TitleText = styled25.h3`
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: ${({ theme: theme2 }) => theme2.typography.displaySm.fontWeight};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
 `;
-var CloseButton2 = styled24.button`
+var CloseButton2 = styled25.button`
   ${roundIconButton}
   flex-shrink: 0;
   width: 32px;
@@ -2778,7 +2812,7 @@ var CloseButton2 = styled24.button`
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
-var ModalActions = styled24.div`
+var ModalActions = styled25.div`
   position: sticky;
   bottom: 0;
   z-index: 1;
@@ -2795,23 +2829,23 @@ var ModalActions = styled24.div`
 `;
 
 // src/components/Modal/index.tsx
-import { jsx as jsx20, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx21, jsxs as jsxs18 } from "react/jsx-runtime";
 var ModalSlotsContext = createContext({ header: null, footer: null });
 function ModalTitle({ children, onClose }) {
   const { header } = useContext(ModalSlotsContext);
-  const row = /* @__PURE__ */ jsxs17(TitleRow, { children: [
-    /* @__PURE__ */ jsx20(TitleText, { children }),
-    onClose && /* @__PURE__ */ jsx20(CloseButton2, { type: "button", onClick: onClose, "aria-label": "Fechar", children: /* @__PURE__ */ jsx20(X4, { size: 18 }) })
+  const row = /* @__PURE__ */ jsxs18(TitleRow, { children: [
+    /* @__PURE__ */ jsx21(TitleText, { children }),
+    onClose && /* @__PURE__ */ jsx21(CloseButton2, { type: "button", onClick: onClose, "aria-label": "Fechar", children: /* @__PURE__ */ jsx21(X5, { size: 18 }) })
   ] });
   return header ? createPortal2(row, header) : row;
 }
 function ModalFooter({ children }) {
   const { footer } = useContext(ModalSlotsContext);
-  const row = /* @__PURE__ */ jsx20(ModalFooterRow, { children });
+  const row = /* @__PURE__ */ jsx21(ModalFooterRow, { children });
   return footer ? createPortal2(row, footer) : row;
 }
 function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false }) {
-  const boxRef = useRef4(null);
+  const boxRef = useRef5(null);
   const [scrolled, setScrolled] = useState8(false);
   const [header, setHeader] = useState8(null);
   const [footer, setFooter] = useState8(null);
@@ -2825,7 +2859,7 @@ function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [close]);
-  return /* @__PURE__ */ jsx20(Overlay2, { $variant: variant, onClick: close, children: /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsx21(Overlay2, { $variant: variant, onClick: close, children: /* @__PURE__ */ jsxs18(
     Box3,
     {
       ref: boxRef,
@@ -2836,9 +2870,9 @@ function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false
       tabIndex: -1,
       onClick: (e) => e.stopPropagation(),
       children: [
-        /* @__PURE__ */ jsx20(ModalHeader, { ref: setHeader, $scrolled: scrolled }),
-        /* @__PURE__ */ jsx20(ModalBody, { onScroll: (e) => setScrolled(e.currentTarget.scrollTop > 0), children: /* @__PURE__ */ jsx20(ModalSlotsContext.Provider, { value: { header, footer }, children }) }),
-        /* @__PURE__ */ jsx20(ModalFooterSlot, { ref: setFooter })
+        /* @__PURE__ */ jsx21(ModalHeader, { ref: setHeader, $scrolled: scrolled }),
+        /* @__PURE__ */ jsx21(ModalBody, { onScroll: (e) => setScrolled(e.currentTarget.scrollTop > 0), children: /* @__PURE__ */ jsx21(ModalSlotsContext.Provider, { value: { header, footer }, children }) }),
+        /* @__PURE__ */ jsx21(ModalFooterSlot, { ref: setFooter })
       ]
     }
   ) });
@@ -2865,15 +2899,15 @@ function getPageItems(currentPage, totalPages) {
 }
 
 // src/components/Pagination/styles/Pagination.ts
-import styled25 from "styled-components";
-var Wrapper6 = styled25.div`
+import styled26 from "styled-components";
+var Wrapper6 = styled26.div`
   display: flex;
   align-items: center;
   justify-content: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
   margin-top: ${({ theme: theme2 }) => theme2.spacing.lg};
 `;
-var PageButton = styled25.button`
+var PageButton = styled26.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2895,7 +2929,7 @@ var PageButton = styled25.button`
     background: ${({ theme: theme2, $active }) => $active ? theme2.gradients.primary : theme2.colors.surfaceStrong};
   }
 `;
-var PageGap = styled25.span`
+var PageGap = styled26.span`
   width: 36px;
   text-align: center;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
@@ -2904,13 +2938,13 @@ var PageGap = styled25.span`
 `;
 
 // src/components/Pagination/index.tsx
-import { jsx as jsx21, jsxs as jsxs18 } from "react/jsx-runtime";
+import { jsx as jsx22, jsxs as jsxs19 } from "react/jsx-runtime";
 function Pagination({ currentPage, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
   const isFirst = currentPage === 1;
   const isLast = currentPage === totalPages;
-  return /* @__PURE__ */ jsxs18(Wrapper6, { role: "navigation", "aria-label": "Pagina\xE7\xE3o", children: [
-    /* @__PURE__ */ jsx21(
+  return /* @__PURE__ */ jsxs19(Wrapper6, { role: "navigation", "aria-label": "Pagina\xE7\xE3o", children: [
+    /* @__PURE__ */ jsx22(
       PageButton,
       {
         type: "button",
@@ -2919,11 +2953,11 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
         tabIndex: isFirst ? -1 : void 0,
         $hidden: isFirst,
         onClick: () => onPageChange(currentPage - 1),
-        children: /* @__PURE__ */ jsx21(ChevronLeft2, { size: 18 })
+        children: /* @__PURE__ */ jsx22(ChevronLeft2, { size: 18 })
       }
     ),
     getPageItems(currentPage, totalPages).map(
-      (page, index) => page === "gap" ? /* @__PURE__ */ jsx21(PageGap, { "aria-hidden": "true", children: "\u2026" }, `gap-${index}`) : /* @__PURE__ */ jsx21(
+      (page, index) => page === "gap" ? /* @__PURE__ */ jsx22(PageGap, { "aria-hidden": "true", children: "\u2026" }, `gap-${index}`) : /* @__PURE__ */ jsx22(
         PageButton,
         {
           type: "button",
@@ -2936,7 +2970,7 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
         page
       )
     ),
-    /* @__PURE__ */ jsx21(
+    /* @__PURE__ */ jsx22(
       PageButton,
       {
         type: "button",
@@ -2945,7 +2979,7 @@ function Pagination({ currentPage, totalPages, onPageChange }) {
         tabIndex: isLast ? -1 : void 0,
         $hidden: isLast,
         onClick: () => onPageChange(currentPage + 1),
-        children: /* @__PURE__ */ jsx21(ChevronRight2, { size: 18 })
+        children: /* @__PURE__ */ jsx22(ChevronRight2, { size: 18 })
       }
     )
   ] });
@@ -2956,8 +2990,8 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 // src/components/PageHeader/styles/PageHeader.ts
-import styled26 from "styled-components";
-var Wrapper7 = styled26.div`
+import styled27 from "styled-components";
+var Wrapper7 = styled27.div`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.md};
 
   ${({ $compact, theme: theme2 }) => $compact && `
@@ -2969,7 +3003,7 @@ var Wrapper7 = styled26.div`
     }
   `}
 `;
-var Back = styled26.button`
+var Back = styled27.button`
   ${roundIconButton}
   display: inline-flex;
   width: 36px;
@@ -2986,7 +3020,7 @@ var Back = styled26.button`
   `}
   transition: background 0.15s;
 `;
-var Row = styled26.div`
+var Row = styled27.div`
   display: flex;
   flex: 1;
   min-width: 0;
@@ -2994,19 +3028,19 @@ var Row = styled26.div`
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.base};
 `;
-var Heading = styled26.div`
+var Heading = styled27.div`
   display: flex;
   align-items: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
   min-width: 0;
 `;
-var Titles = styled26.div`
+var Titles = styled27.div`
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
 `;
-var Title3 = styled26.h2`
+var Title3 = styled27.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -3022,7 +3056,7 @@ var Title3 = styled26.h2`
     }
   `}
 `;
-var Subtitle = styled26.div`
+var Subtitle = styled27.div`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodyMd.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
@@ -3035,33 +3069,34 @@ var Subtitle = styled26.div`
 `;
 
 // src/components/PageHeader/index.tsx
-import { jsx as jsx22, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx23, jsxs as jsxs20 } from "react/jsx-runtime";
 function PageHeader({ title, subtitle, icon, back, action, actionAlign = "center", compact = false }) {
   const navigate = useNavigate();
-  return /* @__PURE__ */ jsxs19(Wrapper7, { $compact: compact, children: [
-    back && /* @__PURE__ */ jsx22(Back, { type: "button", $compact: compact, onClick: () => navigate(-1), "aria-label": "Voltar", children: /* @__PURE__ */ jsx22(ArrowLeft, { size: 20 }) }),
-    /* @__PURE__ */ jsxs19(Row, { $actionAlign: actionAlign, children: [
-      /* @__PURE__ */ jsxs19(Heading, { children: [
+  return /* @__PURE__ */ jsxs20(Wrapper7, { $compact: compact, children: [
+    back && /* @__PURE__ */ jsx23(Back, { type: "button", $compact: compact, onClick: () => navigate(-1), "aria-label": "Voltar", children: /* @__PURE__ */ jsx23(ArrowLeft, { size: 20 }) }),
+    /* @__PURE__ */ jsxs20(Row, { $actionAlign: actionAlign, children: [
+      /* @__PURE__ */ jsxs20(Heading, { children: [
         icon,
-        /* @__PURE__ */ jsxs19(Titles, { children: [
-          /* @__PURE__ */ jsx22(Title3, { $compact: compact, children: title }),
-          subtitle && /* @__PURE__ */ jsx22(Subtitle, { $compact: compact, children: subtitle })
+        /* @__PURE__ */ jsxs20(Titles, { children: [
+          /* @__PURE__ */ jsx23(Title3, { $compact: compact, children: title }),
+          subtitle && /* @__PURE__ */ jsx23(Subtitle, { $compact: compact, children: subtitle })
         ] })
       ] }),
-      action && /* @__PURE__ */ jsx22("div", { children: action })
+      action && /* @__PURE__ */ jsx23("div", { children: action })
     ] })
   ] });
 }
 
 // src/components/SearchInput/index.tsx
-import { Search } from "lucide-react";
+import { useRef as useRef6 } from "react";
+import { Search, X as X6 } from "lucide-react";
 
 // src/components/SearchInput/styles/SearchInput.ts
-import styled27, { css as css10 } from "styled-components";
-var Wrapper8 = styled27.div`
+import styled28, { css as css10 } from "styled-components";
+var Wrapper8 = styled28.div`
   position: relative;
 
-  svg {
+  > svg {
     position: absolute;
     left: ${({ theme: theme2 }) => theme2.spacing.sm};
     top: 50%;
@@ -3078,9 +3113,9 @@ var sizeStyles3 = {
     height: 40px;
   `
 };
-var Field2 = styled27.input`
+var Field2 = styled28.input`
   width: 100%;
-  padding: 0 ${({ theme: theme2 }) => theme2.spacing.base} 0 36px;
+  padding: 0 36px 0 36px;
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
@@ -3100,33 +3135,54 @@ var Field2 = styled27.input`
     border-color: ${({ theme: theme2 }) => theme2.colors.primary};
   }
 `;
+var ClearButton = styled28(FieldIconButton)`
+  right: ${({ theme: theme2 }) => theme2.spacing.sm};
+  top: 50%;
+  transform: translateY(-50%);
+`;
 
 // src/components/SearchInput/index.tsx
-import { jsx as jsx23, jsxs as jsxs20 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs21 } from "react/jsx-runtime";
 function SearchInput2({ value, onChange, placeholder, size = "md", autoFocus }) {
-  return /* @__PURE__ */ jsxs20(Wrapper8, { children: [
-    /* @__PURE__ */ jsx23(Search, { size: 16 }),
-    /* @__PURE__ */ jsx23(
+  const inputRef = useRef6(null);
+  return /* @__PURE__ */ jsxs21(Wrapper8, { children: [
+    /* @__PURE__ */ jsx24(Search, { size: 16 }),
+    /* @__PURE__ */ jsx24(
       Field2,
       {
+        ref: inputRef,
         $size: size,
         placeholder,
         value,
         autoFocus,
         onChange: (e) => onChange(e.target.value)
       }
+    ),
+    value && /* @__PURE__ */ jsx24(
+      ClearButton,
+      {
+        type: "button",
+        tabIndex: -1,
+        "aria-label": "Limpar",
+        onClick: () => {
+          var _a;
+          onChange("");
+          (_a = inputRef.current) == null ? void 0 : _a.focus();
+        },
+        children: /* @__PURE__ */ jsx24(X6, { size: 16 })
+      }
     )
   ] });
 }
 
 // src/components/Inputs/ChipGroup/styles/ChipGroup.ts
-import styled28 from "styled-components";
-var Wrap2 = styled28.div`
+import styled29 from "styled-components";
+var Wrap2 = styled29.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var Label2 = styled28.p`
+var Label2 = styled29.p`
   margin: 0;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
@@ -3134,12 +3190,12 @@ var Label2 = styled28.p`
   line-height: ${({ theme: theme2 }) => theme2.typography.caption.lineHeight};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Chips = styled28.div`
+var Chips = styled29.div`
   display: flex;
   flex-wrap: wrap;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
 `;
-var Chip = styled28.button`
+var Chip = styled29.button`
   min-height: 40px;
   padding: 0 ${({ theme: theme2 }) => theme2.spacing.lg};
   border: 1px solid ${({ theme: theme2, $selected }) => $selected ? "transparent" : theme2.colors.hairline};
@@ -3156,12 +3212,12 @@ var Chip = styled28.button`
 `;
 
 // src/components/Inputs/ChipGroup/index.tsx
-import { jsx as jsx24, jsxs as jsxs21 } from "react/jsx-runtime";
+import { jsx as jsx25, jsxs as jsxs22 } from "react/jsx-runtime";
 function ChipGroup({ value, onChange, options, label }) {
   const toggle = (item) => onChange(value.includes(item) ? value.filter((chosen) => chosen !== item) : [...value, item]);
-  return /* @__PURE__ */ jsxs21(Wrap2, { children: [
-    label && /* @__PURE__ */ jsx24(Label2, { children: label }),
-    /* @__PURE__ */ jsx24(Chips, { role: "group", "aria-label": label, children: options.map((option) => /* @__PURE__ */ jsx24(
+  return /* @__PURE__ */ jsxs22(Wrap2, { children: [
+    label && /* @__PURE__ */ jsx25(Label2, { children: label }),
+    /* @__PURE__ */ jsx25(Chips, { role: "group", "aria-label": label, children: options.map((option) => /* @__PURE__ */ jsx25(
       Chip,
       {
         type: "button",
@@ -3176,13 +3232,13 @@ function ChipGroup({ value, onChange, options, label }) {
 }
 
 // src/components/Inputs/SegmentedControl/styles/SegmentedControl.ts
-import styled29 from "styled-components";
-var Wrap3 = styled29.div`
+import styled30 from "styled-components";
+var Wrap3 = styled30.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var Label3 = styled29.p`
+var Label3 = styled30.p`
   margin: 0;
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
@@ -3190,7 +3246,7 @@ var Label3 = styled29.p`
   line-height: ${({ theme: theme2 }) => theme2.typography.caption.lineHeight};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Toggle = styled29.div`
+var Toggle = styled30.div`
   display: grid;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
@@ -3199,7 +3255,7 @@ var Toggle = styled29.div`
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
   background: ${({ theme: theme2 }) => theme2.colors.canvas};
 `;
-var Btn = styled29.button`
+var Btn = styled30.button`
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3218,7 +3274,7 @@ var Btn = styled29.button`
 `;
 
 // src/components/Inputs/SegmentedControl/index.tsx
-import { jsx as jsx25, jsxs as jsxs22 } from "react/jsx-runtime";
+import { jsx as jsx26, jsxs as jsxs23 } from "react/jsx-runtime";
 function SegmentedControl({
   value,
   onChange,
@@ -3226,9 +3282,9 @@ function SegmentedControl({
   label,
   tone: tone2 = "ink"
 }) {
-  return /* @__PURE__ */ jsxs22(Wrap3, { children: [
-    label && /* @__PURE__ */ jsx25(Label3, { children: label }),
-    /* @__PURE__ */ jsx25(Toggle, { role: "radiogroup", "aria-label": label, children: options.map((option) => /* @__PURE__ */ jsx25(
+  return /* @__PURE__ */ jsxs23(Wrap3, { children: [
+    label && /* @__PURE__ */ jsx26(Label3, { children: label }),
+    /* @__PURE__ */ jsx26(Toggle, { role: "radiogroup", "aria-label": label, children: options.map((option) => /* @__PURE__ */ jsx26(
       Btn,
       {
         type: "button",
@@ -3245,12 +3301,12 @@ function SegmentedControl({
 }
 
 // src/components/Skeleton/styles/Skeleton.ts
-import styled30, { keyframes as keyframes2 } from "styled-components";
+import styled31, { keyframes as keyframes2 } from "styled-components";
 var pulse = keyframes2`
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.4; }
 `;
-var Skeleton = styled30.div`
+var Skeleton = styled31.div`
   height: ${({ $h }) => $h != null ? $h : "16px"};
   width: ${({ $w }) => $w != null ? $w : "100%"};
   border-radius: 6px;
@@ -3259,8 +3315,8 @@ var Skeleton = styled30.div`
 `;
 
 // src/components/StatsGrid/styles/StatsGrid.ts
-import styled31 from "styled-components";
-var StatsGrid = styled31.div`
+import styled32 from "styled-components";
+var StatsGrid = styled32.div`
   display: grid;
   grid-template-columns: repeat(${({ $columns }) => $columns != null ? $columns : 4}, 1fr);
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
@@ -3274,7 +3330,7 @@ var StatsGrid = styled31.div`
     grid-template-columns: 1fr;
   }
 `;
-var StatCard = styled31.div`
+var StatCard = styled32.div`
   min-width: 0;
   background: ${({ theme: theme2, $tone }) => $tone === "warning" ? theme2.colors.warningSurface : $tone === "danger" ? "#fff0f3" : theme2.colors.canvas};
   border: 1px solid ${({ theme: theme2, $tone }) => $tone === "warning" ? theme2.colors.warningBorder : $tone === "danger" ? "#ffd1da" : theme2.colors.hairline};
@@ -3282,7 +3338,7 @@ var StatCard = styled31.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.base};
   box-shadow: ${({ theme: theme2 }) => theme2.shadows.sm};
 `;
-var StatLabel = styled31.p`
+var StatLabel = styled32.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.captionSm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
@@ -3291,7 +3347,7 @@ var StatLabel = styled31.p`
   overflow: hidden;
   text-overflow: ellipsis;
 `;
-var StatValue = styled31.p`
+var StatValue = styled32.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -3300,14 +3356,14 @@ var StatValue = styled31.p`
 `;
 
 // src/components/Tabs/styles/Tabs.ts
-import styled32 from "styled-components";
-var TabBar = styled32.div.attrs({ role: "tablist" })`
+import styled33 from "styled-components";
+var TabBar = styled33.div.attrs({ role: "tablist" })`
   display: flex;
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.lg};
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
 `;
-var Tab = styled32.button.attrs(({ $active }) => ({
+var Tab = styled33.button.attrs(({ $active }) => ({
   type: "button",
   role: "tab",
   "aria-selected": $active
@@ -3330,7 +3386,7 @@ var Tab = styled32.button.attrs(({ $active }) => ({
 
   &:hover { color: ${({ theme: theme2 }) => theme2.colors.ink}; }
 `;
-var TabBadge = styled32.span`
+var TabBadge = styled33.span`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3349,12 +3405,12 @@ var TabBadge = styled32.span`
 import { createPortal as createPortal3 } from "react-dom";
 
 // src/components/Toast/styles/Toast.ts
-import styled33, { keyframes as keyframes3 } from "styled-components";
+import styled34, { keyframes as keyframes3 } from "styled-components";
 var fadeOut = keyframes3`
   from { opacity: 1; transform: translateY(0); }
   to   { opacity: 0; transform: translateY(8px); }
 `;
-var ToastEl = styled33.div`
+var ToastEl = styled34.div`
   position: fixed;
   bottom: 80px;
   left: 0;
@@ -3378,7 +3434,7 @@ var ToastEl = styled33.div`
   text-align: center;
   animation: ${({ $leaving }) => $leaving ? fadeOut : fadeUp} 0.25s ease forwards;
 `;
-var ToastAction = styled33.button`
+var ToastAction = styled34.button`
   padding: 0;
   border: none;
   background: transparent;
@@ -3388,12 +3444,12 @@ var ToastAction = styled33.button`
 `;
 
 // src/components/Toast/hooks/useToast.tsx
-import { useCallback, useRef as useRef5, useState as useState9 } from "react";
-import { jsx as jsx26 } from "react/jsx-runtime";
+import { useCallback, useRef as useRef7, useState as useState9 } from "react";
+import { jsx as jsx27 } from "react/jsx-runtime";
 var ACTION_DURATION = 6e3;
 function useToast(duration = 2500) {
   const [state, setState] = useState9(null);
-  const timerRef = useRef5(null);
+  const timerRef = useRef7(null);
   const hide = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setState((s) => s ? { ...s, leaving: true } : null);
@@ -3407,7 +3463,7 @@ function useToast(duration = 2500) {
     },
     [duration, hide]
   );
-  const toast = state ? /* @__PURE__ */ jsx26(
+  const toast = state ? /* @__PURE__ */ jsx27(
     Toast,
     {
       message: state.message,
@@ -3426,12 +3482,12 @@ function useToast(duration = 2500) {
 }
 
 // src/components/Toast/index.tsx
-import { jsx as jsx27, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
 function Toast({ message, leaving, action }) {
   return createPortal3(
-    /* @__PURE__ */ jsxs23(ToastEl, { $leaving: leaving, $interactive: !!action, role: "status", children: [
+    /* @__PURE__ */ jsxs24(ToastEl, { $leaving: leaving, $interactive: !!action, role: "status", children: [
       message,
-      action && /* @__PURE__ */ jsx27(ToastAction, { type: "button", onClick: action.onClick, children: action.label })
+      action && /* @__PURE__ */ jsx28(ToastAction, { type: "button", onClick: action.onClick, children: action.label })
     ] }),
     document.body
   );
@@ -3441,8 +3497,8 @@ function Toast({ message, leaving, action }) {
 import { Outlet } from "react-router-dom";
 
 // src/pages/LoginForm/styles/Login.ts
-import styled34, { css as css11 } from "styled-components";
-var Page = styled34.div`
+import styled35, { css as css11 } from "styled-components";
+var Page = styled35.div`
   min-height: 100vh;
   display: flex;
 
@@ -3450,7 +3506,7 @@ var Page = styled34.div`
     flex-direction: column;
   }
 `;
-var Brand2 = styled34.div`
+var Brand2 = styled35.div`
   flex: 1 1 50%;
   background: ${({ theme: theme2 }) => theme2.gradients.primary};
   display: flex;
@@ -3477,7 +3533,7 @@ var Brand2 = styled34.div`
     gap: ${({ theme: theme2 }) => theme2.spacing.md};
   }
 `;
-var BrandMark = styled34.div`
+var BrandMark = styled35.div`
   width: 300px;
   height: 300px;
   display: flex;
@@ -3497,7 +3553,7 @@ var BrandMark = styled34.div`
     height: 230px;
   }
 `;
-var Motto = styled34.div`
+var Motto = styled35.div`
   position: relative;
   z-index: 1;
   display: grid;
@@ -3511,7 +3567,7 @@ var Motto = styled34.div`
     display: none;
   }
 `;
-var MottoWord = styled34.span`
+var MottoWord = styled35.span`
   justify-self: ${({ $end }) => $end ? "end" : "start"};
   font-size: clamp(2.5rem, 4.5vw, 4rem);
   font-weight: 800;
@@ -3520,11 +3576,11 @@ var MottoWord = styled34.span`
   letter-spacing: -0.02em;
   text-transform: uppercase;
 `;
-var MottoWide = styled34(MottoWord)`
+var MottoWide = styled35(MottoWord)`
   grid-column: 1 / -1;
   justify-self: center;
 `;
-var MottoNote = styled34.span`
+var MottoNote = styled35.span`
   justify-self: ${({ $end }) => $end ? "end" : "start"};
   text-align: ${({ $end }) => $end ? "right" : "left"};
   font-size: 0.6875rem;
@@ -3535,7 +3591,7 @@ var MottoNote = styled34.span`
   white-space: pre-line;
   opacity: 0.85;
 `;
-var FormPanel = styled34.div`
+var FormPanel = styled35.div`
   flex: 1 1 50%;
   display: flex;
   flex-direction: column;
@@ -3557,15 +3613,15 @@ var FormPanel = styled34.div`
     animation: ${slideUp} 0.35s ease;
   }
 `;
-var FormBox = styled34.div`
+var FormBox = styled35.div`
   width: 100%;
   max-width: 400px;
   animation: ${fadeUp} 0.35s ease;
 `;
-var FormHeader = styled34.div`
+var FormHeader = styled35.div`
   margin-bottom: ${({ theme: theme2 }) => theme2.spacing.lg};
 `;
-var FormTitle = styled34.h2`
+var FormTitle = styled35.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: 1.375rem;
   font-weight: 700;
@@ -3574,21 +3630,21 @@ var FormTitle = styled34.h2`
   line-height: 1.2;
   margin: 0 0 ${({ theme: theme2 }) => theme2.spacing.xxs};
 `;
-var FormSubtitle = styled34.p`
+var FormSubtitle = styled35.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
   margin: 0;
 `;
-var RememberField = styled34.div`
+var RememberField = styled35.div`
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
 `;
-var Form2 = styled34.form`
+var Form2 = styled35.form`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var SubmitButton = styled34(Button)`
+var SubmitButton = styled35(Button)`
   @media (max-width: 768px) {
     border-radius: ${({ theme: theme2 }) => theme2.rounded.full};
   }
@@ -3606,20 +3662,20 @@ var textLink = css11`
     text-decoration: underline;
   }
 `;
-var FooterLink = styled34.button`
+var FooterLink = styled35.button`
   ${textLink}
   display: block;
   width: 100%;
   text-align: center;
   padding: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
 `;
-var ForgotLink = styled34.button`
+var ForgotLink = styled35.button`
   ${textLink}
   align-self: flex-end;
   margin: ${({ theme: theme2 }) => theme2.spacing.xs} 0;
   padding: 0;
 `;
-var BackLink = styled34.button`
+var BackLink = styled35.button`
   display: inline-flex;
   align-items: center;
   gap: ${({ theme: theme2 }) => theme2.spacing.xs};
@@ -3636,7 +3692,7 @@ var BackLink = styled34.button`
     color: ${({ theme: theme2 }) => theme2.colors.ink};
   }
 `;
-var SuccessMsg = styled34.p`
+var SuccessMsg = styled35.p`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
@@ -3646,7 +3702,7 @@ var SuccessMsg = styled34.p`
   text-align: center;
   line-height: 1.5;
 `;
-var ErrorMsg = styled34.p`
+var ErrorMsg = styled35.p`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.primaryErrorText};
   background: #fef2f2;
@@ -3655,13 +3711,13 @@ var ErrorMsg = styled34.p`
   padding: ${({ theme: theme2 }) => `${theme2.spacing.sm} ${theme2.spacing.md}`};
   text-align: center;
 `;
-var EmailRow = styled34.div`
+var EmailRow = styled35.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var EmailText = styled34.span`
+var EmailText = styled35.span`
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3670,7 +3726,7 @@ var EmailText = styled34.span`
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var ChangeButton = styled34.button`
+var ChangeButton = styled35.button`
   flex-shrink: 0;
   padding: ${({ theme: theme2 }) => `${theme2.spacing.xs} ${theme2.spacing.md}`};
   border: 1px solid ${({ theme: theme2 }) => theme2.colors.hairline};
@@ -3688,20 +3744,20 @@ var ChangeButton = styled34.button`
 `;
 
 // src/pages/AuthLayout/index.tsx
-import { jsx as jsx28, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx29, jsxs as jsxs25 } from "react/jsx-runtime";
 function AuthLayout({ brand, children }) {
-  return /* @__PURE__ */ jsxs24(Page, { children: [
-    /* @__PURE__ */ jsxs24(Brand2, { children: [
-      /* @__PURE__ */ jsx28(BrandMark, { children: /* @__PURE__ */ jsx28("img", { src: brand.icon, alt: brand.iconAlt }) }),
-      brand.motto && /* @__PURE__ */ jsxs24(Motto, { children: [
-        /* @__PURE__ */ jsx28(MottoNote, { $end: true, children: brand.motto.lead }),
-        /* @__PURE__ */ jsx28(MottoWord, { children: brand.motto.words[0] }),
-        /* @__PURE__ */ jsx28(MottoWide, { $italic: true, children: brand.motto.words[1] }),
-        /* @__PURE__ */ jsx28(MottoWord, { $end: true, children: brand.motto.words[2] }),
-        /* @__PURE__ */ jsx28(MottoNote, { children: brand.motto.closing })
+  return /* @__PURE__ */ jsxs25(Page, { children: [
+    /* @__PURE__ */ jsxs25(Brand2, { children: [
+      /* @__PURE__ */ jsx29(BrandMark, { children: /* @__PURE__ */ jsx29("img", { src: brand.icon, alt: brand.iconAlt }) }),
+      brand.motto && /* @__PURE__ */ jsxs25(Motto, { children: [
+        /* @__PURE__ */ jsx29(MottoNote, { $end: true, children: brand.motto.lead }),
+        /* @__PURE__ */ jsx29(MottoWord, { children: brand.motto.words[0] }),
+        /* @__PURE__ */ jsx29(MottoWide, { $italic: true, children: brand.motto.words[1] }),
+        /* @__PURE__ */ jsx29(MottoWord, { $end: true, children: brand.motto.words[2] }),
+        /* @__PURE__ */ jsx29(MottoNote, { children: brand.motto.closing })
       ] })
     ] }),
-    /* @__PURE__ */ jsx28(FormPanel, { children: /* @__PURE__ */ jsx28(FormBox, { children: children != null ? children : /* @__PURE__ */ jsx28(Outlet, {}) }) })
+    /* @__PURE__ */ jsx29(FormPanel, { children: /* @__PURE__ */ jsx29(FormBox, { children: children != null ? children : /* @__PURE__ */ jsx29(Outlet, {}) }) })
   ] });
 }
 
@@ -3712,19 +3768,19 @@ import { useForm } from "react-hook-form";
 import { useNavigate as useNavigate3 } from "react-router-dom";
 
 // src/pages/LoginForm/hooks/useLogin.ts
-import { useEffect as useEffect8, useRef as useRef7, useState as useState11 } from "react";
+import { useEffect as useEffect8, useRef as useRef9, useState as useState11 } from "react";
 import { useNavigate as useNavigate2 } from "react-router-dom";
 
 // src/hooks/useAuth.ts
-import { useCallback as useCallback2, useContext as useContext2, useEffect as useEffect7, useMemo as useMemo2, useRef as useRef6, useState as useState10 } from "react";
+import { useCallback as useCallback2, useContext as useContext2, useEffect as useEffect7, useMemo as useMemo2, useRef as useRef8, useState as useState10 } from "react";
 
 // src/contexts/AuthContext.tsx
 import { createContext as createContext2 } from "react";
-import { jsx as jsx29 } from "react/jsx-runtime";
+import { jsx as jsx30 } from "react/jsx-runtime";
 var AuthContext = createContext2(null);
 function AuthProvider({ client, profileSource, children }) {
   const authValue = useAuth(client, profileSource);
-  return /* @__PURE__ */ jsx29(AuthContext.Provider, { value: authValue, children });
+  return /* @__PURE__ */ jsx30(AuthContext.Provider, { value: authValue, children });
 }
 
 // src/hooks/useAuth.ts
@@ -3762,7 +3818,7 @@ function useAuth(client, source = profilesTableSource) {
   const [loading, setLoading] = useState10(true);
   const [error, setError] = useState10(null);
   const [sessionUser, setSessionUser] = useState10(void 0);
-  const signingOut = useRef6(false);
+  const signingOut = useRef8(false);
   useEffect7(() => {
     const { data: listener } = client.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT" && !signingOut.current) setError("Sua sess\xE3o expirou. Entre novamente.");
@@ -3883,7 +3939,7 @@ function useLogin(resolveRoute) {
   const [submitting, setSubmitting] = useState11(false);
   const { login, user } = useAuthCtx();
   const navigate = useNavigate2();
-  const pending = useRef7(null);
+  const pending = useRef9(null);
   useEffect8(() => {
     if (!user) return;
     if (pending.current) {
@@ -3915,7 +3971,7 @@ var loginSchema = z.object({
 });
 
 // src/pages/LoginForm/index.tsx
-import { Fragment as Fragment6, jsx as jsx30, jsxs as jsxs25 } from "react/jsx-runtime";
+import { Fragment as Fragment6, jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
 function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
   var _a;
   const { error, submitting, handleLogin } = useLogin(resolveRoute);
@@ -3940,12 +3996,12 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
   };
   const submit = handleSubmit((values) => handleLogin(values, remember));
   if (step === "email") {
-    return /* @__PURE__ */ jsxs25(Fragment6, { children: [
-      /* @__PURE__ */ jsxs25(FormHeader, { children: [
-        /* @__PURE__ */ jsx30(FormTitle, { children: "Bem-vindo" }),
-        /* @__PURE__ */ jsx30(FormSubtitle, { children: "Informe seu e-mail para continuar" })
+    return /* @__PURE__ */ jsxs26(Fragment6, { children: [
+      /* @__PURE__ */ jsxs26(FormHeader, { children: [
+        /* @__PURE__ */ jsx31(FormTitle, { children: "Bem-vindo" }),
+        /* @__PURE__ */ jsx31(FormSubtitle, { children: "Informe seu e-mail para continuar" })
       ] }),
-      /* @__PURE__ */ jsxs25(
+      /* @__PURE__ */ jsxs26(
         Form2,
         {
           onSubmit: (event) => {
@@ -3953,7 +4009,7 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
             continueToPassword();
           },
           children: [
-            /* @__PURE__ */ jsx30(
+            /* @__PURE__ */ jsx31(
               TextInput,
               {
                 label: text.fields.email,
@@ -3965,33 +4021,33 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
                 placeholder: text.fields.emailPlaceholder
               }
             ),
-            /* @__PURE__ */ jsx30(RememberField, { children: /* @__PURE__ */ jsx30(Checkbox, { label: "Lembrar de mim", checked: remember, onChange: (event) => setRemember(event.target.checked) }) }),
-            /* @__PURE__ */ jsx30(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
+            /* @__PURE__ */ jsx31(RememberField, { children: /* @__PURE__ */ jsx31(Checkbox, { label: "Lembrar de mim", checked: remember, onChange: (event) => setRemember(event.target.checked) }) }),
+            /* @__PURE__ */ jsx31(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
           ]
         }
       ),
       footerSlot
     ] });
   }
-  return /* @__PURE__ */ jsxs25(Fragment6, { children: [
-    /* @__PURE__ */ jsxs25(FormHeader, { children: [
-      /* @__PURE__ */ jsx30(FormTitle, { children: greeting }),
-      /* @__PURE__ */ jsxs25(EmailRow, { children: [
-        /* @__PURE__ */ jsx30(EmailText, { children: getValues("email") }),
-        /* @__PURE__ */ jsx30(ChangeButton, { type: "button", onClick: changeEmail, children: "Alterar" })
+  return /* @__PURE__ */ jsxs26(Fragment6, { children: [
+    /* @__PURE__ */ jsxs26(FormHeader, { children: [
+      /* @__PURE__ */ jsx31(FormTitle, { children: greeting }),
+      /* @__PURE__ */ jsxs26(EmailRow, { children: [
+        /* @__PURE__ */ jsx31(EmailText, { children: getValues("email") }),
+        /* @__PURE__ */ jsx31(ChangeButton, { type: "button", onClick: changeEmail, children: "Alterar" })
       ] })
     ] }),
-    step === "confirm" ? /* @__PURE__ */ jsx30(
+    step === "confirm" ? /* @__PURE__ */ jsx31(
       Form2,
       {
         onSubmit: (event) => {
           event.preventDefault();
           setStep("password");
         },
-        children: /* @__PURE__ */ jsx30(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
+        children: /* @__PURE__ */ jsx31(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", children: "Continuar" })
       }
-    ) : /* @__PURE__ */ jsxs25(Form2, { onSubmit: submit, children: [
-      /* @__PURE__ */ jsx30(
+    ) : /* @__PURE__ */ jsxs26(Form2, { onSubmit: submit, children: [
+      /* @__PURE__ */ jsx31(
         TextInput,
         {
           label: "Senha",
@@ -4003,9 +4059,9 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
           placeholder: "Sua senha"
         }
       ),
-      forgotPasswordPath && /* @__PURE__ */ jsx30(ForgotLink, { type: "button", onClick: () => navigate(forgotPasswordPath), children: "Esqueci minha senha" }),
-      /* @__PURE__ */ jsx30(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", loading: submitting, loadingText: "Entrando...", children: "Entrar" }),
-      error && /* @__PURE__ */ jsx30(ErrorMsg, { children: error })
+      forgotPasswordPath && /* @__PURE__ */ jsx31(ForgotLink, { type: "button", onClick: () => navigate(forgotPasswordPath), children: "Esqueci minha senha" }),
+      /* @__PURE__ */ jsx31(SubmitButton, { variant: "primary", size: "lg", fullWidth: true, type: "submit", loading: submitting, loadingText: "Entrando...", children: "Entrar" }),
+      error && /* @__PURE__ */ jsx31(ErrorMsg, { children: error })
     ] }),
     footerSlot
   ] });
@@ -4018,15 +4074,15 @@ import { useNavigate as useNavigate4 } from "react-router-dom";
 import { LogOut, Save } from "lucide-react";
 
 // src/pages/ProfilePage/styles/ProfilePage.ts
-import styled35 from "styled-components";
-var Wrap4 = styled35.div`
+import styled36 from "styled-components";
+var Wrap4 = styled36.div`
   max-width: 560px;
 `;
-var Identity = styled35.div`
+var Identity = styled36.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.lg} 0;
   border-bottom: 1px solid ${({ theme: theme2 }) => theme2.colors.hairlineSoft};
 `;
-var Name = styled35.h2`
+var Name = styled36.h2`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.displaySm.fontSize};
   font-weight: 700;
@@ -4034,18 +4090,18 @@ var Name = styled35.h2`
   line-height: 1.1;
   margin-bottom: 4px;
 `;
-var RoleLabel = styled35.p`
+var RoleLabel = styled36.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Section = styled35.div`
+var Section = styled36.div`
   padding: ${({ theme: theme2 }) => theme2.spacing.lg} 0;
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.md};
 `;
-var SectionTitle = styled35.p`
+var SectionTitle = styled36.p`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.caption.fontSize};
   font-weight: 600;
@@ -4053,10 +4109,10 @@ var SectionTitle = styled35.p`
   text-transform: uppercase;
   letter-spacing: 0.5px;
 `;
-var SectionDivider = styled35.div`
+var SectionDivider = styled36.div`
   border-top: 1px solid ${({ theme: theme2 }) => theme2.colors.hairlineSoft};
 `;
-var Actions = styled35.div`
+var Actions = styled36.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
@@ -4067,7 +4123,7 @@ var Actions = styled35.div`
     width: 100%;
   }
 `;
-var LogoutAction = styled35.div`
+var LogoutAction = styled36.div`
   margin-top: ${({ theme: theme2 }) => theme2.spacing.md};
 
   @media (min-width: ${({ theme: theme2 }) => theme2.breakpoints.mobile}) {
@@ -4083,7 +4139,7 @@ var profileSchema = z2.object({
 });
 
 // src/pages/ProfilePage/index.tsx
-import { Fragment as Fragment7, jsx as jsx31, jsxs as jsxs26 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
 function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
   var _a, _b;
   const { user, userEmail, updateProfile } = useAuthCtx();
@@ -4101,17 +4157,17 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
     const err = await updateProfile(data.name, data.email);
     showToast(err != null ? err : "Perfil atualizado com sucesso.");
   };
-  return /* @__PURE__ */ jsxs26(Wrap4, { children: [
-    /* @__PURE__ */ jsx31(PageHeader, { title: "Meu perfil", back }),
-    /* @__PURE__ */ jsxs26(Identity, { children: [
-      /* @__PURE__ */ jsx31(Name, { children: (_b = user == null ? void 0 : user.name) != null ? _b : "\u2014" }),
-      roleLabel && /* @__PURE__ */ jsx31(RoleLabel, { children: roleLabel })
+  return /* @__PURE__ */ jsxs27(Wrap4, { children: [
+    /* @__PURE__ */ jsx32(PageHeader, { title: "Meu perfil", back }),
+    /* @__PURE__ */ jsxs27(Identity, { children: [
+      /* @__PURE__ */ jsx32(Name, { children: (_b = user == null ? void 0 : user.name) != null ? _b : "\u2014" }),
+      roleLabel && /* @__PURE__ */ jsx32(RoleLabel, { children: roleLabel })
     ] }),
-    /* @__PURE__ */ jsxs26(Section, { children: [
-      /* @__PURE__ */ jsx31(SectionTitle, { children: "Informa\xE7\xF5es pessoais" }),
-      /* @__PURE__ */ jsx31(SectionDivider, {}),
-      /* @__PURE__ */ jsx31(TextInput, { label: text.fields.fullName, control, name: "name", placeholder: "Nome e sobrenome" }),
-      /* @__PURE__ */ jsx31(
+    /* @__PURE__ */ jsxs27(Section, { children: [
+      /* @__PURE__ */ jsx32(SectionTitle, { children: "Informa\xE7\xF5es pessoais" }),
+      /* @__PURE__ */ jsx32(SectionDivider, {}),
+      /* @__PURE__ */ jsx32(TextInput, { label: text.fields.fullName, control, name: "name", placeholder: "Nome e sobrenome" }),
+      /* @__PURE__ */ jsx32(
         TextInput,
         {
           label: "E-mail de acesso",
@@ -4122,16 +4178,16 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx31(Actions, { children: /* @__PURE__ */ jsxs26(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
-      /* @__PURE__ */ jsx31(Save, { size: 16 }),
+    /* @__PURE__ */ jsx32(Actions, { children: /* @__PURE__ */ jsxs27(Button, { variant: "primary", size: "md", onClick: handleSubmit(onSubmit), loading: isSubmitting, children: [
+      /* @__PURE__ */ jsx32(Save, { size: 16 }),
       "Salvar altera\xE7\xF5es"
     ] }) }),
-    changePasswordPath && /* @__PURE__ */ jsxs26(Fragment7, { children: [
-      /* @__PURE__ */ jsx31(Section, { children: /* @__PURE__ */ jsx31(SectionTitle, { children: "Seguran\xE7a" }) }),
-      /* @__PURE__ */ jsx31(Actions, { children: /* @__PURE__ */ jsx31(Button, { variant: "secondary", size: "md", onClick: () => navigate(changePasswordPath), children: "Alterar senha" }) })
+    changePasswordPath && /* @__PURE__ */ jsxs27(Fragment7, { children: [
+      /* @__PURE__ */ jsx32(Section, { children: /* @__PURE__ */ jsx32(SectionTitle, { children: "Seguran\xE7a" }) }),
+      /* @__PURE__ */ jsx32(Actions, { children: /* @__PURE__ */ jsx32(Button, { variant: "secondary", size: "md", onClick: () => navigate(changePasswordPath), children: "Alterar senha" }) })
     ] }),
-    onLogout && /* @__PURE__ */ jsx31(LogoutAction, { children: /* @__PURE__ */ jsxs26(Button, { variant: "danger", size: "md", onClick: onLogout, fullWidth: true, children: [
-      /* @__PURE__ */ jsx31(LogOut, { size: 16 }),
+    onLogout && /* @__PURE__ */ jsx32(LogoutAction, { children: /* @__PURE__ */ jsxs27(Button, { variant: "danger", size: "md", onClick: onLogout, fullWidth: true, children: [
+      /* @__PURE__ */ jsx32(LogOut, { size: 16 }),
       "Sair"
     ] }) }),
     toast
@@ -4142,10 +4198,10 @@ function ProfilePage({ roleLabel, changePasswordPath, onLogout, back = true }) {
 import { Save as Save2 } from "lucide-react";
 
 // src/pages/ChangePasswordPage/PasswordFields.tsx
-import { Fragment as Fragment8, jsx as jsx32, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment8, jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
 function PasswordFields({ control, autoFocus }) {
-  return /* @__PURE__ */ jsxs27(Fragment8, { children: [
-    /* @__PURE__ */ jsx32(
+  return /* @__PURE__ */ jsxs28(Fragment8, { children: [
+    /* @__PURE__ */ jsx33(
       TextInput,
       {
         label: "Nova senha",
@@ -4156,7 +4212,7 @@ function PasswordFields({ control, autoFocus }) {
         placeholder: "M\xEDnimo 6 caracteres"
       }
     ),
-    /* @__PURE__ */ jsx32(
+    /* @__PURE__ */ jsx33(
       TextInput,
       {
         label: "Confirmar nova senha",
@@ -4209,15 +4265,15 @@ function usePasswordForm(onUpdated) {
 }
 
 // src/pages/ChangePasswordPage/index.tsx
-import { jsx as jsx33, jsxs as jsxs28 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
 function ChangePasswordPage({ back = true }) {
   const { show: showToast, toast } = useToast();
   const { control, submit, isSubmitting } = usePasswordForm(() => showToast("Senha atualizada com sucesso."));
-  return /* @__PURE__ */ jsxs28(Wrap4, { children: [
-    /* @__PURE__ */ jsx33(PageHeader, { title: "Alterar senha", back }),
-    /* @__PURE__ */ jsx33(Section, { children: /* @__PURE__ */ jsx33(PasswordFields, { control }) }),
-    /* @__PURE__ */ jsx33(Actions, { children: /* @__PURE__ */ jsxs28(Button, { variant: "primary", size: "md", onClick: submit, loading: isSubmitting, children: [
-      /* @__PURE__ */ jsx33(Save2, { size: 16 }),
+  return /* @__PURE__ */ jsxs29(Wrap4, { children: [
+    /* @__PURE__ */ jsx34(PageHeader, { title: "Alterar senha", back }),
+    /* @__PURE__ */ jsx34(Section, { children: /* @__PURE__ */ jsx34(PasswordFields, { control }) }),
+    /* @__PURE__ */ jsx34(Actions, { children: /* @__PURE__ */ jsxs29(Button, { variant: "primary", size: "md", onClick: submit, loading: isSubmitting, children: [
+      /* @__PURE__ */ jsx34(Save2, { size: 16 }),
       "Salvar nova senha"
     ] }) }),
     toast
@@ -4259,7 +4315,7 @@ var forgotPasswordSchema = z4.object({
 });
 
 // src/pages/ForgotPasswordForm/index.tsx
-import { Fragment as Fragment9, jsx as jsx34, jsxs as jsxs29 } from "react/jsx-runtime";
+import { Fragment as Fragment9, jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
 function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
   const { submitting, sent, error, handleSubmit: submit } = useForgotPassword(resetPasswordPath);
   const navigate = useNavigate5();
@@ -4267,18 +4323,18 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
     resolver: zodResolver4(forgotPasswordSchema),
     defaultValues: { email: "" }
   });
-  return /* @__PURE__ */ jsxs29(Fragment9, { children: [
-    /* @__PURE__ */ jsxs29(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
-      /* @__PURE__ */ jsx34(ArrowLeft2, { size: 16 }),
+  return /* @__PURE__ */ jsxs30(Fragment9, { children: [
+    /* @__PURE__ */ jsxs30(BackLink, { type: "button", onClick: () => navigate(loginPath), children: [
+      /* @__PURE__ */ jsx35(ArrowLeft2, { size: 16 }),
       "Voltar para o login"
     ] }),
-    /* @__PURE__ */ jsxs29(FormHeader, { children: [
-      /* @__PURE__ */ jsx34(FormTitle, { children: "Esqueci minha senha" }),
-      /* @__PURE__ */ jsx34(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
+    /* @__PURE__ */ jsxs30(FormHeader, { children: [
+      /* @__PURE__ */ jsx35(FormTitle, { children: "Esqueci minha senha" }),
+      /* @__PURE__ */ jsx35(FormSubtitle, { children: "Informe seu e-mail e enviaremos um link para redefinir sua senha" })
     ] }),
-    sent ? /* @__PURE__ */ jsx34(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ jsxs29(Form2, { onSubmit: handleSubmit(submit), children: [
-      /* @__PURE__ */ jsx34(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
-      /* @__PURE__ */ jsxs29(
+    sent ? /* @__PURE__ */ jsx35(SuccessMsg, { children: "Se esse e-mail estiver cadastrado, voc\xEA vai receber um link para redefinir sua senha em instantes." }) : /* @__PURE__ */ jsxs30(Form2, { onSubmit: handleSubmit(submit), children: [
+      /* @__PURE__ */ jsx35(TextInput, { label: "E-mail", control, name: "email", type: "email", autoFocus: true, placeholder: "seu@email.com" }),
+      /* @__PURE__ */ jsxs30(
         SubmitButton,
         {
           variant: "primary",
@@ -4289,12 +4345,12 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
           loadingText: "Enviando...",
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ jsx34(Send, { size: 16 }),
+            /* @__PURE__ */ jsx35(Send, { size: 16 }),
             "Enviar link"
           ]
         }
       ),
-      error && /* @__PURE__ */ jsx34(ErrorMsg, { children: error })
+      error && /* @__PURE__ */ jsx35(ErrorMsg, { children: error })
     ] })
   ] });
 }
@@ -4303,7 +4359,7 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
 import { useState as useState14 } from "react";
 import { useNavigate as useNavigate6 } from "react-router-dom";
 import { Save as Save3 } from "lucide-react";
-import { Fragment as Fragment10, jsx as jsx35, jsxs as jsxs30 } from "react/jsx-runtime";
+import { Fragment as Fragment10, jsx as jsx36, jsxs as jsxs31 } from "react/jsx-runtime";
 function ResetPasswordForm({ loginPath }) {
   const { user, loading, logout } = useAuthCtx();
   const navigate = useNavigate6();
@@ -4313,22 +4369,22 @@ function ResetPasswordForm({ loginPath }) {
     setDone(true);
   });
   const invalidLink = !done && !loading && !user;
-  return /* @__PURE__ */ jsxs30(Fragment10, { children: [
-    /* @__PURE__ */ jsxs30(FormHeader, { children: [
-      /* @__PURE__ */ jsx35(FormTitle, { children: "Nova senha" }),
-      /* @__PURE__ */ jsx35(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
+  return /* @__PURE__ */ jsxs31(Fragment10, { children: [
+    /* @__PURE__ */ jsxs31(FormHeader, { children: [
+      /* @__PURE__ */ jsx36(FormTitle, { children: "Nova senha" }),
+      /* @__PURE__ */ jsx36(FormSubtitle, { children: "Defina uma nova senha para sua conta" })
     ] }),
-    done && /* @__PURE__ */ jsxs30(Fragment10, { children: [
-      /* @__PURE__ */ jsx35(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
-      /* @__PURE__ */ jsx35(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
+    done && /* @__PURE__ */ jsxs31(Fragment10, { children: [
+      /* @__PURE__ */ jsx36(SuccessMsg, { children: "Senha atualizada com sucesso. Entre novamente com a nova senha." }),
+      /* @__PURE__ */ jsx36(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Ir para o login" })
     ] }),
-    invalidLink && /* @__PURE__ */ jsxs30(Fragment10, { children: [
-      /* @__PURE__ */ jsx35(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
-      /* @__PURE__ */ jsx35(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
+    invalidLink && /* @__PURE__ */ jsxs31(Fragment10, { children: [
+      /* @__PURE__ */ jsx36(ErrorMsg, { children: "Este link \xE9 inv\xE1lido ou expirou. Solicite um novo link de recupera\xE7\xE3o." }),
+      /* @__PURE__ */ jsx36(FooterLink, { type: "button", onClick: () => navigate(loginPath), children: "Voltar para o login" })
     ] }),
-    !done && !invalidLink && /* @__PURE__ */ jsxs30(Form2, { onSubmit: submit, children: [
-      /* @__PURE__ */ jsx35(PasswordFields, { control, autoFocus: true }),
-      /* @__PURE__ */ jsxs30(
+    !done && !invalidLink && /* @__PURE__ */ jsxs31(Form2, { onSubmit: submit, children: [
+      /* @__PURE__ */ jsx36(PasswordFields, { control, autoFocus: true }),
+      /* @__PURE__ */ jsxs31(
         SubmitButton,
         {
           variant: "primary",
@@ -4338,7 +4394,7 @@ function ResetPasswordForm({ loginPath }) {
           loading: isSubmitting,
           style: { marginTop: 8 },
           children: [
-            /* @__PURE__ */ jsx35(Save3, { size: 16 }),
+            /* @__PURE__ */ jsx36(Save3, { size: 16 }),
             "Salvar nova senha"
           ]
         }
@@ -4413,11 +4469,11 @@ var GlobalStyles = createGlobalStyle`
 var GlobalStyles_default = GlobalStyles;
 
 // src/components/YesNoPrompt/index.tsx
-import { Check as Check3, X as X5 } from "lucide-react";
+import { Check as Check3, X as X7 } from "lucide-react";
 
 // src/components/YesNoPrompt/styles/YesNoPrompt.ts
-import styled36 from "styled-components";
-var Box4 = styled36.div`
+import styled37 from "styled-components";
+var Box4 = styled37.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4426,43 +4482,43 @@ var Box4 = styled36.div`
   background: ${({ theme: theme2 }) => theme2.colors.surfaceSoft};
   border-radius: ${({ theme: theme2 }) => theme2.rounded.md};
 `;
-var Text = styled36.div`
+var Text = styled37.div`
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 `;
-var Label4 = styled36.span`
+var Label4 = styled37.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.bodySm.fontSize};
   color: ${({ theme: theme2 }) => theme2.colors.muted};
 `;
-var Subject = styled36.span`
+var Subject = styled37.span`
   font-family: ${({ theme: theme2 }) => theme2.typography.fontFamily};
   font-size: ${({ theme: theme2 }) => theme2.typography.titleMd.fontSize};
   font-weight: 600;
   color: ${({ theme: theme2 }) => theme2.colors.ink};
   overflow-wrap: anywhere;
 `;
-var Choices = styled36.div`
+var Choices = styled37.div`
   flex-shrink: 0;
   display: flex;
   gap: ${({ theme: theme2 }) => theme2.spacing.sm};
 `;
 
 // src/components/YesNoPrompt/index.tsx
-import { jsx as jsx36, jsxs as jsxs31 } from "react/jsx-runtime";
+import { jsx as jsx37, jsxs as jsxs32 } from "react/jsx-runtime";
 function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabel = "Sim", noLabel = "N\xE3o" }) {
-  return /* @__PURE__ */ jsxs31(Box4, { children: [
-    /* @__PURE__ */ jsxs31(Text, { children: [
-      /* @__PURE__ */ jsx36(Label4, { children: label }),
-      /* @__PURE__ */ jsx36(Subject, { children: subject })
+  return /* @__PURE__ */ jsxs32(Box4, { children: [
+    /* @__PURE__ */ jsxs32(Text, { children: [
+      /* @__PURE__ */ jsx37(Label4, { children: label }),
+      /* @__PURE__ */ jsx37(Subject, { children: subject })
     ] }),
-    /* @__PURE__ */ jsxs31(Choices, { children: [
-      /* @__PURE__ */ jsx36(
+    /* @__PURE__ */ jsxs32(Choices, { children: [
+      /* @__PURE__ */ jsx37(
         IconButton,
         {
-          icon: /* @__PURE__ */ jsx36(Check3, { size: 18 }),
+          icon: /* @__PURE__ */ jsx37(Check3, { size: 18 }),
           iconPosition: "center",
           variant: value === true ? "primary" : "secondary",
           title: yesLabel,
@@ -4472,10 +4528,10 @@ function YesNoPrompt({ label, subject, value = null, onChange, disabled, yesLabe
           onClick: () => onChange(true)
         }
       ),
-      /* @__PURE__ */ jsx36(
+      /* @__PURE__ */ jsx37(
         IconButton,
         {
-          icon: /* @__PURE__ */ jsx36(X5, { size: 18 }),
+          icon: /* @__PURE__ */ jsx37(X7, { size: 18 }),
           iconPosition: "center",
           variant: value === false ? "danger" : "secondary",
           title: noLabel,
@@ -4500,6 +4556,7 @@ export {
   ChangePasswordPage,
   Checkbox,
   ChipGroup,
+  ClearableInput,
   DatePicker,
   Empty,
   ForgotPasswordForm,

@@ -1,5 +1,5 @@
 import * as react from 'react';
-import react__default, { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes, HTMLAttributes, ElementType } from 'react';
+import react__default, { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes, Ref, HTMLAttributes, ElementType } from 'react';
 import * as styled_components_dist_types from 'styled-components/dist/types';
 import * as styled_components from 'styled-components';
 import { LucideIcon } from 'lucide-react';
@@ -229,6 +229,14 @@ interface RawTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 
 declare function RawTextarea({ label, wrapperStyle, error, ...rest }: RawTextareaProps): react.JSX.Element;
 declare function Textarea<T extends FieldValues, N extends FieldPath<T>>({ label, control, name, wrapperStyle, placeholder, rows, }: TextareaProps<T, N>): react.JSX.Element;
+
+interface ClearableInputProps extends InputHTMLAttributes<HTMLInputElement> {
+    value: string | number;
+    onClear: () => void;
+    clearable?: boolean;
+    ref?: Ref<HTMLInputElement>;
+}
+declare function ClearableInput({ value, onClear, clearable, ref, style, ...rest }: ClearableInputProps): react.JSX.Element;
 
 type TextMask = 'phone' | 'cpf' | 'cep' | 'date';
 interface BaseFieldProps<T extends FieldValues, N extends FieldPath<T>> {
@@ -758,4 +766,4 @@ interface Props {
 }
 declare function YesNoPrompt({ label, subject, value, onChange, disabled, yesLabel, noLabel }: Props): react.JSX.Element;
 
-export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, ChipGroup, type ChipGroupOption, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, PasswordFields, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, capitalize, fadeDown, fadeIn, fadeUp, fetchProfile, firstNameOf, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, usePasswordForm, useToast };
+export { type AuthBrand, AuthContext, type AuthContextValue, AuthLayout, type AuthLayoutProps, type AuthMotto, AuthProvider, BaseInput, type BaseInputProps, BottomSheet, type BottomSheetProps, Brand, Button, type ButtonProps, Card, ChangePasswordPage, Checkbox, type CheckboxProps, ChipGroup, type ChipGroupOption, ClearableInput, type ClearableInputProps, type CurrencyFieldProps, DatePicker, type DatePickerProps, Empty, ForgotPasswordForm, type ForgotPasswordFormProps, Form, GlobalStyles, type IEmptyProps, IconButton, type IconButtonProps, ImageUpload, type ImageUploadItem, type ImageUploadProps, InfoBox, InputField, LinkButton, type LinkButtonProps, LoginForm, type LoginFormProps, Modal, ModalActions, ModalFooter, ModalTitle, MultiSelect, type MultiSelectOption, type MultiSelectProps, PageHeader, type PageHeaderProps, Pagination, PasswordFields, type PasswordFormValues, ProfilePage, type ProfilePageProps, type ProfileSource, RadioGroup, type RadioGroupOption, type RadioGroupProps, RawSelect, RawTextarea, type RawTextareaProps, ResetPasswordForm, type ResetPasswordFormProps, SearchInput, type SearchInputProps, SegmentedControl, type SegmentedControlOption, type SegmentedControlTone, Select, type SheetOption, Skeleton, StatCard, StatLabel, type StatTone, StatValue, StatsGrid, Switch, type SwitchProps, Tab, TabBadge, TabBar, type TextFieldProps, TextInput, type TextMask, Textarea, type TextareaProps, type Theme, Toast, type ToastActionConfig, Typography, type TypographyProps, type TypographyType, type User, YesNoPrompt, capitalize, fadeDown, fadeIn, fadeUp, fetchProfile, firstNameOf, formatCPF, formatCurrency, isCompletePhone, isSamePhone, isValidCpf, maskCEP, maskCurrencyInput, maskDate, maskPhone, onlyDigits, parseCurrency, parseDateKey, passwordSchema, profilesTableSource, slideUp, text, theme, toDateKey, useAuth, useAuthCtx, useMediaQuery, useModal, usePasswordForm, useToast };

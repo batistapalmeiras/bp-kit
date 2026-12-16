@@ -1,12 +1,13 @@
 // Libs
 import styled, { css } from 'styled-components';
 // Local
+import { FieldIconButton } from '../../Inputs/_shared/FieldIconButton';
 import { SearchInputSize } from '../types';
 
 export const Wrapper = styled.div`
   position: relative;
 
-  svg {
+  > svg {
     position: absolute;
     left: ${({ theme }) => theme.spacing.sm};
     top: 50%;
@@ -30,7 +31,7 @@ const sizeStyles: Record<SearchInputSize, ReturnType<typeof css>> = {
 
 export const Field = styled.input<{ $size?: SearchInputSize }>`
   width: 100%;
-  padding: 0 ${({ theme }) => theme.spacing.base} 0 36px;
+  padding: 0 36px 0 36px;
   border: 1px solid ${({ theme }) => theme.colors.hairline};
   border-radius: ${({ theme }) => theme.rounded.md};
   background: ${({ theme }) => theme.colors.canvas};
@@ -49,4 +50,10 @@ export const Field = styled.input<{ $size?: SearchInputSize }>`
   &:focus {
     border-color: ${({ theme }) => theme.colors.primary};
   }
+`;
+
+export const ClearButton = styled(FieldIconButton)`
+  right: ${({ theme }) => theme.spacing.sm};
+  top: 50%;
+  transform: translateY(-50%);
 `;

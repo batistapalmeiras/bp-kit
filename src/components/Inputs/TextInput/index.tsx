@@ -1,13 +1,15 @@
 // React
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { FieldPath, FieldValues } from 'react-hook-form';
 // Libs
 import { Eye, EyeOff } from 'lucide-react';
 // Components
 import { formatCPF, maskCEP, maskCurrencyInput, maskDate, maskPhone, parseCurrency } from '../../../utils/masks';
 import { ControlledBase, InputField } from '../BaseInput';
+import { ClearableInput } from '../ClearableInput';
+import { InputWrapper } from '../ClearableInput/styles';
+import { FieldIconButton } from '../_shared/FieldIconButton';
 // Local
-import { EyeButton, InputWrapper } from './styles';
 import { CurrencyFieldProps, TextFieldProps, TextMask } from './types';
 
 const MASKS: Record<TextMask, (value: string) => string> = {
@@ -28,40 +30,42 @@ export function TextInput<T extends FieldValues, N extends FieldPath<T>>(props: 
 
   return (
     <ControlledBase label={label} control={control} name={name} wrapperStyle={wrapperStyle}>
-      {(field, error) => (
-        <InputWrapper>
-          <InputField
-            {...rest}
-            type={isPassword ? (showPassword ? 'text' : 'password') : rest.type}
-            placeholder={placeholder}
-            aria-invalid={!!error}
-            style={isPassword ? { paddingRight: 44 } : undefined}
-            value={
-              currency
-                ? maskCurrencyInput(field.value != null && field.value !== '' ? Number(field.value).toFixed(2) : '')
-                : (field.value ?? '')
+      {(field, error) => {
+        const inputProps = {
+          ...rest,
+          placeholder,
+          'aria-invalid': !!error,
+          value: currency
+            ? maskCurrencyInput(field.value != null && field.value !== '' ? Number(field.value).toFixed(2) : '')
+            : (field.value ?? ''),
+          onChange: (e: ChangeEvent<HTMLInputElement>) => {
+            if (currency) {
+              field.onChange(parseCurrency(e.target.value));
+            } else if (mask) {
+              field.onChange(MASKS[mask](e.target.value));
+            } else if (rest.type === 'number') {
+              field.onChange(e.target.valueAsNumber);
+            } else {
+              field.onChange(e.target.value);
             }
-            onChange={(e) => {
-              if (currency) {
-                field.onChange(parseCurrency(e.target.value));
-              } else if (mask) {
-                field.onChange(MASKS[mask](e.target.value));
-              } else if (rest.type === 'number') {
-                field.onChange(e.target.valueAsNumber);
-              } else {
-                field.onChange(e.target.value);
-              }
-            }}
-            onBlur={field.onBlur}
-            ref={field.ref}
-          />
-          {isPassword && (
-            <EyeButton type="button" tabIndex={-1} onClick={() => setShowPassword((v) => !v)}>
+          },
+          onBlur: field.onBlur,
+          ref: field.ref,
+        };
+
+        if (!isPassword) {
+          return <ClearableInput {...inputProps} clearable={!currency} onClear={() => field.onChange('')} />;
+        }
+
+        return (
+          <InputWrapper>
+            <InputField {...inputProps} type={showPassword ? 'text' : 'password'} style={{ paddingRight: 44 }} />
+            <FieldIconButton type="button" tabIndex={-1} onClick={() => setShowPassword((v) => !v)}>
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
-            </EyeButton>
-          )}
-        </InputWrapper>
-      )}
+            </FieldIconButton>
+          </InputWrapper>
+        );
+      }}
     </ControlledBase>
   );
 }
