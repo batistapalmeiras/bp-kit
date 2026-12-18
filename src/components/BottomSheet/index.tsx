@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { Check, X } from 'lucide-react';
 // Local
 import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { useBackdropClose } from '../../hooks/useBackdropClose';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { theme } from '../../styles/theme';
 import { Backdrop, CloseButton, Content, Dialog, Handle, Header, Option, OptionList, Overlay, Sheet, Title } from './styles';
@@ -39,10 +40,11 @@ interface OptionsProps<T extends string> extends CommonProps {
 export type BottomSheetProps<T extends string> = ContentProps | OptionsProps<T>;
 
 function CenteredDialog({ label, onClose, children }: { label?: string; onClose: () => void; children: ReactNode }) {
+  const backdrop = useBackdropClose(onClose);
   useScrollLock();
   return createPortal(
-    <Backdrop onClick={onClose}>
-      <Dialog role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()}>
+    <Backdrop {...backdrop}>
+      <Dialog role="dialog" aria-modal="true" aria-label={label}>
         {children}
       </Dialog>
     </Backdrop>,

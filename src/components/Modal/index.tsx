@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 // Libs
 import { X } from 'lucide-react';
 // Local
+import { useBackdropClose } from '../../hooks/useBackdropClose';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import {
   Box,
@@ -71,6 +72,7 @@ export function Modal({ children, close, variant = 'dialog', fullScreenOnMobile 
   const [scrolled, setScrolled] = useState(false);
   const [header, setHeader] = useState<HTMLDivElement | null>(null);
   const [footer, setFooter] = useState<HTMLDivElement | null>(null);
+  const backdrop = useBackdropClose(close);
   useScrollLock();
 
   useEffect(() => {
@@ -83,7 +85,7 @@ export function Modal({ children, close, variant = 'dialog', fullScreenOnMobile 
   }, [close]);
 
   return (
-    <Overlay $variant={variant} onClick={close}>
+    <Overlay $variant={variant} {...backdrop}>
       <Box
         ref={boxRef}
         $variant={variant}
@@ -91,7 +93,6 @@ export function Modal({ children, close, variant = 'dialog', fullScreenOnMobile 
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
       >
         <ModalHeader ref={setHeader} $scrolled={scrolled} />
         <ModalBody onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}>
