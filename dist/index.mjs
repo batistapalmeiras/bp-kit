@@ -16,6 +16,22 @@ function useMediaQuery(query) {
   return matches;
 }
 
+// src/hooks/useBackdropClose.ts
+import { useRef } from "react";
+function useBackdropClose(close) {
+  const pressedOnBackdrop = useRef(false);
+  return {
+    onMouseDown: (event) => {
+      pressedOnBackdrop.current = event.target === event.currentTarget;
+    },
+    onClick: (event) => {
+      const closing = pressedOnBackdrop.current && event.target === event.currentTarget;
+      pressedOnBackdrop.current = false;
+      if (closing) close();
+    }
+  };
+}
+
 // src/hooks/useScrollLock.ts
 import { useEffect as useEffect2 } from "react";
 var locks = 0;
@@ -358,9 +374,10 @@ var Option = styled.button`
 // src/components/BottomSheet/index.tsx
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 function CenteredDialog({ label, onClose, children }) {
+  const backdrop = useBackdropClose(onClose);
   useScrollLock();
   return createPortal(
-    /* @__PURE__ */ jsx(Backdrop, { onClick: onClose, children: /* @__PURE__ */ jsx(Dialog, { role: "dialog", "aria-modal": "true", "aria-label": label, onClick: (e) => e.stopPropagation(), children }) }),
+    /* @__PURE__ */ jsx(Backdrop, { ...backdrop, children: /* @__PURE__ */ jsx(Dialog, { role: "dialog", "aria-modal": "true", "aria-label": label, children }) }),
     document.body
   );
 }
@@ -1067,7 +1084,7 @@ var Checkbox = forwardRef4(function Checkbox2({ label, ...rest }, ref) {
 });
 
 // src/components/Inputs/DatePicker/index.tsx
-import { useEffect as useEffect4, useRef, useState as useState3 } from "react";
+import { useEffect as useEffect4, useRef as useRef2, useState as useState3 } from "react";
 import { useController } from "react-hook-form";
 import { Calendar } from "lucide-react";
 
@@ -1592,7 +1609,7 @@ function DatePicker({
   const [lastValue, setLastValue] = useState3(valueKey);
   const [focused, setFocused] = useState3(false);
   const [open, setOpen] = useState3(false);
-  const wrapperRef = useRef(null);
+  const wrapperRef = useRef2(null);
   useEffect4(() => {
     if (!open) return;
     const closeOutside = (event) => {
@@ -1667,7 +1684,7 @@ function DatePicker({
 }
 
 // src/components/Inputs/ImageUpload/index.tsx
-import { useRef as useRef2, useState as useState4 } from "react";
+import { useRef as useRef3, useState as useState4 } from "react";
 import { ImagePlus, Plus, X as X3 } from "lucide-react";
 
 // src/components/Inputs/ImageUpload/styles/ImageUpload.ts
@@ -1772,7 +1789,7 @@ function ImageUpload({
   error,
   wrapperStyle
 }) {
-  const inputRef = useRef2(null);
+  const inputRef = useRef3(null);
   const [dragOver, setDragOver] = useState4(false);
   const hasImages = value.length > 0;
   const atLimit = maxFiles !== void 0 && value.length >= maxFiles;
@@ -1849,7 +1866,7 @@ function ImageUpload({
 }
 
 // src/components/Inputs/MultiSelect/index.tsx
-import { useEffect as useEffect5, useRef as useRef3, useState as useState5 } from "react";
+import { useEffect as useEffect5, useRef as useRef4, useState as useState5 } from "react";
 import { ChevronDown } from "lucide-react";
 
 // src/components/Inputs/Select/options.ts
@@ -2052,8 +2069,8 @@ function MultiSelect({
   const [query, setQuery] = useState5("");
   const [open, setOpen] = useState5(false);
   const [pinned, setPinned] = useState5([]);
-  const wrapRef = useRef3(null);
-  const dropdownRef = useRef3(null);
+  const wrapRef = useRef4(null);
+  const dropdownRef = useRef4(null);
   useEffect5(() => {
     var _a, _b;
     if (open) (_b = (_a = dropdownRef.current) == null ? void 0 : _a.scrollIntoView) == null ? void 0 : _b.call(_a, { block: "nearest", behavior: "smooth" });
@@ -2570,7 +2587,7 @@ function Textarea({
 }
 
 // src/components/Inputs/ClearableInput/index.tsx
-import { useRef as useRef4 } from "react";
+import { useRef as useRef5 } from "react";
 import { X as X4 } from "lucide-react";
 
 // src/components/Inputs/_shared/FieldIconButton.ts
@@ -2603,7 +2620,7 @@ var InputWrapper = styled24.div`
 import { jsx as jsx19, jsxs as jsxs16 } from "react/jsx-runtime";
 var hasValue = (value) => value !== "" && !(typeof value === "number" && Number.isNaN(value));
 function ClearableInput({ value, onClear, clearable = true, ref, style, ...rest }) {
-  const inputRef = useRef4(null);
+  const inputRef = useRef5(null);
   const canClear = clearable && !rest.disabled && !rest.readOnly;
   const setRef = (element) => {
     inputRef.current = element;
@@ -2675,7 +2692,7 @@ function TextInput(props) {
 }
 
 // src/components/Modal/index.tsx
-import { createContext, useContext, useEffect as useEffect6, useRef as useRef5, useState as useState8 } from "react";
+import { createContext, useContext, useEffect as useEffect6, useRef as useRef6, useState as useState8 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 import { X as X5 } from "lucide-react";
 
@@ -2845,10 +2862,11 @@ function ModalFooter({ children }) {
   return footer ? createPortal2(row, footer) : row;
 }
 function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false }) {
-  const boxRef = useRef5(null);
+  const boxRef = useRef6(null);
   const [scrolled, setScrolled] = useState8(false);
   const [header, setHeader] = useState8(null);
   const [footer, setFooter] = useState8(null);
+  const backdrop = useBackdropClose(close);
   useScrollLock();
   useEffect6(() => {
     var _a, _b;
@@ -2859,7 +2877,7 @@ function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [close]);
-  return /* @__PURE__ */ jsx21(Overlay2, { $variant: variant, onClick: close, children: /* @__PURE__ */ jsxs18(
+  return /* @__PURE__ */ jsx21(Overlay2, { $variant: variant, ...backdrop, children: /* @__PURE__ */ jsxs18(
     Box3,
     {
       ref: boxRef,
@@ -2868,7 +2886,6 @@ function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false
       role: "dialog",
       "aria-modal": "true",
       tabIndex: -1,
-      onClick: (e) => e.stopPropagation(),
       children: [
         /* @__PURE__ */ jsx21(ModalHeader, { ref: setHeader, $scrolled: scrolled }),
         /* @__PURE__ */ jsx21(ModalBody, { onScroll: (e) => setScrolled(e.currentTarget.scrollTop > 0), children: /* @__PURE__ */ jsx21(ModalSlotsContext.Provider, { value: { header, footer }, children }) }),
@@ -3088,7 +3105,7 @@ function PageHeader({ title, subtitle, icon, back, action, actionAlign = "center
 }
 
 // src/components/SearchInput/index.tsx
-import { useRef as useRef6 } from "react";
+import { useRef as useRef7 } from "react";
 import { Search, X as X6 } from "lucide-react";
 
 // src/components/SearchInput/styles/SearchInput.ts
@@ -3144,7 +3161,7 @@ var ClearButton = styled28(FieldIconButton)`
 // src/components/SearchInput/index.tsx
 import { jsx as jsx24, jsxs as jsxs21 } from "react/jsx-runtime";
 function SearchInput2({ value, onChange, placeholder, size = "md", autoFocus }) {
-  const inputRef = useRef6(null);
+  const inputRef = useRef7(null);
   return /* @__PURE__ */ jsxs21(Wrapper8, { children: [
     /* @__PURE__ */ jsx24(Search, { size: 16 }),
     /* @__PURE__ */ jsx24(
@@ -3444,12 +3461,12 @@ var ToastAction = styled34.button`
 `;
 
 // src/components/Toast/hooks/useToast.tsx
-import { useCallback, useRef as useRef7, useState as useState9 } from "react";
+import { useCallback, useRef as useRef8, useState as useState9 } from "react";
 import { jsx as jsx27 } from "react/jsx-runtime";
 var ACTION_DURATION = 6e3;
 function useToast(duration = 2500) {
   const [state, setState] = useState9(null);
-  const timerRef = useRef7(null);
+  const timerRef = useRef8(null);
   const hide = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setState((s) => s ? { ...s, leaving: true } : null);
@@ -3768,11 +3785,11 @@ import { useForm } from "react-hook-form";
 import { useNavigate as useNavigate3 } from "react-router-dom";
 
 // src/pages/LoginForm/hooks/useLogin.ts
-import { useEffect as useEffect8, useRef as useRef9, useState as useState11 } from "react";
+import { useEffect as useEffect8, useRef as useRef10, useState as useState11 } from "react";
 import { useNavigate as useNavigate2 } from "react-router-dom";
 
 // src/hooks/useAuth.ts
-import { useCallback as useCallback2, useContext as useContext2, useEffect as useEffect7, useMemo as useMemo2, useRef as useRef8, useState as useState10 } from "react";
+import { useCallback as useCallback2, useContext as useContext2, useEffect as useEffect7, useMemo as useMemo2, useRef as useRef9, useState as useState10 } from "react";
 
 // src/contexts/AuthContext.tsx
 import { createContext as createContext2 } from "react";
@@ -3818,7 +3835,7 @@ function useAuth(client, source = profilesTableSource) {
   const [loading, setLoading] = useState10(true);
   const [error, setError] = useState10(null);
   const [sessionUser, setSessionUser] = useState10(void 0);
-  const signingOut = useRef8(false);
+  const signingOut = useRef9(false);
   useEffect7(() => {
     const { data: listener } = client.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT" && !signingOut.current) setError("Sua sess\xE3o expirou. Entre novamente.");
@@ -3939,7 +3956,7 @@ function useLogin(resolveRoute) {
   const [submitting, setSubmitting] = useState11(false);
   const { login, user } = useAuthCtx();
   const navigate = useNavigate2();
-  const pending = useRef9(null);
+  const pending = useRef10(null);
   useEffect8(() => {
     if (!user) return;
     if (pending.current) {

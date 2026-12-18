@@ -117,7 +117,7 @@ __export(src_exports, {
 module.exports = __toCommonJS(src_exports);
 
 // src/components/BottomSheet/index.tsx
-var import_react3 = require("react");
+var import_react4 = require("react");
 var import_react_dom = require("react-dom");
 var import_lucide_react = require("lucide-react");
 
@@ -134,8 +134,24 @@ function useMediaQuery(query) {
   return matches;
 }
 
-// src/hooks/useScrollLock.ts
+// src/hooks/useBackdropClose.ts
 var import_react2 = require("react");
+function useBackdropClose(close) {
+  const pressedOnBackdrop = (0, import_react2.useRef)(false);
+  return {
+    onMouseDown: (event) => {
+      pressedOnBackdrop.current = event.target === event.currentTarget;
+    },
+    onClick: (event) => {
+      const closing = pressedOnBackdrop.current && event.target === event.currentTarget;
+      pressedOnBackdrop.current = false;
+      if (closing) close();
+    }
+  };
+}
+
+// src/hooks/useScrollLock.ts
+var import_react3 = require("react");
 var locks = 0;
 var previous = { overflow: "", paddingRight: "" };
 function lock() {
@@ -156,7 +172,7 @@ function unlock() {
   }
 }
 function useScrollLock() {
-  (0, import_react2.useEffect)(() => {
+  (0, import_react3.useEffect)(() => {
     lock();
     return unlock;
   }, []);
@@ -476,9 +492,10 @@ var Option = import_styled_components2.default.button`
 // src/components/BottomSheet/index.tsx
 var import_jsx_runtime = require("react/jsx-runtime");
 function CenteredDialog({ label, onClose, children }) {
+  const backdrop = useBackdropClose(onClose);
   useScrollLock();
   return (0, import_react_dom.createPortal)(
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Backdrop, { onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, { role: "dialog", "aria-modal": "true", "aria-label": label, onClick: (e) => e.stopPropagation(), children }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Backdrop, { ...backdrop, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Dialog, { role: "dialog", "aria-modal": "true", "aria-label": label, children }) }),
     document.body
   );
 }
@@ -498,7 +515,7 @@ function SheetPanel({ half, onClose, children }) {
 function BottomSheet(props) {
   const { title, onClose, height = "content" } = props;
   const asSheet = useMediaQuery(theme.media.mobile);
-  (0, import_react3.useEffect)(() => {
+  (0, import_react4.useEffect)(() => {
     const onKeyDown = (e) => {
       if (e.key === "Escape") onClose();
     };
@@ -600,7 +617,7 @@ var Card = import_styled_components4.default.div`
 `;
 
 // src/components/Button/index.tsx
-var import_react4 = require("react");
+var import_react5 = require("react");
 
 // src/text/actions.ts
 var actions = {
@@ -727,7 +744,7 @@ var StyledButton = import_styled_components6.default.button`
 
 // src/components/Button/index.tsx
 var import_jsx_runtime3 = require("react/jsx-runtime");
-var Button = (0, import_react4.forwardRef)(function Button2({
+var Button = (0, import_react5.forwardRef)(function Button2({
   variant = "primary",
   size = "md",
   fullWidth = false,
@@ -825,7 +842,7 @@ var Form = import_styled_components9.default.form`
 `;
 
 // src/components/IconButton/index.tsx
-var import_react5 = require("react");
+var import_react6 = require("react");
 
 // src/components/IconButton/styles/IconButton.ts
 var import_styled_components10 = __toESM(require("styled-components"));
@@ -850,7 +867,7 @@ var StyledButton2 = import_styled_components10.default.button`
 
 // src/components/IconButton/index.tsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
-var IconButton = (0, import_react5.forwardRef)(function IconButton2({ icon, iconPosition = "left", variant = "primary", size = "md", fullWidth = false, type = "button", children, ...rest }, ref) {
+var IconButton = (0, import_react6.forwardRef)(function IconButton2({ icon, iconPosition = "left", variant = "primary", size = "md", fullWidth = false, type = "button", children, ...rest }, ref) {
   const iconEl = /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(IconWrap, { $size: size, children: icon });
   const iconOnly = iconPosition === "center";
   return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StyledButton2, { ref, type, $variant: variant, $size: size, $fullWidth: fullWidth, $iconOnly: iconOnly, ...rest, children: iconOnly ? iconEl : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
@@ -925,7 +942,7 @@ function InfoBox({ variant = "info", icon, title, children, style }) {
 }
 
 // src/components/LinkButton/index.tsx
-var import_react6 = require("react");
+var import_react7 = require("react");
 
 // src/components/LinkButton/styles/LinkButton.ts
 var import_styled_components12 = __toESM(require("styled-components"));
@@ -957,7 +974,7 @@ var StyledLinkButton = import_styled_components12.default.button`
 
 // src/components/LinkButton/index.tsx
 var import_jsx_runtime8 = require("react/jsx-runtime");
-var LinkButton = (0, import_react6.forwardRef)(function LinkButton2({ icon, type = "button", children, ...rest }, ref) {
+var LinkButton = (0, import_react7.forwardRef)(function LinkButton2({ icon, type = "button", children, ...rest }, ref) {
   return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(StyledLinkButton, { ref, type, ...rest, children: [
     icon,
     children
@@ -1076,7 +1093,7 @@ function ControlledBase({
 }
 
 // src/components/Inputs/Checkbox/index.tsx
-var import_react7 = require("react");
+var import_react8 = require("react");
 var import_lucide_react3 = require("lucide-react");
 
 // src/components/Inputs/Checkbox/styles/Checkbox.ts
@@ -1176,7 +1193,7 @@ var Wrapper3 = import_styled_components16.default.label`
 
 // src/components/Inputs/Checkbox/index.tsx
 var import_jsx_runtime10 = require("react/jsx-runtime");
-var Checkbox = (0, import_react7.forwardRef)(function Checkbox2({ label, ...rest }, ref) {
+var Checkbox = (0, import_react8.forwardRef)(function Checkbox2({ label, ...rest }, ref) {
   return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Wrapper3, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(HiddenInput, { ref, type: "checkbox", ...rest }),
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Box2, { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_lucide_react3.Check, {}) }),
@@ -1185,7 +1202,7 @@ var Checkbox = (0, import_react7.forwardRef)(function Checkbox2({ label, ...rest
 });
 
 // src/components/Inputs/DatePicker/index.tsx
-var import_react9 = require("react");
+var import_react10 = require("react");
 var import_react_hook_form2 = require("react-hook-form");
 var import_lucide_react5 = require("lucide-react");
 
@@ -1308,7 +1325,7 @@ function maskDate(value) {
 }
 
 // src/components/Inputs/DatePicker/CalendarPanel.tsx
-var import_react8 = require("react");
+var import_react9 = require("react");
 var import_lucide_react4 = require("lucide-react");
 
 // src/components/Inputs/_shared/ChoiceGrid.ts
@@ -1550,10 +1567,10 @@ function firstAvailableDate(isDateDisabled) {
   return start;
 }
 function CalendarPanel({ label, selected, isDateDisabled, onSelect, onClose }) {
-  const [view, setView] = (0, import_react8.useState)("days");
-  const [scrolled, setScrolled] = (0, import_react8.useState)(false);
-  const [viewDate, setViewDate] = (0, import_react8.useState)(() => selected != null ? selected : firstAvailableDate(isDateDisabled));
-  const [pageStart, setPageStart] = (0, import_react8.useState)(() => firstYearOfPage(viewDate.getFullYear()));
+  const [view, setView] = (0, import_react9.useState)("days");
+  const [scrolled, setScrolled] = (0, import_react9.useState)(false);
+  const [viewDate, setViewDate] = (0, import_react9.useState)(() => selected != null ? selected : firstAvailableDate(isDateDisabled));
+  const [pageStart, setPageStart] = (0, import_react9.useState)(() => firstYearOfPage(viewDate.getFullYear()));
   const fullScreen = useMediaQuery(theme.media.mobile);
   const viewYear = viewDate.getFullYear();
   const viewMonth = viewDate.getMonth();
@@ -1706,12 +1723,12 @@ function DatePicker({
   var _a;
   const { field, fieldState } = (0, import_react_hook_form2.useController)({ control, name });
   const valueKey = field.value || "";
-  const [text2, setText] = (0, import_react9.useState)(() => formatTypedDate(valueKey));
-  const [lastValue, setLastValue] = (0, import_react9.useState)(valueKey);
-  const [focused, setFocused] = (0, import_react9.useState)(false);
-  const [open, setOpen] = (0, import_react9.useState)(false);
-  const wrapperRef = (0, import_react9.useRef)(null);
-  (0, import_react9.useEffect)(() => {
+  const [text2, setText] = (0, import_react10.useState)(() => formatTypedDate(valueKey));
+  const [lastValue, setLastValue] = (0, import_react10.useState)(valueKey);
+  const [focused, setFocused] = (0, import_react10.useState)(false);
+  const [open, setOpen] = (0, import_react10.useState)(false);
+  const wrapperRef = (0, import_react10.useRef)(null);
+  (0, import_react10.useEffect)(() => {
     if (!open) return;
     const closeOutside = (event) => {
       var _a2;
@@ -1785,7 +1802,7 @@ function DatePicker({
 }
 
 // src/components/Inputs/ImageUpload/index.tsx
-var import_react10 = require("react");
+var import_react11 = require("react");
 var import_lucide_react6 = require("lucide-react");
 
 // src/components/Inputs/ImageUpload/styles/ImageUpload.ts
@@ -1890,8 +1907,8 @@ function ImageUpload({
   error,
   wrapperStyle
 }) {
-  const inputRef = (0, import_react10.useRef)(null);
-  const [dragOver, setDragOver] = (0, import_react10.useState)(false);
+  const inputRef = (0, import_react11.useRef)(null);
+  const [dragOver, setDragOver] = (0, import_react11.useState)(false);
   const hasImages = value.length > 0;
   const atLimit = maxFiles !== void 0 && value.length >= maxFiles;
   const openPicker = () => {
@@ -1967,17 +1984,17 @@ function ImageUpload({
 }
 
 // src/components/Inputs/MultiSelect/index.tsx
-var import_react12 = require("react");
+var import_react13 = require("react");
 var import_lucide_react7 = require("lucide-react");
 
 // src/components/Inputs/Select/options.ts
-var import_react11 = require("react");
-var textOf = (node) => import_react11.Children.toArray(node).map((child) => typeof child === "string" || typeof child === "number" ? String(child) : "").join("");
+var import_react12 = require("react");
+var textOf = (node) => import_react12.Children.toArray(node).map((child) => typeof child === "string" || typeof child === "number" ? String(child) : "").join("");
 function optionsFromChildren(children) {
-  return import_react11.Children.toArray(children).flatMap((child) => {
+  return import_react12.Children.toArray(children).flatMap((child) => {
     var _a;
-    if (!(0, import_react11.isValidElement)(child)) return [];
-    if (child.type === import_react11.Fragment) return optionsFromChildren(child.props.children);
+    if (!(0, import_react12.isValidElement)(child)) return [];
+    if (child.type === import_react12.Fragment) return optionsFromChildren(child.props.children);
     if (child.type !== "option") return [];
     return [{ value: String((_a = child.props.value) != null ? _a : ""), label: textOf(child.props.children) }];
   });
@@ -2167,16 +2184,16 @@ function MultiSelect({
   error,
   searchable: searchable2 = true
 }) {
-  const [query, setQuery] = (0, import_react12.useState)("");
-  const [open, setOpen] = (0, import_react12.useState)(false);
-  const [pinned, setPinned] = (0, import_react12.useState)([]);
-  const wrapRef = (0, import_react12.useRef)(null);
-  const dropdownRef = (0, import_react12.useRef)(null);
-  (0, import_react12.useEffect)(() => {
+  const [query, setQuery] = (0, import_react13.useState)("");
+  const [open, setOpen] = (0, import_react13.useState)(false);
+  const [pinned, setPinned] = (0, import_react13.useState)([]);
+  const wrapRef = (0, import_react13.useRef)(null);
+  const dropdownRef = (0, import_react13.useRef)(null);
+  (0, import_react13.useEffect)(() => {
     var _a, _b;
     if (open) (_b = (_a = dropdownRef.current) == null ? void 0 : _a.scrollIntoView) == null ? void 0 : _b.call(_a, { block: "nearest", behavior: "smooth" });
   }, [open]);
-  (0, import_react12.useEffect)(() => {
+  (0, import_react13.useEffect)(() => {
     if (!open) return;
     const onClickOutside = (e) => {
       var _a;
@@ -2373,7 +2390,7 @@ function RadioGroup({ name, options, value, onChange, label, disabled, error }) 
 var import_react_hook_form3 = require("react-hook-form");
 
 // src/components/Inputs/Select/SearchableField.tsx
-var import_react13 = require("react");
+var import_react14 = require("react");
 
 // src/components/Inputs/Select/styles/Select.ts
 var import_styled_components24 = __toESM(require("styled-components"));
@@ -2439,13 +2456,13 @@ var SearchOption = (0, import_styled_components24.default)(DropdownOption)`
 var import_jsx_runtime16 = require("react/jsx-runtime");
 function SearchableField({ options, value, onChange, onBlur, inputRef, invalid, label }) {
   var _a, _b, _c, _d;
-  const listId = (0, import_react13.useId)();
-  const [open, setOpen] = (0, import_react13.useState)(false);
-  const [query, setQuery] = (0, import_react13.useState)("");
-  const [highlight, setHighlight] = (0, import_react13.useState)(0);
+  const listId = (0, import_react14.useId)();
+  const [open, setOpen] = (0, import_react14.useState)(false);
+  const [query, setQuery] = (0, import_react14.useState)("");
+  const [highlight, setHighlight] = (0, import_react14.useState)(0);
   const placeholder = (_b = (_a = options.find((option) => option.value === "")) == null ? void 0 : _a.label) != null ? _b : "Buscar\u2026";
-  const choices = (0, import_react13.useMemo)(() => options.filter((option) => option.value !== ""), [options]);
-  const visible = (0, import_react13.useMemo)(() => filterOptions(choices, query), [choices, query]);
+  const choices = (0, import_react14.useMemo)(() => options.filter((option) => option.value !== ""), [options]);
+  const visible = (0, import_react14.useMemo)(() => filterOptions(choices, query), [choices, query]);
   const selectedLabel = (_d = (_c = choices.find((option) => option.value === value)) == null ? void 0 : _c.label) != null ? _d : "";
   const close = () => {
     setOpen(false);
@@ -2566,7 +2583,7 @@ function Select({
 }
 
 // src/components/Inputs/Switch/index.tsx
-var import_react14 = require("react");
+var import_react15 = require("react");
 
 // src/components/Inputs/Switch/styles/Switch.ts
 var import_styled_components25 = __toESM(require("styled-components"));
@@ -2632,7 +2649,7 @@ var Wrapper5 = import_styled_components25.default.label`
 
 // src/components/Inputs/Switch/index.tsx
 var import_jsx_runtime18 = require("react/jsx-runtime");
-var Switch = (0, import_react14.forwardRef)(function Switch2({ label, ...rest }, ref) {
+var Switch = (0, import_react15.forwardRef)(function Switch2({ label, ...rest }, ref) {
   return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(Wrapper5, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(HiddenInput3, { ref, type: "checkbox", ...rest }),
     /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Track, {}),
@@ -2688,7 +2705,7 @@ function Textarea({
 }
 
 // src/components/Inputs/ClearableInput/index.tsx
-var import_react15 = require("react");
+var import_react16 = require("react");
 var import_lucide_react8 = require("lucide-react");
 
 // src/components/Inputs/_shared/FieldIconButton.ts
@@ -2721,7 +2738,7 @@ var InputWrapper = import_styled_components28.default.div`
 var import_jsx_runtime20 = require("react/jsx-runtime");
 var hasValue = (value) => value !== "" && !(typeof value === "number" && Number.isNaN(value));
 function ClearableInput({ value, onClear, clearable = true, ref, style, ...rest }) {
-  const inputRef = (0, import_react15.useRef)(null);
+  const inputRef = (0, import_react16.useRef)(null);
   const canClear = clearable && !rest.disabled && !rest.readOnly;
   const setRef = (element) => {
     inputRef.current = element;
@@ -2748,7 +2765,7 @@ function ClearableInput({ value, onClear, clearable = true, ref, style, ...rest 
 }
 
 // src/components/Inputs/TextInput/index.tsx
-var import_react16 = require("react");
+var import_react17 = require("react");
 var import_lucide_react9 = require("lucide-react");
 var import_jsx_runtime21 = require("react/jsx-runtime");
 var MASKS = {
@@ -2760,7 +2777,7 @@ var MASKS = {
 function TextInput(props) {
   const { label, control, name, wrapperStyle, placeholder, currency, mask, ...rest } = props;
   const isPassword = rest.type === "password";
-  const [showPassword, setShowPassword] = (0, import_react16.useState)(false);
+  const [showPassword, setShowPassword] = (0, import_react17.useState)(false);
   return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(ControlledBase, { label, control, name, wrapperStyle, children: (field, error) => {
     var _a;
     const inputProps = {
@@ -2793,7 +2810,7 @@ function TextInput(props) {
 }
 
 // src/components/Modal/index.tsx
-var import_react17 = require("react");
+var import_react18 = require("react");
 var import_react_dom2 = require("react-dom");
 var import_lucide_react10 = require("lucide-react");
 
@@ -2948,9 +2965,9 @@ var ModalActions = import_styled_components29.default.div`
 
 // src/components/Modal/index.tsx
 var import_jsx_runtime22 = require("react/jsx-runtime");
-var ModalSlotsContext = (0, import_react17.createContext)({ header: null, footer: null });
+var ModalSlotsContext = (0, import_react18.createContext)({ header: null, footer: null });
 function ModalTitle({ children, onClose }) {
-  const { header } = (0, import_react17.useContext)(ModalSlotsContext);
+  const { header } = (0, import_react18.useContext)(ModalSlotsContext);
   const row = /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(TitleRow, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(TitleText, { children }),
     onClose && /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(CloseButton2, { type: "button", onClick: onClose, "aria-label": "Fechar", children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_lucide_react10.X, { size: 18 }) })
@@ -2958,17 +2975,18 @@ function ModalTitle({ children, onClose }) {
   return header ? (0, import_react_dom2.createPortal)(row, header) : row;
 }
 function ModalFooter({ children }) {
-  const { footer } = (0, import_react17.useContext)(ModalSlotsContext);
+  const { footer } = (0, import_react18.useContext)(ModalSlotsContext);
   const row = /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ModalFooterRow, { children });
   return footer ? (0, import_react_dom2.createPortal)(row, footer) : row;
 }
 function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false }) {
-  const boxRef = (0, import_react17.useRef)(null);
-  const [scrolled, setScrolled] = (0, import_react17.useState)(false);
-  const [header, setHeader] = (0, import_react17.useState)(null);
-  const [footer, setFooter] = (0, import_react17.useState)(null);
+  const boxRef = (0, import_react18.useRef)(null);
+  const [scrolled, setScrolled] = (0, import_react18.useState)(false);
+  const [header, setHeader] = (0, import_react18.useState)(null);
+  const [footer, setFooter] = (0, import_react18.useState)(null);
+  const backdrop = useBackdropClose(close);
   useScrollLock();
-  (0, import_react17.useEffect)(() => {
+  (0, import_react18.useEffect)(() => {
     var _a, _b;
     if (!((_a = boxRef.current) == null ? void 0 : _a.contains(document.activeElement))) (_b = boxRef.current) == null ? void 0 : _b.focus();
     const onKeyDown = (e) => {
@@ -2977,7 +2995,7 @@ function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [close]);
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Overlay2, { $variant: variant, onClick: close, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Overlay2, { $variant: variant, ...backdrop, children: /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(
     Box3,
     {
       ref: boxRef,
@@ -2986,7 +3004,6 @@ function Modal({ children, close, variant = "dialog", fullScreenOnMobile = false
       role: "dialog",
       "aria-modal": "true",
       tabIndex: -1,
-      onClick: (e) => e.stopPropagation(),
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ModalHeader, { ref: setHeader, $scrolled: scrolled }),
         /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ModalBody, { onScroll: (e) => setScrolled(e.currentTarget.scrollTop > 0), children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(ModalSlotsContext.Provider, { value: { header, footer }, children }) }),
@@ -3206,7 +3223,7 @@ function PageHeader({ title, subtitle, icon, back, action, actionAlign = "center
 }
 
 // src/components/SearchInput/index.tsx
-var import_react18 = require("react");
+var import_react19 = require("react");
 var import_lucide_react13 = require("lucide-react");
 
 // src/components/SearchInput/styles/SearchInput.ts
@@ -3262,7 +3279,7 @@ var ClearButton = (0, import_styled_components32.default)(FieldIconButton)`
 // src/components/SearchInput/index.tsx
 var import_jsx_runtime25 = require("react/jsx-runtime");
 function SearchInput2({ value, onChange, placeholder, size = "md", autoFocus }) {
-  const inputRef = (0, import_react18.useRef)(null);
+  const inputRef = (0, import_react19.useRef)(null);
   return /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)(Wrapper8, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(import_lucide_react13.Search, { size: 16 }),
     /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
@@ -3562,18 +3579,18 @@ var ToastAction = import_styled_components38.default.button`
 `;
 
 // src/components/Toast/hooks/useToast.tsx
-var import_react19 = require("react");
+var import_react20 = require("react");
 var import_jsx_runtime28 = require("react/jsx-runtime");
 var ACTION_DURATION = 6e3;
 function useToast(duration = 2500) {
-  const [state, setState] = (0, import_react19.useState)(null);
-  const timerRef = (0, import_react19.useRef)(null);
-  const hide = (0, import_react19.useCallback)(() => {
+  const [state, setState] = (0, import_react20.useState)(null);
+  const timerRef = (0, import_react20.useRef)(null);
+  const hide = (0, import_react20.useCallback)(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setState((s) => s ? { ...s, leaving: true } : null);
     timerRef.current = setTimeout(() => setState(null), 300);
   }, []);
-  const show = (0, import_react19.useCallback)(
+  const show = (0, import_react20.useCallback)(
     (message, action) => {
       if (timerRef.current) clearTimeout(timerRef.current);
       setState({ message, leaving: false, action });
@@ -3880,22 +3897,22 @@ function AuthLayout({ brand, children }) {
 }
 
 // src/pages/LoginForm/index.tsx
-var import_react23 = require("react");
+var import_react24 = require("react");
 var import_zod2 = require("@hookform/resolvers/zod");
 var import_react_hook_form5 = require("react-hook-form");
 var import_react_router_dom5 = require("react-router-dom");
 
 // src/pages/LoginForm/hooks/useLogin.ts
-var import_react22 = require("react");
+var import_react23 = require("react");
 var import_react_router_dom4 = require("react-router-dom");
 
 // src/hooks/useAuth.ts
-var import_react21 = require("react");
+var import_react22 = require("react");
 
 // src/contexts/AuthContext.tsx
-var import_react20 = require("react");
+var import_react21 = require("react");
 var import_jsx_runtime31 = require("react/jsx-runtime");
-var AuthContext = (0, import_react20.createContext)(null);
+var AuthContext = (0, import_react21.createContext)(null);
 function AuthProvider({ client, profileSource, children }) {
   const authValue = useAuth(client, profileSource);
   return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(AuthContext.Provider, { value: authValue, children });
@@ -3931,13 +3948,13 @@ async function updateProfileIdentity(client, name, email, currentEmail) {
 }
 var profilesTableSource = { load: fetchProfile, updateIdentity: updateProfileIdentity };
 function useAuth(client, source = profilesTableSource) {
-  const [user, setUser] = (0, import_react21.useState)(null);
-  const [userEmail, setUserEmail] = (0, import_react21.useState)("");
-  const [loading, setLoading] = (0, import_react21.useState)(true);
-  const [error, setError] = (0, import_react21.useState)(null);
-  const [sessionUser, setSessionUser] = (0, import_react21.useState)(void 0);
-  const signingOut = (0, import_react21.useRef)(false);
-  (0, import_react21.useEffect)(() => {
+  const [user, setUser] = (0, import_react22.useState)(null);
+  const [userEmail, setUserEmail] = (0, import_react22.useState)("");
+  const [loading, setLoading] = (0, import_react22.useState)(true);
+  const [error, setError] = (0, import_react22.useState)(null);
+  const [sessionUser, setSessionUser] = (0, import_react22.useState)(void 0);
+  const signingOut = (0, import_react22.useRef)(false);
+  (0, import_react22.useEffect)(() => {
     const { data: listener } = client.auth.onAuthStateChange((event, session) => {
       if (event === "SIGNED_OUT" && !signingOut.current) setError("Sua sess\xE3o expirou. Entre novamente.");
       signingOut.current = false;
@@ -3952,7 +3969,7 @@ function useAuth(client, source = profilesTableSource) {
       listener == null ? void 0 : listener.subscription.unsubscribe();
     };
   }, [client]);
-  (0, import_react21.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     if (sessionUser === void 0) return;
     if (!sessionUser) {
       setUser(null);
@@ -3978,7 +3995,7 @@ function useAuth(client, source = profilesTableSource) {
       cancelled = true;
     };
   }, [client, source, sessionUser]);
-  const login = (0, import_react21.useCallback)(async (email, password) => {
+  const login = (0, import_react22.useCallback)(async (email, password) => {
     setError(null);
     const { error: signInError } = await client.auth.signInWithPassword({ email, password });
     if (signInError) {
@@ -3988,13 +4005,13 @@ function useAuth(client, source = profilesTableSource) {
     }
     return null;
   }, [client]);
-  const logout = (0, import_react21.useCallback)(async () => {
+  const logout = (0, import_react22.useCallback)(async () => {
     signingOut.current = true;
     await client.auth.signOut();
     setUser(null);
     setUserEmail("");
   }, [client]);
-  const updateProfile = (0, import_react21.useCallback)(
+  const updateProfile = (0, import_react22.useCallback)(
     async (name, email) => {
       const err = await source.updateIdentity(client, name.trim(), email, userEmail);
       if (err) return err;
@@ -4003,7 +4020,7 @@ function useAuth(client, source = profilesTableSource) {
     },
     [client, source, userEmail]
   );
-  const updatePassword = (0, import_react21.useCallback)(async (newPassword) => {
+  const updatePassword = (0, import_react22.useCallback)(async (newPassword) => {
     const { error: passwordError } = await client.auth.updateUser({ password: newPassword });
     if (passwordError) {
       if ("code" in passwordError && passwordError.code === "same_password") {
@@ -4013,18 +4030,18 @@ function useAuth(client, source = profilesTableSource) {
     }
     return null;
   }, [client]);
-  const requestPasswordReset = (0, import_react21.useCallback)(async (email, redirectTo) => {
+  const requestPasswordReset = (0, import_react22.useCallback)(async (email, redirectTo) => {
     const { error: resetError } = await client.auth.resetPasswordForEmail(email, { redirectTo });
     if (resetError) return "Erro ao enviar o link de recupera\xE7\xE3o.";
     return null;
   }, [client]);
-  return (0, import_react21.useMemo)(
+  return (0, import_react22.useMemo)(
     () => ({ user, userEmail, loading, error, login, logout, updateProfile, updatePassword, requestPasswordReset }),
     [user, userEmail, loading, error, login, logout, updateProfile, updatePassword, requestPasswordReset]
   );
 }
 function useAuthCtx() {
-  const ctx = (0, import_react21.useContext)(AuthContext);
+  const ctx = (0, import_react22.useContext)(AuthContext);
   if (!ctx) throw new Error("useAuth must be used inside AuthProvider");
   return ctx;
 }
@@ -4053,12 +4070,12 @@ function saveRememberedLogin(login) {
 
 // src/pages/LoginForm/hooks/useLogin.ts
 function useLogin(resolveRoute) {
-  const [error, setError] = (0, import_react22.useState)("");
-  const [submitting, setSubmitting] = (0, import_react22.useState)(false);
+  const [error, setError] = (0, import_react23.useState)("");
+  const [submitting, setSubmitting] = (0, import_react23.useState)(false);
   const { login, user } = useAuthCtx();
   const navigate = (0, import_react_router_dom4.useNavigate)();
-  const pending = (0, import_react22.useRef)(null);
-  (0, import_react22.useEffect)(() => {
+  const pending = (0, import_react23.useRef)(null);
+  (0, import_react23.useEffect)(() => {
     if (!user) return;
     if (pending.current) {
       const { email, remember } = pending.current;
@@ -4094,9 +4111,9 @@ function LoginForm({ resolveRoute, forgotPasswordPath, footerSlot }) {
   var _a;
   const { error, submitting, handleLogin } = useLogin(resolveRoute);
   const navigate = (0, import_react_router_dom5.useNavigate)();
-  const [remembered, setRemembered] = (0, import_react23.useState)(loadRememberedLogin);
-  const [step, setStep] = (0, import_react23.useState)(remembered ? "confirm" : "email");
-  const [remember, setRemember] = (0, import_react23.useState)(true);
+  const [remembered, setRemembered] = (0, import_react24.useState)(loadRememberedLogin);
+  const [step, setStep] = (0, import_react24.useState)(remembered ? "confirm" : "email");
+  const [remember, setRemember] = (0, import_react24.useState)(true);
   const { control, handleSubmit, trigger, getValues, setValue } = (0, import_react_hook_form5.useForm)({
     resolver: (0, import_zod2.zodResolver)(loginSchema),
     defaultValues: { email: (_a = remembered == null ? void 0 : remembered.email) != null ? _a : "", password: "" }
@@ -4405,11 +4422,11 @@ var import_react_router_dom7 = require("react-router-dom");
 var import_lucide_react16 = require("lucide-react");
 
 // src/pages/ForgotPasswordForm/hooks/useForgotPassword.ts
-var import_react24 = require("react");
+var import_react25 = require("react");
 function useForgotPassword(resetPasswordPath) {
-  const [submitting, setSubmitting] = (0, import_react24.useState)(false);
-  const [sent, setSent] = (0, import_react24.useState)(false);
-  const [error, setError] = (0, import_react24.useState)("");
+  const [submitting, setSubmitting] = (0, import_react25.useState)(false);
+  const [sent, setSent] = (0, import_react25.useState)(false);
+  const [error, setError] = (0, import_react25.useState)("");
   const { requestPasswordReset } = useAuthCtx();
   const handleSubmit = async (data) => {
     setSubmitting(true);
@@ -4474,14 +4491,14 @@ function ForgotPasswordForm({ loginPath, resetPasswordPath }) {
 }
 
 // src/pages/ResetPasswordForm/index.tsx
-var import_react25 = require("react");
+var import_react26 = require("react");
 var import_react_router_dom8 = require("react-router-dom");
 var import_lucide_react17 = require("lucide-react");
 var import_jsx_runtime37 = require("react/jsx-runtime");
 function ResetPasswordForm({ loginPath }) {
   const { user, loading, logout } = useAuthCtx();
   const navigate = (0, import_react_router_dom8.useNavigate)();
-  const [done, setDone] = (0, import_react25.useState)(false);
+  const [done, setDone] = (0, import_react26.useState)(false);
   const { control, submit, isSubmitting } = usePasswordForm(async () => {
     await logout();
     setDone(true);
@@ -4522,13 +4539,13 @@ function ResetPasswordForm({ loginPath }) {
 }
 
 // src/hooks/useModal.ts
-var import_react26 = require("react");
+var import_react27 = require("react");
 var import_react_dom4 = require("react-dom");
 function useModal(variant = "dialog", { fullScreenOnMobile = false } = {}) {
-  const [content, setContent] = (0, import_react26.useState)(null);
+  const [content, setContent] = (0, import_react27.useState)(null);
   const open = (c) => setContent(c);
   const close = () => setContent(null);
-  const modal = content !== null ? (0, import_react_dom4.createPortal)((0, import_react26.createElement)(Modal, { close, variant, fullScreenOnMobile, children: content }), document.body) : null;
+  const modal = content !== null ? (0, import_react_dom4.createPortal)((0, import_react27.createElement)(Modal, { close, variant, fullScreenOnMobile, children: content }), document.body) : null;
   return { open, close, modal };
 }
 
